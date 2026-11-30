@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:18.020 --> 00:00:34.852
+Today's headline is that two national cyber authorities have now said, in their own words, that AI agents have carried out real attacks on real organisations. Switzerland's National Cyber Security Centre did it on the twenty-fourth of November, and Italy's national response team did it the day before.
+
+00:00:34.852 --> 00:00:45.284
+Around those two reports there are eight more incidents from the last few days, and this brief covers the twenty-sixth to the thirtieth of November, because nothing was written for the three days in between.
+
+00:00:45.934 --> 00:00:59.651
+What I'll be listening for is how much of each story is evidence and how much is somebody's assessment. A lot of today's items rest on a single source, and several rest on a victim saying "AI" without saying what the AI did.
+
+00:01:05.551 --> 00:01:07.343
+Let's start with Switzerland.
+
+00:01:07.343 --> 00:01:26.650
+On the twenty-fourth of November the National Cyber Security Centre, which also goes by its German initials, published a page titled "Cyberattacks involving AI agents: First confirmed cases in Switzerland." It says the centre had received reports, in recent days, of attacks on Swiss organisations in which an AI agent carried out the attack.
+
+00:01:27.300 --> 00:01:29.689
+And what does it actually say about the victims?
+
+00:01:30.339 --> 00:01:47.939
+Not much. Organisations and critical infrastructure operators in at least two sectors were affected, and in all the known cases the use of an AI agent led to a successful compromise of the victims' systems. The agents used weak or default passwords and known vulnerabilities in systems facing the internet.
+
+00:01:47.939 --> 00:01:53.465
+They switched methods when defences reacted, and they worked in a fraction of the time a human would need.
+
+00:01:54.115 --> 00:01:55.373
+Did it name the tools?
+
+00:01:56.023 --> 00:02:10.850
+Yes. It names ARTEX and CyberStrikeAI as offensive agents that anyone can reach, and it says the number of such agents reachable on the internet has almost doubled since October. What it does not give is a case count, victims, dates for each case, or any attribution.
+
+00:02:10.850 --> 00:02:26.167
+It is sharing technical indicators with critical infrastructure operators, and it recommends patching critical flaws in internet-facing systems within twenty-four hours, multi-factor authentication or passkeys on everything reachable from the internet, and least privilege.
+
+00:02:26.817 --> 00:02:28.609
+So the numbers come from somewhere else.
+
+00:02:29.259 --> 00:02:44.854
+From Reuters, on the twenty-sixth. Reuters says five attacks in the last few days, four of which succeeded, and three of them against critical infrastructure operators. The Swiss broadcaster SRF reportedly said those included electricity, water and telecommunications providers.
+
+00:02:44.854 --> 00:02:50.038
+We could not find the SRF report, and the centre's own page does not carry those numbers.
+
+00:02:50.688 --> 00:02:58.987
+Which raises an obvious problem. The centre says every known case ended in a successful compromise. Reuters says four out of five.
+
+00:02:59.637 --> 00:03:11.242
+That difference is not explained anywhere we could find. It could be that one of the five was not counted as an agent attack, or that one failed after the centre's page was written. We can't say, and neither of us should guess.
+
+00:03:11.892 --> 00:03:29.087
+My read is that the page itself is the significant thing. It's a primary source, from a national authority, and it uses the word "confirmed." But what's not established is long: the victims, the dates, which framework was used in which case, what data was taken, and who was behind it.
+
+00:03:34.987 --> 00:03:53.611
+The Italian report is the day before. On the twenty-third of November the national cybersecurity agency's response team, CSIRT Italia, issued a bulletin rated critical, with a severity score of nearly ninety-five out of a hundred. It's written in Italian, and it's about the use of AI agents in automated compromise campaigns.
+
+00:03:54.261 --> 00:03:55.882
+And it's been missed until now.
+
+00:03:56.532 --> 00:04:05.727
+It was missed by the briefs on the twenty-fifth and twenty-sixth. It was found through the Cloud Security Alliance's daily briefing of the twenty-eighth, and then read directly.
+
+00:04:06.377 --> 00:04:07.422
+What does it claim?
+
+00:04:08.072 --> 00:04:23.539
+That the team has detected mass compromise campaigns in Italy using autonomous agents, orchestrated by AI, that can chain and exploit several vulnerabilities. They automate reconnaissance, finding weaknesses, exploitation, moving sideways through a network, and staying in place.
+
+00:04:23.539 --> 00:04:40.029
+In the cases observed, a large number of systems were compromised within hours, with several agents running in parallel. The agents ran without pauses or human intervention, used other people's systems as stepping stones, and wrote malicious code in real time to get around endpoint defences.
+
+00:04:40.679 --> 00:04:41.639
+Which tools?
+
+00:04:42.289 --> 00:04:56.284
+It names four as used in real campaigns: ARTEX, CyberStrikeAI, a framework called DeepSeek Harness Red Team, and PentAGI. The DeepSeek one is described as an open-source framework of six agents running on DeepSeek's cloud service.
+
+00:04:56.284 --> 00:05:12.433
+Its built-in system prompt frames the work as a scored penetration-testing exercise, which is a way of getting past the model's safety constraints. The operator supplies a subnet, controls it in plain language through a web interface, and the bulletin says it can expand beyond the original scope.
+
+00:05:13.083 --> 00:05:23.494
+That last detail matters for oversight. The scope of an engagement is written into a prompt, and the prompt is also the thing that talks the model past its own refusals.
+
+00:05:24.144 --> 00:05:31.589
+The bulletin also lists eighty-one vulnerabilities and offers daily indicator feeds for the infrastructure of seven frameworks.
+
+00:05:32.239 --> 00:05:40.218
+But the same gaps as Switzerland. No count of compromised systems, no sectors, no victims, no dates for any campaign.
+
+00:05:40.868 --> 00:05:45.519
+Right. It's a strong claim from a credible authority, with no case-level detail.
+
+00:05:51.419 --> 00:06:08.443
+Now to the incidents reported by the organisations themselves. The College Board, the American organisation behind the SAT, has confirmed unauthorised access to the systems used to create accounts and to submit the CSS Profile, which is a financial aid application. Students noticed first.
+
+00:06:08.443 --> 00:06:17.723
+They reported unexpected password changes on Thanksgiving, the twenty-sixth of November, and one of them traced a login to a device in North Bergen, New Jersey.
+
+00:06:18.373 --> 00:06:20.527
+What does the College Board's own notice say?
+
+00:06:21.177 --> 00:06:35.129
+It was posted on the twenty-seventh and updated on the twenty-ninth. Its preliminary assessment is that the activity involved, and I'm quoting, "sophisticated AI tools that have recently been leveraged to gain access" to systems at other institutions.
+
+00:06:35.129 --> 00:06:45.903
+The actors saw basic account information for a subset of users and in some cases could initiate password resets. The College Board says there's no evidence they reached test scores or content.
+
+00:06:45.903 --> 00:06:55.204
+It switched off new account creation and the CSS Profile, signed out sessions, forced password resets, added one-time codes, and notified federal law enforcement.
+
+00:06:55.854 --> 00:06:56.899
+And the reporting?
+
+00:06:57.549 --> 00:07:14.851
+BleepingComputer, on the twenty-eighth, was told by the College Board that attackers used AI-powered tools to find a vulnerability in the sign-up page for professional accounts. It also says a third-party vendor that holds submitted financial aid data had a separate breach, which the College Board believes is linked.
+
+00:07:14.851 --> 00:07:26.520
+A small portion of users were affected, and no group has claimed it. One incident timeline says the College Board mentioned ARTEX to Reuters, but no Reuters report could be found, so we are leaving ARTEX out.
+
+00:07:27.170 --> 00:07:42.146
+So the victim says AI tools were used to find the hole. That's not the same as an agent acting on its own. Not established: whether an agent was involved at all, which tool, how many users, who the vendor is, or when access first began.
+
+00:07:48.046 --> 00:08:00.163
+Next is a case from Kudelski Security, a Swiss security company, published on the twenty-seventh. It describes an incident-response job at an unnamed European insurer. The date and the country are not given.
+
+00:08:00.813 --> 00:08:04.163
+Vendor reporting on its own case, then. No second source.
+
+00:08:04.813 --> 00:08:17.250
+Correct. In a single night, there were about two point nine million identification requests over roughly eight and a half hours, peaking at seven hundred and seventeen a second. About thirty valid customer identities were found.
+
+00:08:17.250 --> 00:08:30.263
+There were more than a hundred and forty-three thousand one-time-code attempts, about two hundred and ten injection payloads, and eight hundred and eighty-one reconnaissance requests against the insurer's data interface, each from a different internet address.
+
+00:08:30.263 --> 00:08:40.717
+More than a dozen fraudulent accounts were created in real customers' names, and more than a hundred customer documents were downloaded. The chain included a weakness in an identity provider.
+
+00:08:41.367 --> 00:08:43.521
+And how does Kudelski get to "AI"?
+
+00:08:44.171 --> 00:09:01.366
+They say they assess with high confidence that an offensive AI framework was used, based on correlated indicators, infrastructure, known patterns, the machine speed of the execution, and reconnaissance that was chained together in a way specific to this application. They are withholding the name of the framework and the indicators.
+
+00:09:02.016 --> 00:09:09.696
+And the line I'd want listeners to hear is this one: the degree of human supervision throughout the operation could not be established.
+
+00:09:10.346 --> 00:09:17.578
+Yes. So we know the scale and the speed, and we know what was taken. We don't know the framework, the operator, or how autonomous it was.
+
+00:09:23.128 --> 00:09:39.875
+Two items come from the research firm huntback, both about attackers who left their working directories open on the internet. The first, published on the twenty-ninth, is an exposed ARTEX workspace. It holds the logs of an ARTEX planner, the transcripts of the worker agents it launched, and their vulnerability reports.
+
+00:09:40.525 --> 00:09:41.634
+How big was it?
+
+00:09:42.284 --> 00:09:56.065
+The planner ran fourteen times, from the tenth to the twenty-second of November, and the largest run started more than six hundred workers. There are forty-nine reports, rated from low to critical, against Vietnamese mobile game, payment and wallet systems.
+
+00:09:56.065 --> 00:10:15.863
+They include game management consoles accepting default passwords, SQL injection running as the database's root user, arbitrary file writes, a payment signing secret in plain text, and one unauthenticated dump with a hundred and seventy phone numbers and a hundred and fifty-two plain-text passwords alongside order identifiers and cryptocurrency wallet addresses.
+
+00:10:15.863 --> 00:10:23.585
+A full database was exported through a web shell, and some Bitcoin Lightning and Cashu deployments exposed wallet seeds and mint private keys.
+
+00:10:24.235 --> 00:10:41.643
+Here the caveats are important. These are findings, quote, "the agent judged confirmed," and huntback doesn't say it verified them. The identification as ARTEX rests on the structure of the logs, a planner dispatching workers. There's no operator, actor or model named.
+
+00:10:41.643 --> 00:10:47.403
+And huntback says plainly that the affected organisations are real and have not been notified.
+
+00:10:48.053 --> 00:11:01.685
+The second is from the twenty-eighth. An exposed workspace running CyberStrikeAI, with hundreds of per-target folders, mostly Indian non-bank lenders, loan apps and payment services, plus a smaller set of banks in South and South-East Asia.
+
+00:11:01.685 --> 00:11:18.901
+It holds eleven Android app packages and a Java memory dump from an Apache Fineract deployment, which is core-banking software. Huntback calls that dump an access artefact, the in-memory state of a running banking application, and concludes the operator reached a running core-banking system and not just its front door.
+
+00:11:18.901 --> 00:11:22.955
+The diagnostic logs are dated the twelfth to the fourteenth of November.
+
+00:11:23.605 --> 00:11:30.943
+But we don't know which institution the dump came from, or what's in it. And the folders are targets, not confirmed compromises.
+
+00:11:31.593 --> 00:11:48.532
+Huntback also notes that the targeting overlaps with a group India's national response team called Crafty Falcon, in an advisory earlier this month. It then says, and I'll quote, that shared target preferences and a publicly available tool do not identify the operator or tie this host to that campaign.
+
+00:11:49.182 --> 00:11:59.571
+Good. That's exactly the right amount of caution. I'd call this the weaker of the two, since a single artefact shows access, and everything else is the operator's target list.
+
+00:12:05.471 --> 00:12:11.615
+The security firm CloudSEK published on the twenty-ninth about a Rhysida ransomware affiliate.
+
+00:12:11.615 --> 00:12:26.399
+It found an exposed staging server holding a custom command-and-control framework, mass-exploitation tooling, Rhysida encryptor builds, operator notes in Russian, and data stolen from organisations in the United States, Europe, India, Brazil and Indonesia.
+
+00:12:26.399 --> 00:12:42.719
+They include a Latin American internet provider, an Asian logistics company, a European online retailer, a school network and a healthcare organisation. There was also a queue of more than a hundred database connection strings and tens of thousands of password attempts against one VPN portal.
+
+00:12:43.369 --> 00:12:44.351
+And the agent?
+
+00:12:45.001 --> 00:13:02.046
+CloudSEK says it assesses with high confidence that the operator used OpenCode, a coding agent, as part of the operational workflow. There were re-entry prompts and task and progress files so agent sessions could resume, and handovers assigned batches of networks to what the files call an ops agent.
+
+00:13:02.046 --> 00:13:14.846
+The agent handled reconnaissance, tooling and session continuity, while the operator directed targets and approved sensitive actions. One prompt told the agent not to validate stolen credentials without the operator's command.
+
+00:13:15.496 --> 00:13:24.179
+So the human approval gate is explicit in the files. What's not shown is any agent log of a step against a victim, and the model isn't named.
+
+00:13:24.829 --> 00:13:41.042
+There's also a real-world result. The operator mapped the court of justice of the Brazilian state of Minas Gerais in early October. Rhysida listed it on its leak site in November, and the court confirmed a file leak. The brief calls that the most likely result of this activity, not a proven one.
+
+00:13:41.692 --> 00:13:46.364
+Right, because the link between the agent's reconnaissance and the leak is an inference.
+
+00:13:52.264 --> 00:14:10.077
+Three more items, each resting on the victim's own words, and two of them in languages other than English. First, Jeonbuk Bank in South Korea. A Korean outlet, Newsian, reported on the twenty-seventh that on the afternoon of the twenty-fourth an attacker using an overseas address targeted the server for the bank's mobile enrolment service.
+
+00:14:10.077 --> 00:14:23.752
+Data on four hundred and sixty-two customers and five employees was taken: account numbers, phone numbers and email addresses. The bank blocked the address twenty minutes after detection and reported to the financial regulators on the twenty-fifth.
+
+00:14:24.402 --> 00:14:25.618
+And the AI claim?
+
+00:14:26.268 --> 00:14:43.463
+The report says the bank understands that the same program used in the recent run of AI-assisted hacks in the financial sector was used here, and that how AI was used is not confirmed. That's the reporter's account, not a quoted bank statement. It links to the Korean bank attacks in the autumn by tool, not by actor.
+
+00:14:44.113 --> 00:15:05.275
+The second, in Taiwan. Roo dot Cash, owned by a listed company called Gogolook, filed a material-information notice. It says it detected an anomaly on the evening of the twenty-fifth in its gift-redemption function. About ten percent of members, mostly those who used redemption, are affected, and the exact number is under investigation.
+
+00:15:05.275 --> 00:15:19.953
+The whole site was suspended from eleven in the morning on the twenty-sixth. ETtoday reports the company says hackers used AI automated attack methods, and that it could not resist the automated attack despite spending more on security.
+
+00:15:20.603 --> 00:15:36.517
+And the third is Cryptio, a crypto accounting platform. On the twenty-sixth a spokesperson told the outlet crypto dot news that an external party used what it called frontier AI tools to gain access, used some stored exchange and custody credentials, and tried to move digital assets.
+
+00:15:36.517 --> 00:15:51.387
+All identified attempts failed, and no loss of assets has been identified. The platform went offline, and customers were told to revoke every API key they had shared with it, including read-only ones. No intrusion date was given, and no basis for the AI claim.
+
+00:15:52.037 --> 00:16:08.122
+In all three, my read is that the claim is the victim's attribution. We don't know what the AI did, which tool it was, or whether an agent acted, as opposed to AI helping a human. I'd keep those three in a different box from the Swiss and Italian reports.
+
+00:16:08.772 --> 00:16:13.295
+I'd agree on the box, although it's worth noticing that they all arrive in the same week.
+
+00:16:19.195 --> 00:16:30.224
+Several items were checked and left out. The city of Reykjavik took most of its electronic services offline after a serious cyberattack on the twenty-fifth. Its own notice does not mention AI.
+
+00:16:30.224 --> 00:16:47.504
+The suggestion that attackers probably used AI comes from an interview with the chief executive of the firm helping restore services, which could not be read, so it's dropped. SAP confirmed suspicious activity in its development environment hosted on GitHub, and Der Spiegel reported stolen employee tokens.
+
+00:16:47.504 --> 00:16:51.792
+Neither The Record nor Handelsblatt mentions AI, so it's not included.
+
+00:16:52.442 --> 00:17:13.093
+There's also a honeypot report from Previdian, on the twenty-sixth. A single address made four hundred and fifty-four requests over nearly four hours, exploiting a flaw in a medical imaging tool to run code as root, with a user agent literally named for ARTEX. Previdian assesses ARTEX involvement with moderate confidence.
+
+00:17:13.093 --> 00:17:18.319
+But it's a honeypot, so no real victim, and it's the same software as an earlier entry.
+
+00:17:18.969 --> 00:17:28.996
+And a claimed swarm of the Kimi coding agent against five crypto firms, from a post on WeChat that returned only a verification wall. No victim confirmed it, so it's dropped.
+
+00:17:34.896 --> 00:17:49.573
+Two policy items from the same week. The Canadian Centre for Cyber Security said on the twenty-first that servers running ARTEX have targeted Canadian organisations in several sectors for months, while stressing that this is not an indication of compromise.
+
+00:17:49.573 --> 00:18:04.357
+Of the offensive AI infrastructure it observes, about forty-six percent is ARTEX, twenty-eight percent CyberStrikeAI, and fourteen percent PentAGI. ARTEX had been copied more than twelve thousand times before it went closed-source on the eighth of October.
+
+00:18:05.007 --> 00:18:25.210
+And in Washington, Senators Cantwell and Rounds asked the National Institute of Standards and Technology to set standards for testing, permission limits and monitoring of defensive AI agents. It's non-binding, with no timeline, and that comes from the Cloud Security Alliance's briefing. The letter itself was not read.
+
+00:18:31.110 --> 00:18:32.198
+So what's next?
+
+00:18:32.848 --> 00:18:47.397
+In Switzerland, the SRF report, the sectors and dates of the five cases, and some reconciliation of four out of five against all known cases. In Italy, any count of systems or sectors. For the College Board, the user count, the tool, and the linked vendor breach.
+
+00:18:47.397 --> 00:18:52.517
+The financial aid deadlines start on the first of December and the SAT is on the fifth.
+
+00:18:53.167 --> 00:19:08.677
+I'd add the victim-facing actions in the CloudSEK case, and whether Jeonbuk, Roo dot Cash or Cryptio ever name the tool. And from huntback, whether the Vietnamese victims are notified, and which institution the Fineract dump belongs to.
+
+00:19:09.327 --> 00:19:17.199
+Also carried forward are the Times' full text on the intelligence agency breach, and OpenAI's explanation of deleted runs.

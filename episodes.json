@@ -913,5 +913,20 @@
     "transcript": "audio/ep070.transcript.html",
     "vtt": "audio/ep070.vtt",
     "cover": "covers/ep070.jpg"
+  },
+  {
+    "no": 71,
+    "date": "2026-11-30",
+    "title": "Two governments confirm agent attacks",
+    "summary": "Switzerland's NCSC and Italy's CSIRT report confirmed AI-agent attacks; plus the College Board, a European insurer, exposed ARTEX and CyberStrikeAI workspaces, a Rhysida affiliate using OpenCode, and intrusions at Jeonbuk Bank, Roo.Cash and Cryptio.",
+    "file": "audio/ep071.mp3",
+    "bytes": 7409792,
+    "duration": "00:19:32",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep071.chapters.json",
+    "transcript": "audio/ep071.transcript.html",
+    "vtt": "audio/ep071.vtt",
+    "cover": "covers/ep071.jpg"
   }
 ]
