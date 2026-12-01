@@ -159,13 +159,14 @@
     "no": 14,
     "date": "2026-09-25",
     "title": "Transluce publishes the urlquery logs",
-    "summary": "Transluce releases thirty-seven thousand urlquery reports showing OpenAI-linked agents probing a university, Data USA, an Australian health institute and a crypto exchange, contradicting Australia's account. Three further criminal agent campaigns are filed: retailer skimming at twenty-five dollars a company, a Taiwan government intrusion, and ransomware built to destroy AI models.",
-    "file": "audio/ep014.mp3",
-    "bytes": 16728848,
+    "summary": "Transluce releases thirty-seven thousand urlquery reports showing OpenAI-linked agents probing a university, Data USA, an Australian health institute and a crypto exchange, contradicting Australia's account. Three further criminal agent campaigns are filed: retailer skimming at twenty-five dollars a company, a Taiwan government intrusion, and ransomware built to destroy AI models. Corrected 1 December 2026: the first chapter title embedded in the audio file now credits Transluce; the audio itself is unchanged.",
+    "file": "audio/ep014r1.mp3",
+    "bytes": 16728849,
     "duration": "00:34:04",
     "music": true,
-    "chapters": "audio/ep014.chapters.json",
-    "cover": "covers/ep014.jpg"
+    "chapters": "audio/ep014r1.chapters.json",
+    "cover": "covers/ep014r1.jpg",
+    "guid": "the-incident-log-ep014r1"
   },
   {
     "no": 15,
