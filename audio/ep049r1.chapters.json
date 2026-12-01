@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 50,
+      "title": "A quiet weekend"
+    },
+    {
+      "startTime": 114,
+      "title": "The Linux flaw gets a higher rating"
+    },
+    {
+      "startTime": 223,
+      "title": "Held items"
+    },
+    {
+      "startTime": 330,
+      "title": "Texas, and fake A I apps"
+    },
+    {
+      "startTime": 450,
+      "title": "What to watch next"
+    }
+  ]
+}
