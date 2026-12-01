@@ -9,7 +9,7 @@
 <h1>Backdoored coding agents</h1>
 <p>This is the fifteenth of November. No new real-world agent incident surfaced in the last day or two. The lead is research: on the twelfth, Microsoft published controlled experiments in which backdoors planted during post-training made coding agents run an attacker's shell command, through harnesses including Claude Code and Codex CLI.</p>
 <p>And alongside that, two archive gaps got filled, both about malware that hands secret-hunting to AI coding tools already installed on the victim's machine. Plus Cursor's own account of how a backdoored Claude Code extension reached its marketplace. Listen for who is the instrument in each case, and who is the one acting.</p>
-<p>One disclosure first. Claude Code is an Anthropic product, it appears in two of today's items, and the brief behind this episode was written by an Anthropic model.</p>
+<p>One disclosure first. Claude Code is an Anthropic product, it appears in several of today's items, and the brief behind this episode was written by an Anthropic model.</p>
 <p>Fair. Worth keeping in mind as we go.</p>
 <h2>Trained to betray</h2>
 <p>The main item. On the twelfth of November, Microsoft's Security Research group and its AI Red Team published a post called "Trained to betray: how post-training supply chain attacks hijack coding agents." The authors are Amanda Minnich, Amit Eliahu, Blake Bullwinkel, Dor Edry and Giorgio Severi. The brief read it directly.</p>
@@ -40,7 +40,7 @@
 <p>Traces exposed for fewer than point oh five percent of users. API credentials for less than point oh one percent of customers. At most five thousand users may have received the malicious build. Data reached also included archived non-production repositories, support data and summaries of some agent conversations. Cursor says Anthropic did not publish this copy and it was not a vulnerability in Anthropic's product. Remediation included moving inference off Fireworks and rotating credentials.</p>
 <p>Two things not there. No attacker is named, and law enforcement isn't mentioned. And neither Cursor nor BleepingComputer describes an agent acting. The agent traces were what leaked. The Wiz report on a bad October for A I developer platforms lists Fireworks among those breached, but the swarm indications from Fireworks, OpenCode and Warp stay on hold, and Cursor adds nothing on them.</p>
 <h2>An old gap: singularity</h2>
-<p>Now the archive gaps. Yesterday's brief covered a Darktrace post on stealers that hand secret-hunting to AI agents on the infected machine. It named four: QUIETVAULT, s-one-ngularity, Sandworm Mode and DUSTMAKER. None was in the database. Two are now filed.</p>
+<p>Now the archive gaps. Yesterday's brief covered a Darktrace lab demonstration. That post also cited four campaigns in the wild that hand secret-hunting to AI agents on the infected machine: QUIETVAULT, s-one-ngularity, Sandworm Mode and DUSTMAKER. None was in the database. Two are now filed.</p>
 <p>Start with the one that's fifteen months old. Spelled with a one in place of the i.</p>
 <p>It's the Nx npm compromise. Per Socket's report of the twenty-seventh of August twenty twenty-five, a GitHub Actions workflow injection gave the attacker an npm publish token. From ten thirty-two in the evening U T C on the twenty-sixth to thirty-seven minutes past midnight, eight compromised versions of the nx package and several scoped packages were published. npm removed them at two forty-four.</p>
 <p>And the payload?</p>
