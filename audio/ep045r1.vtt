@@ -141,59 +141,62 @@ The held item. Dream Research reports a suspected China-nexus operation, activit
 00:09:34.470 --> 00:09:48.220
 The attackers used a search engine called FOFA to find about nineteen thousand exposed firewalls from one unnamed large vendor, filtered that to two hundred and forty targets, and rooted twenty-four with an automated batch runner.
 
-00:09:48.870 --> 00:09:51.570
-Which makes twenty-five servers overall.
+00:09:48.870 --> 00:09:52.895
+Twenty-four firewalls, out of two hundred and forty targets.
 
-00:09:52.220 --> 00:10:09.520
+00:09:53.545 --> 00:10:10.845
 The exploit chain combined two flaws in a technique Dream calls PHP two Shell, involving PHP's session upload progress feature, with a Linux privilege escalation. The first government-affiliated firewall was rooted at six fourteen in the evening U T C on the twenty-third, and never came back.
 
-00:10:09.520 --> 00:10:27.195
-A second, at about ten past ten in the morning on the twenty-fourth, carried a reverse S S H tunnel into an internal management server, rooted by about eleven thirty-five. From there Active Directory attacks were launched, with an unknown result. Three of the twenty-five were in a United States government-affiliated environment.
+00:10:10.845 --> 00:10:27.170
+A second, at about ten past ten in the morning on the twenty-fourth, carried a reverse S S H tunnel into an internal management server, rooted by about eleven thirty-five. That brings the total to twenty-five rooted servers. From there Active Directory attacks were launched, with an unknown result.
 
-00:10:27.845 --> 00:10:29.970
+00:10:27.170 --> 00:10:32.270
+Three of the twenty-five were in a United States government-affiliated environment.
+
+00:10:32.920 --> 00:10:35.045
 And where does the AI come in?
 
-00:10:30.620 --> 00:10:40.270
+00:10:35.695 --> 00:10:45.345
 Dream found Claude Code and an AI attack platform called aiscan on the attacker's infrastructure, configured with DeepSeek and Kimi, plus Chinese-language prompts.
 
-00:10:40.920 --> 00:11:00.095
+00:10:45.995 --> 00:11:05.170
 And Dream's own words are that it has no direct evidence the AI tools were used to write the exploit or the post-exploitation scripts. Its inference of AI-assisted development rests on code style across about forty scripts, and it says this does not appear to be a fully autonomous nation-state attack.
 
-00:11:00.745 --> 00:11:04.445
+00:11:05.820 --> 00:11:09.520
 The Hacker News relayed the same account on the twenty-eighth.
 
-00:11:05.095 --> 00:11:21.895
+00:11:10.170 --> 00:11:26.970
 So it's held because no step is shown to have been carried out by an agent. And the brief records it deliberately, along with the retracted Unit forty-two claim from yesterday, so that if secondary coverage calls this an AI attack later, it doesn't get filed on that basis.
 
-00:11:26.375 --> 00:11:39.175
+00:11:31.450 --> 00:11:44.250
 A few follow-ups. On the Qwen case from yesterday's episode, still no statement from Alibaba. A Mandarin search found Chinese relays of Cohere's account and reports that Alibaba had not answered requests for comment.
 
-00:11:39.825 --> 00:11:51.325
+00:11:44.900 --> 00:11:56.400
 On Warp, held yesterday, the Cloud Security Alliance note adds nothing beyond BleepingComputer. The agent swarm attribution is still preliminary, and the vendor unnamed.
 
-00:11:51.975 --> 00:12:10.725
+00:11:57.050 --> 00:12:15.800
 And on the LiteLLM supply chain attack, Socket found secret-stealing workflows running from short-lived branches of the repository on the tenth and twelfth of October, eleven days before the malicious release on the twenty-first, tied in the activity log to one account. No AI agent is described in the attack, so the existing entries stand.
 
-00:12:11.375 --> 00:12:23.800
+00:12:16.450 --> 00:12:28.875
 One adjacent item. In the United Kingdom, the French outlet Acteurs Publics reports that the AI minister Kanishka Narayan plans to amend the Cyber Security and Resilience Bill.
 
-00:12:23.800 --> 00:12:44.850
+00:12:28.875 --> 00:12:49.925
 Containment measures for agentic systems in public services and critical infrastructure, mandatory reporting by developers of incidents where autonomous agents gain uncontrolled access to secure environments, and liability rules. The National Cyber Security Centre and the AI Security Institute are helping draft it.
 
-00:12:45.500 --> 00:12:51.850
+00:12:50.575 --> 00:12:56.925
 The article links no government text, and none was read. So that is a report of a plan, nothing more.
 
-00:12:57.720 --> 00:13:09.745
+00:13:02.795 --> 00:13:14.820
 Three things with the most concrete hooks. One, whether Anthropic names the model or publishes the forty-five day details, and whether anyone reproduces the exploit work independently.
 
-00:13:10.395 --> 00:13:20.620
+00:13:15.470 --> 00:13:25.695
 Two, OpenAI's launch of GPT six point one Terra, any production incident reports after it, and whether the external agent message regression is addressed.
 
-00:13:21.270 --> 00:13:30.120
+00:13:26.345 --> 00:13:35.195
 Three, whether Dream or the firewall vendor names the product, and whether any evidence emerges that an agent ran steps of the intrusion.
 
-00:13:30.770 --> 00:13:45.520
+00:13:35.845 --> 00:13:50.595
 Also the text of the United Kingdom amendment on the Parliament bills site. And carried forward: Kimi K three point one Pro weights by the fourth of November, Microsoft Ignite from the seventeenth to the nineteenth, and an Australian AI committee due by the thirtieth.
 
-00:13:46.170 --> 00:13:47.820
+00:13:51.245 --> 00:13:52.895
 That's the day.
