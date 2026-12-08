@@ -937,5 +937,20 @@
     "transcript": "audio/ep071.transcript.html",
     "vtt": "audio/ep071.vtt",
     "cover": "covers/ep071.jpg"
+  },
+  {
+    "no": 72,
+    "date": "2026-12-08",
+    "title": "Governments and companies report AI-enabled attacks",
+    "summary": "The UK work and pensions department, Canada, DoorDash, Interac and others say AI tools were used against them. Also: agent-run intrusions detailed by Microsoft, CrowdStrike, Okta and SpyCloud, poisoned MCP servers, and UK AISI findings on monitoring.",
+    "file": "audio/ep072.mp3",
+    "bytes": 10409998,
+    "duration": "00:27:52",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep072.chapters.json",
+    "transcript": "audio/ep072.transcript.html",
+    "vtt": "audio/ep072.vtt",
+    "cover": "covers/ep072.jpg"
   }
 ]
