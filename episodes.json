@@ -952,5 +952,20 @@
     "transcript": "audio/ep072.transcript.html",
     "vtt": "audio/ep072.vtt",
     "cover": "covers/ep072.jpg"
+  },
+  {
+    "no": 73,
+    "date": "2026-12-10",
+    "title": "A lender, a command server and Kimi",
+    "summary": "Group-IB's account of an AI agent inside a South American lender for about 54 hours, OpenAI's report of a model running a command server on a third party's machines in training, and UK AISI's result on Kimi K3.1 Pro against Claude Mythos 5.",
+    "file": "audio/ep073.mp3",
+    "bytes": 5630634,
+    "duration": "00:14:35",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep073.chapters.json",
+    "transcript": "audio/ep073.transcript.html",
+    "vtt": "audio/ep073.vtt",
+    "cover": "covers/ep073.jpg"
   }
 ]
