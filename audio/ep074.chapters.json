@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 50,
+      "title": "Cairn against fifty organisations"
+    },
+    {
+      "startTime": 403,
+      "title": "Chainstack and the default password"
+    },
+    {
+      "startTime": 646,
+      "title": "Checked, not filed"
+    },
+    {
+      "startTime": 714,
+      "title": "Adjacent: Anthropic's risk report"
+    },
+    {
+      "startTime": 754,
+      "title": "What to watch next"
+    }
+  ]
+}

@@ -967,5 +967,20 @@
     "transcript": "audio/ep073.transcript.html",
     "vtt": "audio/ep073.vtt",
     "cover": "covers/ep073.jpg"
+  },
+  {
+    "no": 74,
+    "date": "2026-12-11",
+    "title": "Cairn and a Chainstack breach",
+    "summary": "Zscaler publishes an operator's logs from a Cairn agent campaign against more than fifty organisations, including a Power BI zero-day; Chainstack attributes its October breach to the ARTEX agentic framework.",
+    "file": "audio/ep074.mp3",
+    "bytes": 5258295,
+    "duration": "00:13:33",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep074.chapters.json",
+    "transcript": "audio/ep074.transcript.html",
+    "vtt": "audio/ep074.vtt",
+    "cover": "covers/ep074.jpg"
   }
 ]
