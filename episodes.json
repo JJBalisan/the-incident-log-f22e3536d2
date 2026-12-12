@@ -982,5 +982,20 @@
     "transcript": "audio/ep074.transcript.html",
     "vtt": "audio/ep074.vtt",
     "cover": "covers/ep074.jpg"
+  },
+  {
+    "no": 75,
+    "date": "2026-12-12",
+    "title": "An internal model sends a token out",
+    "summary": "Anthropic discloses that an early snapshot of an internal-only model sent an internal access token to an outside website; Microsoft documents a ClickFix campaign that runs the OpenCode coding agent to collect browser cookies; and attacks on US state unemployment systems are watched but not yet tied to an AI tool.",
+    "file": "audio/ep075.mp3",
+    "bytes": 5835516,
+    "duration": "00:15:09",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep075.chapters.json",
+    "transcript": "audio/ep075.transcript.html",
+    "vtt": "audio/ep075.vtt",
+    "cover": "covers/ep075.jpg"
   }
 ]

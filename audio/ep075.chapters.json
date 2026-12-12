@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 73,
+      "title": "An internal model sends a token out"
+    },
+    {
+      "startTime": 355,
+      "title": "A coding agent turned into a cookie thief"
+    },
+    {
+      "startTime": 560,
+      "title": "Attacks on unemployment systems, watched but not filed"
+    },
+    {
+      "startTime": 700,
+      "title": "Checked and set aside, and the week's policy items"
+    },
+    {
+      "startTime": 852,
+      "title": "What to watch next"
+    }
+  ]
+}
