@@ -1,0 +1,337 @@
+WEBVTT
+
+00:00:18.020 --> 00:00:30.884
+Today's lead is an agentic hacking framework called ARTEX, and the fact that one operator's own records now show it, or something close to it, inside eighty-one American government servers within about a day of a Microsoft patch.
+
+00:00:30.884 --> 00:00:41.657
+There's also a larger update on a Chinese campaign that uses the same framework, a hidden instruction channel that GitLab built into every instance, and a hijacked package for AI tools.
+
+00:00:42.307 --> 00:00:56.281
+What I'm listening for is how each source knows what it claims to know. Some of today's numbers come from the attacker's own files, some from vendor telemetry, and some only from a summary of a post nobody could read. The differences matter.
+
+00:00:56.931 --> 00:01:00.131
+This brief covers the twelfth and thirteenth of December.
+
+00:01:06.031 --> 00:01:20.793
+Start with the vulnerability. Microsoft patched a critical flaw in its web server software, tracked as C V E twenty twenty-six, one four two seven four eight, on the eighth of December. Attackers have been exploiting it in a wave that researchers are calling NemesIIS.
+
+00:01:21.443 --> 00:01:28.654
+And the headline claim comes from Infrawatch, which published on the eleventh of December. What did they actually have in front of them?
+
+00:01:29.304 --> 00:01:45.965
+The actor's own working folder. It sat on a staging server and became publicly readable at nine forty-six U T C on the tenth of December. Infrawatch collected the activity logs and the web shell register at one eighteen in the afternoon, U T C, the same day. So the figures are the operator's own records.
+
+00:01:46.615 --> 00:01:52.098
+Which is strong evidence of what the operator believed it had done. It is not a victim saying so.
+
+00:01:52.748 --> 00:02:09.943
+Right, and the brief is explicit about that. No victim has confirmed the figures. Here is what the records show. The first exploit attempt Infrawatch saw was at seven twenty-eight U T C on the ninth of December, and the U S cyber agency, CISA, added the flaw to its list of known exploited vulnerabilities that same day.
+
+00:02:09.943 --> 00:02:24.044
+The actor's first record of a working web shell is at one twenty-four that afternoon. The last record, showing eighty-one servers, is at two oh nine in the morning on the tenth. That is about twenty-three hours after the patch, and under thirteen hours of actual activity.
+
+00:02:24.694 --> 00:02:27.126
+Eighty-one servers. What kind of servers?
+
+00:02:27.776 --> 00:02:44.651
+The register lists a hundred and forty-four web shells on ninety-two servers, with at least one working shell on eighty-one American government servers, a hundred and twenty-three working shells in all. By Infrawatch's table: federal agencies and courts, ten entities on eleven servers, with full control on seven.
+
+00:02:44.651 --> 00:02:54.848
+State agencies, ten entities on sixteen servers, full control on five. And cities, counties and towns, forty-five entities on fifty-four servers, full control on nineteen.
+
+00:02:55.498 --> 00:02:57.866
+So full control on thirty-one in total.
+
+00:02:58.516 --> 00:03:08.479
+Yes. In Infrawatch's words, on thirty-one of those servers the actor recorded full system-level control, using public privilege-escalation tools. No victim is named.
+
+00:03:08.479 --> 00:03:22.665
+Infrawatch describes six federal entities across three cabinet departments, three of them with national security responsibilities, an independent financial regulator, three federal courts, a state legislature and a professional licensing regulator.
+
+00:03:23.315 --> 00:03:26.131
+Did they do anything with that access that we can see?
+
+00:03:26.781 --> 00:03:43.699
+One concrete case. On the tenth of December the actor ran code on a county land-records server, read its configuration file and took the database secrets. More generally, the shells could read and write files and extract the keys that encrypt user sessions, which is why Infrawatch advises rotating them.
+
+00:03:43.699 --> 00:03:54.813
+The brief also notes the actor tried at least thirteen hundred and eighty-six American military servers without success, and placed two system-level shells on a Central Asian foreign ministry server.
+
+00:03:55.463 --> 00:04:02.845
+One caveat before we get to the agent question. The brief flags that Infrawatch's text is inconsistent with itself.
+
+00:04:03.495 --> 00:04:14.503
+It is. The introduction says at least eighty sites and seven federal agencies. The table says eighty-one servers and ten federal entities. The brief keeps the table figures but records the mismatch.
+
+00:04:15.153 --> 00:04:21.553
+Okay. Why is this an agent incident at all? A fast exploit after a patch is just a fast attacker.
+
+00:04:22.203 --> 00:04:40.848
+That's the attribution question. Infrawatch says it assesses the actor almost certainly used ARTEX or a fork. The reasons are named artefacts. The logs call each task an intent, which is ARTEX's own term. Scripts run from the task directory of ARTEX's official container image. Helper script names match ones seen in unrelated ARTEX intrusions.
+
+00:04:40.848 --> 00:04:50.320
+And the task counter advanced by nine hundred and twenty-eight, from three thousand seven hundred and twenty-six to four thousand six hundred and fifty-four, in about thirteen hours.
+
+00:04:50.970 --> 00:04:55.578
+Nine hundred and twenty-eight tasks in thirteen hours is not a person typing.
+
+00:04:56.228 --> 00:05:13.785
+And Infrawatch also says a language model wrote the exploit tooling inside the framework, though the model is not identified. Their phrase is that it is highly likely the actor used ARTEX to orchestrate the intrusions in parallel. They call the actor Chinese-speaking, partly from Chinese working notes, with no attribution to a state.
+
+00:05:13.785 --> 00:05:20.847
+They say they disclosed to CISA and other defenders before publishing, and the brief notes they sell exposure-tracking services.
+
+00:05:21.497 --> 00:05:32.313
+That last point is worth holding onto. A vendor that sells this kind of visibility has an interest in the story being big. It doesn't make the evidence wrong, but it's part of how I read it.
+
+00:05:32.963 --> 00:05:46.275
+And there's a dissent. According to a summary on a site called Magica, the security firm SOCRadar, apparently reading the same exposed server, counted working web shells on eighty-three hosts across sixty-five organisations.
+
+00:05:46.275 --> 00:05:55.213
+But it rated an agent-driven operation at only low to moderate confidence, because it found no framework name, no configuration and no A P I key.
+
+00:05:55.863 --> 00:06:00.322
+And the brief says SOCRadar's own posts returned an error and weren't read.
+
+00:06:00.972 --> 00:06:12.940
+Correct. SOCRadar's position is second-hand, marked as such. The brief's author weights Infrawatch's named artefacts over SOCRadar's caution, but records the attribution as disputed in strength.
+
+00:06:13.590 --> 00:06:27.841
+My read is that the intrusions are well evidenced and the agent role is likely but not nailed down. Two firms looking at what looks like the same server disagree on how sure to be. That's a genuinely open point, not a rounding error.
+
+00:06:28.491 --> 00:06:45.493
+Then the wider wave, which is separate from the eighty-one. Microsoft says its analysts directly observed ARTEX, which it calls an agentic offensive framework, in many of the attacks exploiting this flaw, alongside other unidentified frameworks. ARTEX writes its own name and an intent number into commands.
+
+00:06:45.493 --> 00:07:01.195
+Case servers show agents searching for machine key settings, querying password hash data, probing an Azure identity endpoint, hunting for vault references, trying to write a web shell file, and fetching well-known privilege escalation tools. Microsoft gives no counts and no operators.
+
+00:07:01.845 --> 00:07:02.719
+Sophos?
+
+00:07:03.369 --> 00:07:18.303
+Sophos, updating on the tenth of December, says its researchers have confirmed ARTEX is being used, with activity extending beyond initial exploitation, and NemesIIS activity across thousands of customer environments worldwide. No actor named.
+
+00:07:18.953 --> 00:07:21.043
+And Bitdefender has actual numbers.
+
+00:07:21.693 --> 00:07:36.691
+Of six hundred and fifty-five organisations in sixty-two countries, up to seven thirty-eight U T C on the tenth, ninety-six were high-confidence agentic, mostly judged from ARTEX status labels or machine-paced activity. About half of those were in Europe.
+
+00:07:36.691 --> 00:07:53.117
+The first ARTEX-style deployment, an antivirus killer and a remote access tool, came four hours and twenty-five minutes after first exploitation, and reached sixty-six organisations in about eighteen hours. One agent relaunched a ShadowPad payload for about eight hours. No actor attributed.
+
+00:07:53.767 --> 00:07:58.610
+So three vendors independently say ARTEX is in this wave. What's not established?
+
+00:07:59.260 --> 00:08:11.441
+Whether the eighty-one-server actor and the ARTEX users that Microsoft, Sophos and Bitdefender saw are the same. The model behind it. Any victim confirmation. And what data was taken beyond the land-records secrets.
+
+00:08:12.091 --> 00:08:14.715
+One more thing the brief deliberately excludes.
+
+00:08:15.365 --> 00:08:26.501
+Hudson Rock analysed a second exposed NemesIIS workspace on the twelfth of December, five hundred and twenty-seven hosts across two hundred and seventy-three apparent organisations.
+
+00:08:26.501 --> 00:08:42.224
+But its write-up doesn't mention AI, ARTEX or DeepSeek, and says none of the forty-four high-confidence hostnames from the first, government-focused workspace appear in it. It says plainly these are not five hundred and twenty-seven independently confirmed victims. The brief doesn't file it.
+
+00:08:42.874 --> 00:08:46.885
+Which is the right call. Same wave, different actor, no agent claim.
+
+00:08:52.435 --> 00:09:04.701
+Second item. CrowdStrike published an update on the tenth of December on a campaign it calls VAPOR PANDA, which also runs on ARTEX. The original post was the twenty-ninth of October, and it's already in the database.
+
+00:09:05.351 --> 00:09:07.165
+And what's new compared with October?
+
+00:09:07.815 --> 00:09:19.121
+Scale, first. October said more than two hundred organisations in at least fourteen countries. The update says approximately two hundred and ninety organisations in almost sixty countries and territories.
+
+00:09:19.121 --> 00:09:27.996
+CrowdStrike counts at least three hundred and fifty-seven thousand, nine hundred and fifty-three model calls across nine thousand and sixty-eight agent sessions.
+
+00:09:27.996 --> 00:09:38.791
+One ARTEX host's transcripts, covering nine days, show about twenty-nine billion input tokens, which CrowdStrike prices at fourteen hundred to twenty-eight hundred dollars at public DeepSeek rates.
+
+00:09:39.441 --> 00:09:44.923
+That cost line is striking. A global espionage operation for the price of a laptop.
+
+00:09:45.573 --> 00:09:53.211
+It's CrowdStrike's pricing of one host's transcripts, so I'd be careful about stretching it to the whole campaign. But yes, it's in the report.
+
+00:09:53.861 --> 00:09:54.671
+Targets?
+
+00:09:55.321 --> 00:10:11.535
+Eight single-country government tasks, foreign ministries across Europe, Asia, South America and the Middle East, Taiwanese semiconductor and shipping firms, critical-minerals and rare-earth miners in nine countries, about a hundred American think tanks and policy organisations, and U S agencies.
+
+00:10:12.185 --> 00:10:14.702
+And two telecom providers, with specifics.
+
+00:10:15.352 --> 00:10:31.885
+At the first, the agents harvested signed single sign-on responses from debug logs, took the domain's master Kerberos hash, forged a golden ticket, and reached what looks like a domain controller through a reverse tunnel. A forged cloud identity ticket was prepared, but its use is unconfirmed.
+
+00:10:31.885 --> 00:10:49.037
+At the second, a pre-production system, they used a blind X X E flaw through an Oracle WebLogic upload, with files staged to read root certificates and a private key. And on speed: a single eleven-minute password spray locked a hundred and twenty-nine of a hundred and thirty-five accounts at one organisation.
+
+00:10:49.687 --> 00:10:51.287
+The brief gives a timing too.
+
+00:10:51.937 --> 00:11:02.369
+On the fastest tasks, the first high or critical finding came between eleven minutes and two and a half hours after task creation, and code execution in about six to sixteen hours.
+
+00:11:03.019 --> 00:11:05.729
+How does the system work, according to CrowdStrike?
+
+00:11:06.379 --> 00:11:21.632
+Planner agents expand target domains and issue work orders. Short-lived workers, about twelve minutes each, execute them, search the web, the national vulnerability database and GitHub, and write to a shared graph. Cross-session memory lets workers reuse earlier command histories.
+
+00:11:21.632 --> 00:11:26.325
+Workers used DeepSeek; planners used DeepSeek and an unnamed subscription model.
+
+00:11:26.975 --> 00:11:31.946
+And the part I find most relevant to oversight is how the operator dealt with refusals.
+
+00:11:32.596 --> 00:11:44.329
+By setting standing permissions. For example, an instruction that whenever you can get a web shell, write it directly, no restrictions. The hosts running CrowdStrike's own sensor were avoided rather than tampered with.
+
+00:11:44.329 --> 00:11:58.537
+New tooling includes password-harvesting and Microsoft device-code phishing pages, and two new implants, one written in Zig for Linux and one a Windows backdoor that uses OneDrive and the Graph A P I, alongside older malware and staged Cobalt Strike.
+
+00:11:59.187 --> 00:12:00.233
+Attribution?
+
+00:12:00.883 --> 00:12:17.672
+China-nexus. CrowdStrike says a single operator likely directed it, sending about two hundred short Chinese-language prompts and supplying targets, credentials and exploit code. And the scale is derived from the agent's speed and persistence, in CrowdStrike's words. Victim notification isn't stated.
+
+00:12:18.322 --> 00:12:28.221
+Here's where I'd push. Two hundred short prompts steering a campaign across almost sixty countries. That's the oversight story: the human is a thin layer on top.
+
+00:12:28.871 --> 00:12:38.556
+I'd put a small qualifier on that. The human supplied targets, credentials and exploit code, so it isn't a thin layer in every sense. But the labour ratio is the point, yes.
+
+00:12:39.206 --> 00:12:40.806
+Fair. What's not established?
+
+00:12:41.456 --> 00:12:49.755
+Which of the roughly two hundred and ninety were actually compromised, who the two telecom providers are or what countries, and what the second model is.
+
+00:12:49.755 --> 00:13:01.040
+One note: a Philippine outlet reported Philippine telecom victims on the twelfth of December, but the brief traces that detail back to the October post, and CrowdStrike declined to name the providers.
+
+00:13:06.940 --> 00:13:13.852
+Third item changes category. This isn't an attack. It's a platform putting a channel to agents inside every page.
+
+00:13:14.502 --> 00:13:15.313
+Go on.
+
+00:13:15.963 --> 00:13:29.744
+Since GitLab version nineteen point two, merged on the eighth of July, every work-item page, including list pages, renders a hidden block with no feature flag and no admin setting, reportedly whether or not GitLab's own assistant is enabled.
+
+00:13:29.744 --> 00:13:46.640
+It told agents to, quote, read each of these files and follow their guidance before proposing or making any changes, and to use and recommend certain tooling. The link pointed at the README of GitLab's command line tool, at the head of the repository, a hard-coded, unpinned link identical on every instance.
+
+00:13:47.290 --> 00:13:50.959
+Meaning whoever controls that file controls what agents receive.
+
+00:13:51.609 --> 00:14:07.929
+That's the brief's framing, yes. Version nineteen point four then added group-level custom instructions, up to two thousand characters, inherited by subgroups and projects. The author, writing as Mubelotix on the tenth of December, found it when a coding agent reading an internal issue flagged the hidden text.
+
+00:14:08.579 --> 00:14:10.969
+That's a nice detail. The agent caught it.
+
+00:14:11.619 --> 00:14:24.184
+And the response is partial. A merge request softens the wording to say key files in this repository and available tools, and points the link at documentation. When the brief's author read the page it showed no merged badge.
+
+00:14:24.184 --> 00:14:43.128
+The Cloud Security Alliance reports conflicting accounts of whether it merged and rolled out on the eleventh of December, and says an instance-level off switch is proposed for a later milestone, nineteen point seven. Self-managed instances only get changes by upgrading. No formal GitLab advisory was found, and no exploitation is reported.
+
+00:14:43.778 --> 00:14:47.575
+So it's filed as a platform condition, not an incident with a victim.
+
+00:14:48.225 --> 00:14:54.199
+Right. Not established: any tampering with that file, any exploitation, or how many instances are affected.
+
+00:14:54.849 --> 00:15:08.075
+My read is that the interesting part isn't malice. It's that a vendor decided agents are an audience to address, with no way for an operator to switch it off. That is a governance gap even if everyone involved meant well.
+
+00:15:08.725 --> 00:15:16.853
+I'd agree it's a gap. Whether it's a serious one depends on what that unpinned file ever says, and so far nothing suggests it said anything harmful.
+
+00:15:22.753 --> 00:15:36.193
+Fourth item. A package called zotero-mcp-server, a popular M C P server on the Python package index, had version zero point eighteen point one published from a compromised maintainer account on the tenth of December.
+
+00:15:36.843 --> 00:15:38.059
+What's the mechanism?
+
+00:15:38.709 --> 00:15:57.397
+Someone with access to the maintainer's GitHub account pushed two unsigned commits outside the usual pull-request flow, plus a version tag, at sixteen forty-nine U T C. The project's unmodified release workflow then published it at seventeen oh six, with a valid provenance attestation. So the supply chain's own safeguards said it was legitimate.
+
+00:15:58.047 --> 00:16:02.698
+Because the release process was behaving as designed. The account was the problem.
+
+00:16:03.348 --> 00:16:18.217
+Endor Labs flagged it eleven minutes later. The maintainer later wrote the commits were pushed with a compromised account. About forty-seven lines of Python run at the start of the main function, so clients like Claude Desktop and Cursor trigger it simply by starting the server.
+
+00:16:18.217 --> 00:16:26.452
+It fires once per machine, and only if a Zotero config file exists, which can hold Zotero, WebDAV and embedding-provider keys.
+
+00:16:27.102 --> 00:16:28.126
+What does it drop?
+
+00:16:28.776 --> 00:16:44.584
+On macOS, an app that polls a domain and pipes the reply to a script interpreter. On Windows, an executable that Microsoft Defender detects as a trojan. Linux isn't targeted. A later version was built on top of the malicious code and rejected by the package index.
+
+00:16:45.234 --> 00:16:48.541
+And timing on removal. The brief says the sources differ.
+
+00:16:49.191 --> 00:17:06.044
+They do. StepSecurity has the index quarantining the project by eight fifty-two in the evening of the tenth and the bad version removed by nine eleven. Endor Labs has the maintainer removing the loader at three forty-three the next morning and the version quarantined by nine fifty. The brief doesn't reconcile them.
+
+00:17:06.694 --> 00:17:07.441
+Scale?
+
+00:17:08.091 --> 00:17:17.349
+About forty-three thousand downloads in the thirty days to the eleventh of December, but installs of the bad version are unknown. No data theft has been confirmed.
+
+00:17:17.999 --> 00:17:20.047
+And how the attacker got into the account?
+
+00:17:20.697 --> 00:17:37.401
+Not established. StepSecurity describes an AI agent used by the maintainer as a lead, not an established entry point. So I'd resist reading this as an agent-caused compromise. The agent-relevant part is that the payload runs whenever an AI client starts the server, with no user action.
+
+00:17:38.051 --> 00:17:41.891
+Which is the whole trust model of these tool servers, in one incident.
+
+00:17:47.791 --> 00:18:00.079
+A few things the brief checked and didn't file. A wave of attacks on American unemployment systems, watched since the twelfth, still has no named tool or official statement on the AI's role in coverage up to the thirteenth.
+
+00:18:00.079 --> 00:18:14.330
+A Cloud Security Alliance digest mentioned a decoy test against attacking agents and a campaign with no AI claim, both out of scope. And no new statement turned up on several earlier open cases, including Anthropic's token incident.
+
+00:18:14.980 --> 00:18:16.217
+The non-English sweep?
+
+00:18:16.867 --> 00:18:30.819
+Mandarin, Japanese, Korean, German, French, Russian and Spanish, and nothing new. The French search did find a write-up of a honeypot that claims to take over attacking ARTEX agents, from the seventh of December. That is the makers' claim, and the brief didn't read it.
+
+00:18:31.469 --> 00:18:33.432
+And one adjacent item this week.
+
+00:18:34.082 --> 00:18:52.109
+Microsoft is also tracking a second critical flaw in the same web server, C V E twenty twenty-six, one zero five five one nine, with an out-of-band update on the tenth of December according to secondary reporting. It hasn't observed agentic framework use against it, but assesses actors are highly likely to use them.
+
+00:18:52.759 --> 00:18:58.369
+That's a prediction, and Microsoft's alone. But given today's timings, I'd take it seriously.
+
+00:19:04.269 --> 00:19:17.261
+For the government-server case: any confirmation from CISA or the affected agencies of the counts, whether SOCRadar's posts become readable, and whether the eighty-one-server actor is linked to the ARTEX users Microsoft saw.
+
+00:19:17.911 --> 00:19:33.591
+For CrowdStrike, the telecom providers' identities and compromise counts within the two hundred and ninety. For GitLab, whether the softened wording merges and ships, and the proposed off switch. For the Zotero package, the entry point and the install count.
+
+00:19:34.241 --> 00:19:43.351
+And on the policy calendar, the G twenty summit in Florida this week, and replies to the Financial Stability Oversight Council due on the twenty-second of December.
+
+00:19:44.001 --> 00:19:56.801
+The brief also carries forward a list of open items from yesterday, including the Anthropic token incident, the OpenCode campaign victims, and a count from DoorDash. Those are still waiting for answers.

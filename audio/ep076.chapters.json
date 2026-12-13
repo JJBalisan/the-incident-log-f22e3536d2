@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 60,
+      "title": "Government servers and NemesIIS"
+    },
+    {
+      "startTime": 527,
+      "title": "VAPOR PANDA grows"
+    },
+    {
+      "startTime": 781,
+      "title": "GitLab's hidden instructions"
+    },
+    {
+      "startTime": 917,
+      "title": "A hijacked MCP server"
+    },
+    {
+      "startTime": 1062,
+      "title": "Checked, smaller items, and the week"
+    },
+    {
+      "startTime": 1139,
+      "title": "What to watch next"
+    }
+  ]
+}

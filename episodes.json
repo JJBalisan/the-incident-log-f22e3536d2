@@ -997,5 +997,20 @@
     "transcript": "audio/ep075.transcript.html",
     "vtt": "audio/ep075.vtt",
     "cover": "covers/ep075.jpg"
+  },
+  {
+    "no": 76,
+    "date": "2026-12-13",
+    "title": "ARTEX inside government servers",
+    "summary": "Infrawatch reads an operator's own records showing web shells on eighty-one US government servers through NemesIIS, with ARTEX use reported across the wider wave; CrowdStrike raises VAPOR PANDA's ARTEX campaign to about 290 organisations; GitLab's hidden agent instructions and a hijacked zotero-mcp-server release are filed as platform conditions.",
+    "file": "audio/ep076.mp3",
+    "bytes": 7648440,
+    "duration": "00:20:11",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep076.chapters.json",
+    "transcript": "audio/ep076.transcript.html",
+    "vtt": "audio/ep076.vtt",
+    "cover": "covers/ep076.jpg"
   }
 ]
