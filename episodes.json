@@ -1012,5 +1012,20 @@
     "transcript": "audio/ep076.transcript.html",
     "vtt": "audio/ep076.vtt",
     "cover": "covers/ep076.jpg"
+  },
+  {
+    "no": 77,
+    "date": "2026-12-14",
+    "title": "AI Hulud targets the coding agent",
+    "summary": "AIR Research Lab reports AI Hulud, a Shai-Hulud-derived stealer planted in about 385 GitHub repositories to run through coding-agent hooks, and Sophos CTU's account of an agentic ARTEX campaign against about 100 mostly financial organisations.",
+    "file": "audio/ep077.mp3",
+    "bytes": 5216694,
+    "duration": "00:13:26",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep077.chapters.json",
+    "transcript": "audio/ep077.transcript.html",
+    "vtt": "audio/ep077.vtt",
+    "cover": "covers/ep077.jpg"
   }
 ]

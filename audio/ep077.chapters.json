@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 55,
+      "title": "A stealer that targets the coding agent"
+    },
+    {
+      "startTime": 382,
+      "title": "Sophos and the ARTEX server"
+    },
+    {
+      "startTime": 652,
+      "title": "Checked but not filed, and adjacent"
+    },
+    {
+      "startTime": 752,
+      "title": "What to watch next"
+    }
+  ]
+}
