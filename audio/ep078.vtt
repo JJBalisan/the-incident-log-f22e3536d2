@@ -1,0 +1,718 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:04.939
+The Incident Log. Episode seventy-eight.
+
+00:00:04.939 --> 00:00:08.834
+Tuesday the fifteenth of
+December, twenty twenty-six.
+
+00:00:08.834 --> 00:00:11.259
+Group-IB's financial heist count.
+
+00:00:18.370 --> 00:00:19.755
+Today's lead is a count.
+
+00:00:19.755 --> 00:00:24.027
+The security firm Group-IB says it has
+evidence of AI-driven intrusions at
+
+00:00:24.027 --> 00:00:28.587
+fifty-four financial organisations between
+August and early December this year,
+
+00:00:28.587 --> 00:00:31.011
+against one in the first half of the year.
+
+00:00:31.011 --> 00:00:34.647
+Six banks and nine payment companies
+are confirmed compromised.
+
+00:00:35.647 --> 00:00:38.437
+And I'd listen for what
+that number rests on,
+
+00:00:38.437 --> 00:00:43.149
+and for one specific case inside the
+report that the brief says local police
+
+00:00:43.149 --> 00:00:44.761
+reporting doesn't support.
+
+00:00:44.761 --> 00:00:49.224
+There's also a smaller infrastructure
+update on the Perplexity campaign,
+
+00:00:49.224 --> 00:00:52.138
+with no new victims, and
+a quiet day otherwise.
+
+00:00:58.388 --> 00:01:00.539
+The report is called Heist on Autopilot.
+
+00:01:00.539 --> 00:01:04.947
+Group-IB's report landing page was published
+on the ninth of December and modified
+
+00:01:04.947 --> 00:01:07.904
+on the tenth, and the press
+release is dated the tenth.
+
+00:01:07.904 --> 00:01:09.947
+The brief read both of those directly.
+
+00:01:09.947 --> 00:01:14.409
+The full report and its playbook sit behind
+a download form, so they were not read.
+
+00:01:14.409 --> 00:01:18.359
+The item reached the brief through a Secure
+dot com summary dated the thirteenth of
+
+00:01:18.359 --> 00:01:19.359
+December.
+
+00:01:20.359 --> 00:01:24.455
+So everything here is the vendor's
+own description of its own report.
+
+00:01:25.455 --> 00:01:29.537
+Yes. And the vendor sells the services
+it recommends, which the brief notes.
+
+00:01:29.537 --> 00:01:30.665
+Here's what they say.
+
+00:01:30.665 --> 00:01:35.123
+Evidence of AI-driven intrusions at one
+financial organisation in the first half of
+
+00:01:35.123 --> 00:01:38.722
+twenty twenty-six, and at fifty-four
+from August to early December.
+
+00:01:38.722 --> 00:01:41.945
+And a line I'll quote: none of
+them has been named publicly.
+
+00:01:42.945 --> 00:01:46.273
+Then there's a second set of
+numbers, and that one confuses me.
+
+00:01:47.273 --> 00:01:48.965
+It does confuse the brief too.
+
+00:01:48.965 --> 00:01:50.544
+Separately, since September,
+
+00:01:50.544 --> 00:01:55.169
+Group-IB says AI-agent intrusions reached
+ten banks and sixteen payment companies.
+
+00:01:55.169 --> 00:01:57.143
+The press release breaks that down.
+
+00:01:57.143 --> 00:02:01.655
+Confirmed compromise of their own systems:
+six banks and nine payment companies.
+
+00:02:01.655 --> 00:02:06.111
+Partial access, for example stolen API
+keys or secrets: four payment companies.
+
+00:02:06.111 --> 00:02:09.939
+Access shown in the attackers' files
+but not independently verified:
+
+00:02:09.939 --> 00:02:12.079
+two banks and three payment companies.
+
+00:02:12.079 --> 00:02:15.007
+And access through a
+compromised partner: two banks.
+
+00:02:16.007 --> 00:02:19.113
+So twenty-six banks and
+payment companies in one set,
+
+00:02:19.113 --> 00:02:21.340
+fifty-four organisations in the other.
+
+00:02:22.340 --> 00:02:24.789
+And the press release
+does not reconcile them.
+
+00:02:24.789 --> 00:02:27.504
+It doesn't explain how the
+fifty-four were counted,
+
+00:02:27.504 --> 00:02:29.314
+and there's no regional breakdown.
+
+00:02:29.314 --> 00:02:33.041
+So we have a vendor with incident-response
+data, two headline figures,
+
+00:02:33.041 --> 00:02:34.479
+and no bridge between them.
+
+00:02:35.479 --> 00:02:37.655
+What does the vendor say the mechanism is?
+
+00:02:38.655 --> 00:02:43.480
+Free tools that carry out an intrusion
+on their own once the operator names a
+
+00:02:43.480 --> 00:02:44.480
+target.
+
+00:02:44.480 --> 00:02:48.996
+The methodology names nine frameworks:
+ARTEX, CyberStrikeAI, HexStrike AI, Strix,
+
+00:02:48.996 --> 00:02:51.753
+PentAGI, CAIRN, Oktos,
+Xalgorix and RedAmon.
+
+00:02:51.753 --> 00:02:53.547
+Group-IB tracked twelve thousand,
+
+00:02:53.547 --> 00:02:58.004
+four hundred and ninety-one internet-facing
+servers running such frameworks on the
+
+00:02:58.004 --> 00:03:01.211
+sixth of December, up eighty-six
+percent from six thousand,
+
+00:03:01.211 --> 00:03:04.255
+seven hundred and twenty-eight
+on the fifth of November.
+
+00:03:05.255 --> 00:03:08.455
+But that's a count of servers
+running the tools, not of attacks.
+
+00:03:09.455 --> 00:03:11.381
+Right, and Group-IB says so itself.
+
+00:03:11.381 --> 00:03:13.967
+Not all of those servers
+are used by attackers,
+
+00:03:13.967 --> 00:03:17.379
+because some of these tools are
+built for penetration testing.
+
+00:03:17.379 --> 00:03:20.131
+The report also doesn't
+map frameworks to victims,
+
+00:03:20.131 --> 00:03:22.937
+so you can't say which tool
+did what at which bank.
+
+00:03:23.937 --> 00:03:26.710
+What I'd keep from the
+quotes is the framing.
+
+00:03:26.710 --> 00:03:31.269
+Their chief executive says, to an agent,
+a breach and a theft are one job.
+
+00:03:31.269 --> 00:03:35.211
+But the same material says the
+agent is still noisy and visible,
+
+00:03:35.211 --> 00:03:36.567
+and it can be stopped.
+
+00:03:37.567 --> 00:03:40.670
+That's a useful pairing for
+anyone working on monitoring.
+
+00:03:40.670 --> 00:03:44.372
+The claim is that these agents are
+fast and tireless but detectable.
+
+00:03:45.372 --> 00:03:46.611
+Now, the earlier case.
+
+00:03:46.611 --> 00:03:50.385
+There's a fifty-four hour intrusion
+that's already in the database.
+
+00:03:51.385 --> 00:03:52.385
+Yes.
+
+00:03:52.385 --> 00:03:54.566
+The fifty-four hour case
+inside a financial company,
+
+00:03:54.566 --> 00:03:59.166
+from Group-IB's technical post on the
+micro-lending platforms, was filed earlier.
+
+00:03:59.166 --> 00:04:01.494
+So today's entry sits on top of that one.
+
+00:04:01.494 --> 00:04:02.744
+It adds the aggregate:
+
+00:04:02.744 --> 00:04:06.833
+confirmed compromises at fifteen
+financial institutions since September,
+
+00:04:06.833 --> 00:04:08.196
+beyond that single case.
+
+00:04:08.196 --> 00:04:11.111
+It's filed as a human-directed
+agentic attack,
+
+00:04:11.111 --> 00:04:15.879
+on the precedent of an earlier aggregate
+count of agentic attacks on financial
+
+00:04:15.879 --> 00:04:16.879
+institutions.
+
+00:04:23.129 --> 00:04:25.070
+Now the part I wanted to get to.
+
+00:04:25.070 --> 00:04:28.467
+The landing page says that on
+the nineteenth of October,
+
+00:04:28.467 --> 00:04:33.503
+a program drained a Hyderabad lender with
+one hundred and eighty-three transfers in
+
+00:04:33.503 --> 00:04:34.777
+eighty-seven minutes.
+
+00:04:35.777 --> 00:04:40.053
+And it gives no source, no lender name
+and no method. Note the wording too.
+
+00:04:40.053 --> 00:04:41.878
+It says a program, not an agent.
+
+00:04:42.878 --> 00:04:44.969
+So what does the local reporting say?
+
+00:04:45.969 --> 00:04:48.486
+Siasat, on the twenty-third of October.
+
+00:04:48.486 --> 00:04:53.584
+Unidentified persons gained unauthorised
+access to the systems and the API of a
+
+00:04:53.584 --> 00:04:56.166
+Hyderabad non-banking financial company.
+
+00:04:56.166 --> 00:05:00.766
+They made one hundred and eighty-three
+unauthorised transfers to fifty-two suspected
+
+00:05:00.766 --> 00:05:01.916
+beneficiary accounts,
+
+00:05:01.916 --> 00:05:05.420
+between ten thirty-one and eleven
+fifty-eight on the nineteenth,
+
+00:05:05.420 --> 00:05:08.049
+taking more than three
+point three crore rupees.
+
+00:05:08.049 --> 00:05:12.840
+The chief financial officer complained to
+the Telangana Cyber Security Bureau on the
+
+00:05:12.840 --> 00:05:15.921
+twentieth, and police blocked
+about forty lakh rupees.
+
+00:05:16.921 --> 00:05:18.063
+The numbers line up.
+
+00:05:18.063 --> 00:05:22.574
+One hundred and eighty-three transfers,
+and the window is eighty-seven minutes.
+
+00:05:23.574 --> 00:05:28.011
+They do. But that report does not
+mention AI or automated tools at all.
+
+00:05:29.011 --> 00:05:32.504
+So here's where I'd be
+careful. The incident matches.
+
+00:05:32.504 --> 00:05:34.942
+The AI link comes only from Group-IB.
+
+00:05:35.942 --> 00:05:37.806
+That's how the brief records it.
+
+00:05:37.806 --> 00:05:41.359
+The AI link for the Hyderabad
+loss is Group-IB's claim alone,
+
+00:05:41.359 --> 00:05:43.923
+unsupported by the police
+account available,
+
+00:05:43.923 --> 00:05:48.699
+and it is not counted as an established
+agent incident. There's a related warning.
+
+00:05:48.699 --> 00:05:53.474
+On the twelfth of November the same Telangana
+bureau warned non-banking lenders and
+
+00:05:53.474 --> 00:05:57.847
+fintechs about AI-assisted tooling
+against payment and disbursement systems.
+
+00:05:57.847 --> 00:05:59.515
+But it didn't cite this case.
+
+00:06:00.515 --> 00:06:04.731
+And the method, API access and
+rapid disbursals to many accounts,
+
+00:06:04.731 --> 00:06:06.937
+resembles something already filed.
+
+00:06:07.937 --> 00:06:11.386
+It matches the CERT-In advisory
+on a group called CRAFTY FALCON,
+
+00:06:11.386 --> 00:06:14.296
+which is in the database.
+But no source links the two.
+
+00:06:14.296 --> 00:06:18.283
+My read is that it's a plausible pattern,
+and nothing more than a pattern.
+
+00:06:19.283 --> 00:06:24.118
+My read is that it shows how a vendor
+figure can carry an incident along with it.
+
+00:06:24.118 --> 00:06:28.416
+Someone reading the landing page would
+count Hyderabad as an agent case.
+
+00:06:28.416 --> 00:06:31.102
+Someone reading the
+police account would not.
+
+00:06:32.102 --> 00:06:34.065
+There's one more unexplained figure.
+
+00:06:34.065 --> 00:06:38.265
+The landing page says one campaign hit
+more than two hundred organisations in
+
+00:06:38.265 --> 00:06:41.156
+fourteen countries in eleven
+days, without naming it.
+
+00:06:41.156 --> 00:06:45.737
+CrowdStrike's original VAPOR PANDA figure
+was more than two hundred organisations in
+
+00:06:45.737 --> 00:06:49.937
+at least fourteen countries. But Group-IB
+doesn't say it's the same campaign.
+
+00:06:50.937 --> 00:06:52.963
+So what's not established, in one go?
+
+00:06:53.963 --> 00:06:56.573
+The identities and countries
+of the fifty-four.
+
+00:06:56.573 --> 00:06:59.627
+Which frameworks or models
+were used where. The losses.
+
+00:06:59.627 --> 00:07:02.293
+Whether the Hyderabad loss
+involved an AI agent.
+
+00:07:02.293 --> 00:07:05.014
+And how the fifty-four and
+the twenty-six relate.
+
+00:07:11.264 --> 00:07:15.734
+Second item. Silent Push has published
+on the Perplexity Cairn campaign.
+
+00:07:15.734 --> 00:07:18.155
+That's the one already in the database.
+
+00:07:19.155 --> 00:07:20.878
+It repeats Perplexity's account:
+
+00:07:20.878 --> 00:07:23.840
+the twenty-fourth of October
+to the eighth of November,
+
+00:07:23.840 --> 00:07:28.256
+about forty-eight thousand requests in
+thirteen minutes on the second of November,
+
+00:07:28.256 --> 00:07:32.026
+all attempts blocked at Perplexity.
+Then it adds passive-DNS findings.
+
+00:07:32.026 --> 00:07:35.712
+The attacker's server held live
+workspaces for Perplexity and two unnamed
+
+00:07:35.712 --> 00:07:36.712
+organisations.
+
+00:07:37.712 --> 00:07:41.637
+So two other organisations were being
+worked on from the same server.
+
+00:07:42.637 --> 00:07:44.336
+Live workspaces for them, yes.
+
+00:07:44.336 --> 00:07:48.073
+No new victims are reported, and
+Silent Push makes no attribution.
+
+00:07:48.073 --> 00:07:52.716
+Three disposable email domains moved their
+mail records to a shared Hetzner server
+
+00:07:52.716 --> 00:07:56.227
+between the thirty-first of
+October and the third of November.
+
+00:07:56.227 --> 00:08:00.649
+Silent Push says that points to a public
+disposable-email service rather than mail
+
+00:08:00.649 --> 00:08:02.483
+infrastructure the attacker built.
+
+00:08:02.483 --> 00:08:07.013
+Two of those domains briefly sat on M two
+four seven addresses that served more than
+
+00:08:07.013 --> 00:08:09.494
+two hundred and forty
+similarly named domains,
+
+00:08:09.494 --> 00:08:12.568
+which Silent Push says it has
+not linked to the attacker.
+
+00:08:13.568 --> 00:08:14.635
+And the consoles?
+
+00:08:15.635 --> 00:08:20.609
+Silent Push reports modified Cairn consoles
+with Chinese-language titles describing
+
+00:08:20.609 --> 00:08:23.247
+an authorised penetration
+testing workbench.
+
+00:08:23.247 --> 00:08:28.101
+One was seen on the eleventh of December
+with project and settings endpoints open
+
+00:08:28.101 --> 00:08:29.480
+without authentication.
+
+00:08:30.480 --> 00:08:32.366
+That's the dual-use point again.
+
+00:08:32.366 --> 00:08:36.432
+A tool labelled as a testing workbench,
+sitting open on the internet.
+
+00:08:37.432 --> 00:08:39.306
+The existing entry is unchanged.
+
+00:08:39.306 --> 00:08:43.640
+Perplexity's own post still returns an
+access error, so it wasn't re-read.
+
+00:08:49.890 --> 00:08:52.322
+Quick run through what was
+looked at and left out.
+
+00:08:53.322 --> 00:08:54.747
+A Vite dev-server flaw,
+
+00:08:54.747 --> 00:08:59.705
+exploited from about the first of December
+and added to the CISA known exploited
+
+00:08:59.705 --> 00:09:01.007
+list on the eleventh.
+
+00:09:01.007 --> 00:09:05.964
+An automated digest says the first payloads
+harvested AI-provider keys and agent
+
+00:09:05.964 --> 00:09:07.018
+credential files.
+
+00:09:07.018 --> 00:09:10.856
+The brief found no primary source
+for the agent-credential detail,
+
+00:09:10.856 --> 00:09:15.509
+so it's conventional exploitation and out
+of scope unless an agent role appears.
+
+00:09:16.509 --> 00:09:21.141
+The same digest mentioned servers being
+compromised again after coming back from
+
+00:09:21.141 --> 00:09:22.141
+isolation.
+
+00:09:23.141 --> 00:09:27.520
+Within five to fifteen minutes, in the
+NemesIIS case. No AI role is stated.
+
+00:09:27.520 --> 00:09:28.746
+There's also SymJack,
+
+00:09:28.746 --> 00:09:33.358
+a symlink trick that turns an agent's
+copy command into a malicious tool-server
+
+00:09:33.358 --> 00:09:37.037
+registration. It's a proof of
+concept published in May, so old.
+
+00:09:37.037 --> 00:09:40.999
+Silent Push's CyberStrikeAI console
+counts from the eighth of December had no
+
+00:09:40.999 --> 00:09:41.999
+victims.
+
+00:09:41.999 --> 00:09:47.072
+A Unit forty-two post on the fourteenth
+about an extortion group had no agent role
+
+00:09:47.072 --> 00:09:49.608
+in its title or listing, and wasn't read.
+
+00:09:49.608 --> 00:09:53.927
+And the SOCRadar post on NemesIIS and
+government servers still returns an access
+
+00:09:53.927 --> 00:09:54.927
+error.
+
+00:10:01.177 --> 00:10:02.564
+One adjacent item.
+
+00:10:03.564 --> 00:10:07.743
+The G twenty meeting in Miami, on the
+fourteenth and fifteenth of December,
+
+00:10:07.743 --> 00:10:08.743
+Australian time.
+
+00:10:08.743 --> 00:10:12.727
+Pre-meeting coverage says Albanese
+met Anthropic's Dario Amodei first,
+
+00:10:12.727 --> 00:10:15.516
+and was due to meet Sundar
+Pichai and Sam Altman,
+
+00:10:15.516 --> 00:10:18.817
+telling the companies to be a
+solution, not an accelerant.
+
+00:10:18.817 --> 00:10:22.598
+No account of the meetings' outcome
+or a joint statement was found,
+
+00:10:22.598 --> 00:10:24.855
+and one report returned an access error.
+
+00:10:25.855 --> 00:10:27.049
+And the other sources?
+
+00:10:28.049 --> 00:10:30.276
+Standing sources show nothing in scope.
+
+00:10:30.276 --> 00:10:34.845
+Anthropic's newsroom, OpenAI's misalignment
+index, the UK AI Security Institute,
+
+00:10:34.845 --> 00:10:38.557
+METR, Unit forty-two, GreyNoise
+and the rest had no new incident.
+
+00:10:38.557 --> 00:10:42.669
+The non-English sweep turned up a
+Korean summary of the Group-IB report,
+
+00:10:42.669 --> 00:10:44.839
+but the English search found it first.
+
+00:10:51.089 --> 00:10:52.411
+What should people watch?
+
+00:10:53.411 --> 00:10:58.198
+From Group-IB, the full report's case list,
+any victim or regulator confirmation,
+
+00:10:58.198 --> 00:11:02.457
+and whether the Telangana Cyber Security
+Bureau says the Hyderabad loss involved an
+
+00:11:02.457 --> 00:11:03.457
+agent.
+
+00:11:03.457 --> 00:11:06.767
+From the G twenty, the outcome
+of the Albanese meetings,
+
+00:11:06.767 --> 00:11:10.371
+and FSOC replies are due on
+the twenty-second of December.
+
+00:11:11.371 --> 00:11:12.886
+And the carried-forward items.
+
+00:11:13.886 --> 00:11:15.219
+There are a lot of them.
+
+00:11:15.219 --> 00:11:16.440
+The reach of AI Hulud,
+
+00:11:16.440 --> 00:11:20.826
+the ARTEX confirmed compromises and any
+link to Storm thirty-three fifty-eight,
+
+00:11:20.826 --> 00:11:22.936
+government server counts for NemesIIS,
+
+00:11:22.936 --> 00:11:26.934
+the telecom identities in the CrowdStrike
+item, GitLab's wording change,
+
+00:11:26.934 --> 00:11:30.931
+and the Zotero tool server entry point.
+Those carry over from yesterday.
+
+00:11:32.581 --> 00:11:34.587
+Thank you for listening. Goodbye.

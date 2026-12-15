@@ -1027,5 +1027,22 @@
     "transcript": "audio/ep077.transcript.html",
     "vtt": "audio/ep077.vtt",
     "cover": "covers/ep077.jpg"
+  },
+  {
+    "no": 78,
+    "guid": "the-incident-log-ep078",
+    "date": "2026-12-15",
+    "title": "Group-IB's financial heist count",
+    "summary": "Group-IB's Heist on Autopilot report counts AI-driven intrusions at fifty-four financial organisations, with six banks and nine payment companies confirmed compromised, though its Hyderabad lender case is not tied to AI by local reporting; Silent Push adds infrastructure detail on the Perplexity Cairn campaign.",
+    "file": "audio/ep078.mp3",
+    "bytes": 4265701,
+    "duration": "00:11:46",
+    "published": "2026-12-15T07:53:04Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep078.chapters.json",
+    "transcript": "audio/ep078.transcript.html",
+    "vtt": "audio/ep078.vtt",
+    "cover": "covers/ep078.jpg"
   }
 ]
