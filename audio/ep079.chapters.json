@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 39.97,
+      "title": "A credential stealer through the DEUTZ updater"
+    },
+    {
+      "startTime": 327.388,
+      "title": "Infomaniak's database backups"
+    },
+    {
+      "startTime": 445.759,
+      "title": "France tests agents on a tunnel ventilation rig"
+    },
+    {
+      "startTime": 680.981,
+      "title": "Smaller items and the same week"
+    },
+    {
+      "startTime": 781.778,
+      "title": "What to watch next"
+    }
+  ]
+}

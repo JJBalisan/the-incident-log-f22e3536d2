@@ -1044,5 +1044,22 @@
     "transcript": "audio/ep078.transcript.html",
     "vtt": "audio/ep078.vtt",
     "cover": "covers/ep078.jpg"
+  },
+  {
+    "no": 79,
+    "guid": "the-incident-log-ep079",
+    "date": "2026-12-16",
+    "title": "A stealer through the DEUTZ updater",
+    "summary": "Microsoft says an agentic framework was likely used to push a credential stealer through DEUTZ's SerDia updater; also Infomaniak's stolen database backups and France's INESIA agent tests on a tunnel ventilation testbed.",
+    "file": "audio/ep079.mp3",
+    "bytes": 4998010,
+    "duration": "00:13:48",
+    "published": "2026-12-16T07:54:43Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep079.chapters.json",
+    "transcript": "audio/ep079.transcript.html",
+    "vtt": "audio/ep079.vtt",
+    "cover": "covers/ep079.jpg"
   }
 ]
