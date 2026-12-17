@@ -1061,5 +1061,22 @@
     "transcript": "audio/ep079.transcript.html",
     "vtt": "audio/ep079.vtt",
     "cover": "covers/ep079.jpg"
+  },
+  {
+    "no": 80,
+    "guid": "the-incident-log-ep080",
+    "date": "2026-12-17",
+    "title": "A breach at the Justice Department",
+    "summary": "The Justice Department confirms an incident on a legacy system while security firms disagree over what was taken. Plus five cases not previously filed: hex.pm, Fortra, the American Bar Association, Huntress's ARTEX intrusions and Fnatic.",
+    "file": "audio/ep080.mp3",
+    "bytes": 6223833,
+    "duration": "00:17:12",
+    "published": "2026-12-17T07:55:33Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep080.chapters.json",
+    "transcript": "audio/ep080.transcript.html",
+    "vtt": "audio/ep080.vtt",
+    "cover": "covers/ep080.jpg"
   }
 ]

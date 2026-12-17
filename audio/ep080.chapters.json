@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 40.546,
+      "title": "Intrusion at the Justice Department"
+    },
+    {
+      "startTime": 279.775,
+      "title": "A researcher's agent hits hex.pm"
+    },
+    {
+      "startTime": 543.571,
+      "title": "Fortra revokes every licence"
+    },
+    {
+      "startTime": 639.879,
+      "title": "The American Bar Association goes dark"
+    },
+    {
+      "startTime": 720.783,
+      "title": "Huntress traces ARTEX intrusions"
+    },
+    {
+      "startTime": 846.141,
+      "title": "Fnatic says fans' data was accessed"
+    },
+    {
+      "startTime": 915.525,
+      "title": "Checked and left out"
+    },
+    {
+      "startTime": 982.904,
+      "title": "What to watch next"
+    }
+  ]
+}
