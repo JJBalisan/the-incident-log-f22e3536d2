@@ -1,0 +1,33 @@
+name: Episode badge
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  badge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /show.json
+            /tests/check_badge.py
+      - name: Render sample labels with the kit font
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          py="$RUNNER_TEMP/venv/bin/python"
+          "$py" -m pip install --only-binary=:all: Pillow==13.0.0
+          # The test verifies the file digest before Pillow opens it.
+          rev=76fca9fd0bb4ea46583f92e978660f3984ab9442
+          base="https://raw.githubusercontent.com/google/fonts/$rev"
+          curl -fsS --retry 2 "$base/ofl/montserrat/Montserrat%5Bwght%5D.ttf" \
+            -o "$RUNNER_TEMP/badge.ttf"
+          "$py" -I tests/check_badge.py "$RUNNER_TEMP/badge.ttf"
