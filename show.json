@@ -15,8 +15,8 @@
       140
     ],
     "format": "EP {no}",
-    "font": "/System/Library/Fonts/Avenir Next.ttc",
-    "index": 8,
+    "font": "fonts/montserrat/Montserrat[wght].ttf",
+    "variation": "ExtraBold",
     "size": 130,
     "max_width": 470
   }
