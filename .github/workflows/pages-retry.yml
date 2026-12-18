@@ -19,8 +19,9 @@
 # Nor one on the alert posting alone: a group holds one pending job by
 # default and cancels the one before it, which would lose that alert.
 # Instead, two failed deploys that alert within seconds of each other (#30)
-# may both open an issue, and each then closes every open alert issue but
-# the oldest as a duplicate (see post_alert), so one stays open.
+# may both open an issue; each then copies every other open alert issue's
+# text to the oldest and closes it (see post_alert), so one stays open and
+# holds every alert. Only issues this workflow opened are ever closed.
 name: pages-retry
 on:
   workflow_run:
@@ -141,50 +142,117 @@ jobs:
             fi
           }
           # BEGIN post_alert: the same in both jobs (tests/check_pages_retry.py)
-          # alert_issues: print the numbers of the open issues titled
-          # ISSUE_TITLE, oldest first. Lists the open issues rather than
-          # searching: search lags new issues by seconds or more, which is
-          # just when two alerts race (#30).
+          # Alert issues are found by listing every open issue, not by search,
+          # which lags new issues by seconds or more: just when two alerts race
+          # (#30). Only issues github-actions[bot] opened with ISSUE_TITLE and
+          # ALERT_MARK in the body count, so no one else's issue is used or closed.
+          ALERT_MARK='<!-- pages-retry-alert -->'
+          # alert_warn TEXT: a warning in the log and in the step summary.
+          alert_warn() {
+            echo "::warning title=Pages alert issue::$1"
+            printf '\n> [!WARNING]\n> %s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+          }
+          # alert_issues: print the numbers of the open alert issues, oldest
+          # first. Fails if any page of the listing could not be read.
           alert_issues() {
-            local list n t
-            list=$(gh_retry gh issue list --state open --limit 1000 \
-                --json number,title --jq '.[] | "\(.number)\t\(.title)"') ||
+            local list n login marked t
+            list=$(gh_retry gh api --paginate \
+                "repos/$GH_REPO/issues?state=open&per_page=100" \
+                --jq '.[] | select(.pull_request == null) | "\(.number)\t\(.user.login)\t\(.body // "" | contains("<!-- pages-retry-alert -->"))\t\(.title)"') ||
               return 1
-            while IFS=$'\t' read -r n t; do
-              if [ "$t" = "$ISSUE_TITLE" ]; then echo "$n"; fi
+            while IFS=$'\t' read -r n login marked t; do
+              if [ "$login" = "github-actions[bot]" ] && [ "$marked" = true ] &&
+                  [ "$t" = "$ISSUE_TITLE" ]; then
+                echo "$n"
+              fi
             done <<< "$list" | sort -n
           }
-          # post_alert BODY: comment BODY on the oldest open alert issue, or
-          # open one. Two runs alerting at once can both find none and each
-          # open one, so after opening, the open alert issues are listed
-          # again and all but the oldest are closed as its duplicates. Of two
-          # such runs, the second to list sees both issues, so one stays
-          # open. A run whose own issue is closed copies BODY to the oldest.
+          # in_list N LIST: whether N is one of LIST's lines.
+          in_list() { [[ $'\n'$2$'\n' == *$'\n'$1$'\n'* ]]; }
+          # has_text N TEXT: whether issue N's body or a comment on it holds
+          # TEXT. A failed read counts as no, which at worst copies twice.
+          has_text() {
+            local all
+            all=$(gh_retry gh issue view "$1" --json body,comments \
+                --jq '.body, .comments[].body') || return 1
+            [[ $all == *"$2"* ]]
+          }
+          # copy_to TO N: put the text of alert issue N on alert issue TO, once.
+          copy_to() {
+            local text
+            if has_text "$1" "<!-- pages-retry-copy-of: $2 -->"; then return 0; fi
+            text=$(gh_retry gh issue view "$2" --json body --jq .body) || return 1
+            gh_retry gh issue comment "$1" --body "#$2 was opened for another failed deploy at the same moment, and is closed as a duplicate of this issue:
+
+          $text
+          <!-- pages-retry-copy-of: $2 -->"
+          }
+          # post_alert BODY: put BODY on the oldest open alert issue, opening one
+          # if there is none. Two runs alerting at once can both find none and
+          # each open one, so it lists them again until BODY is on the oldest:
+          # of two such runs, the second to list sees both. Each other alert
+          # issue it sees has its text copied to the oldest, then is closed; one
+          # whose copy or close fails stays open, with a warning. If the issue
+          # holding BODY is closed meanwhile (say by a person), the next round
+          # puts BODY on the oldest open one, or opens a new one. Fails only when
+          # BODY is on no alert issue this run saw open.
           post_alert() {
-            local body=$1 found oldest url mine n
-            found=$(alert_issues) || found=""
-            oldest=${found%%$'\n'*}
-            if [ -n "$oldest" ]; then
-              gh_retry gh issue comment "$oldest" --body "$body"
-              return
-            fi
-            # A create that errors after the issue was made can leave a
-            # duplicate; that beats no alert.
-            url=$(gh_retry gh issue create --title "$ISSUE_TITLE" \
-                --body "$body") || return 1
-            echo "Opened $url"
-            mine=${url##*/}
-            found=$(alert_issues) || return 0
-            oldest=${found%%$'\n'*}
-            for n in $found; do
-              if [ "$n" = "$oldest" ]; then continue; fi
-              if [ "$n" = "$mine" ]; then
-                gh_retry gh issue comment "$oldest" --body "$body" || true
+            local body="$1
+
+          $ALERT_MARK" found oldest url mine="" on="" stuck="" left n round
+            for round in 1 2 3 4 5 6; do
+              if ! found=$(alert_issues); then
+                if [ -n "$on" ]; then
+                  alert_warn "Could not list the open alert issues, so duplicates of #$on may still be open."
+                  return 0
+                fi
+                alert_warn "Could not list the open alert issues, so the one opened here may be a duplicate."
+                found=""
               fi
-              gh_retry gh issue close "$n" --reason "not planned" \
-                --comment "Duplicate of #$oldest, opened by another failed deploy at the same moment." ||
-                true
+              oldest=${found%%$'\n'*}
+              if [ -z "$oldest" ]; then
+                url=$(gh_retry gh issue create --title "$ISSUE_TITLE" \
+                    --body "$body") || return 1
+                echo "Opened $url"
+                mine=${url##*/}
+                on=$mine
+                continue # list again: another run may have opened one too
+              fi
+              # Done once BODY is on the oldest and the rest could not be closed.
+              left=""
+              for n in $found; do
+                if [ "$n" != "$oldest" ] && ! in_list "$n" "$stuck"; then left=yes; fi
+              done
+              if [ "$on" = "$oldest" ] && [ -z "$left" ]; then return 0; fi
+              if [ "$on" != "$oldest" ]; then
+                if [ -n "$mine" ] && in_list "$mine" "$found"; then
+                  : # this run's issue is still open: copied to the oldest below
+                elif [ -n "$mine" ] &&
+                    has_text "$oldest" "<!-- pages-retry-copy-of: $mine -->"; then
+                  on=$oldest # another run copied it there before closing it
+                elif gh_retry gh issue comment "$oldest" --body "$body"; then
+                  on=$oldest
+                else
+                  return 1
+                fi
+              fi
+              for n in $found; do
+                if [ "$n" = "$oldest" ] || in_list "$n" "$stuck"; then continue; fi
+                if ! copy_to "$oldest" "$n"; then
+                  alert_warn "Could not copy alert issue #$n to #$oldest, so #$n stays open."
+                  stuck="$stuck"$'\n'"$n"
+                  continue
+                fi
+                if [ "$n" = "$mine" ]; then on=$oldest; fi
+                if ! gh_retry gh issue close "$n" --reason "not planned" \
+                    --comment "Duplicate of #$oldest, which now holds this issue's text."; then
+                  alert_warn "Could not close alert issue #$n, a duplicate of #$oldest."
+                  stuck="$stuck"$'\n'"$n"
+                fi
+              done
             done
+            if [ -z "$on" ]; then return 1; fi
+            alert_warn "The open alert issues were still changing after $round rounds; this alert is on #$on."
           }
           # END post_alert
           trap 'rc=$?; if [ "$rc" -ne 0 ]; then set +e; alert; fi; exit "$rc"' EXIT
@@ -294,50 +362,117 @@ jobs:
           echo "::error title=Pages deploy may have failed::${HEAD_SHA:0:7}: the retry job ended $RETRY_RESULT without alerting. $RUN_URL"
           printf '%s\n' "$body" >> "$GITHUB_STEP_SUMMARY"
           # BEGIN post_alert: the same in both jobs (tests/check_pages_retry.py)
-          # alert_issues: print the numbers of the open issues titled
-          # ISSUE_TITLE, oldest first. Lists the open issues rather than
-          # searching: search lags new issues by seconds or more, which is
-          # just when two alerts race (#30).
+          # Alert issues are found by listing every open issue, not by search,
+          # which lags new issues by seconds or more: just when two alerts race
+          # (#30). Only issues github-actions[bot] opened with ISSUE_TITLE and
+          # ALERT_MARK in the body count, so no one else's issue is used or closed.
+          ALERT_MARK='<!-- pages-retry-alert -->'
+          # alert_warn TEXT: a warning in the log and in the step summary.
+          alert_warn() {
+            echo "::warning title=Pages alert issue::$1"
+            printf '\n> [!WARNING]\n> %s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+          }
+          # alert_issues: print the numbers of the open alert issues, oldest
+          # first. Fails if any page of the listing could not be read.
           alert_issues() {
-            local list n t
-            list=$(gh_retry gh issue list --state open --limit 1000 \
-                --json number,title --jq '.[] | "\(.number)\t\(.title)"') ||
+            local list n login marked t
+            list=$(gh_retry gh api --paginate \
+                "repos/$GH_REPO/issues?state=open&per_page=100" \
+                --jq '.[] | select(.pull_request == null) | "\(.number)\t\(.user.login)\t\(.body // "" | contains("<!-- pages-retry-alert -->"))\t\(.title)"') ||
               return 1
-            while IFS=$'\t' read -r n t; do
-              if [ "$t" = "$ISSUE_TITLE" ]; then echo "$n"; fi
+            while IFS=$'\t' read -r n login marked t; do
+              if [ "$login" = "github-actions[bot]" ] && [ "$marked" = true ] &&
+                  [ "$t" = "$ISSUE_TITLE" ]; then
+                echo "$n"
+              fi
             done <<< "$list" | sort -n
           }
-          # post_alert BODY: comment BODY on the oldest open alert issue, or
-          # open one. Two runs alerting at once can both find none and each
-          # open one, so after opening, the open alert issues are listed
-          # again and all but the oldest are closed as its duplicates. Of two
-          # such runs, the second to list sees both issues, so one stays
-          # open. A run whose own issue is closed copies BODY to the oldest.
+          # in_list N LIST: whether N is one of LIST's lines.
+          in_list() { [[ $'\n'$2$'\n' == *$'\n'$1$'\n'* ]]; }
+          # has_text N TEXT: whether issue N's body or a comment on it holds
+          # TEXT. A failed read counts as no, which at worst copies twice.
+          has_text() {
+            local all
+            all=$(gh_retry gh issue view "$1" --json body,comments \
+                --jq '.body, .comments[].body') || return 1
+            [[ $all == *"$2"* ]]
+          }
+          # copy_to TO N: put the text of alert issue N on alert issue TO, once.
+          copy_to() {
+            local text
+            if has_text "$1" "<!-- pages-retry-copy-of: $2 -->"; then return 0; fi
+            text=$(gh_retry gh issue view "$2" --json body --jq .body) || return 1
+            gh_retry gh issue comment "$1" --body "#$2 was opened for another failed deploy at the same moment, and is closed as a duplicate of this issue:
+
+          $text
+          <!-- pages-retry-copy-of: $2 -->"
+          }
+          # post_alert BODY: put BODY on the oldest open alert issue, opening one
+          # if there is none. Two runs alerting at once can both find none and
+          # each open one, so it lists them again until BODY is on the oldest:
+          # of two such runs, the second to list sees both. Each other alert
+          # issue it sees has its text copied to the oldest, then is closed; one
+          # whose copy or close fails stays open, with a warning. If the issue
+          # holding BODY is closed meanwhile (say by a person), the next round
+          # puts BODY on the oldest open one, or opens a new one. Fails only when
+          # BODY is on no alert issue this run saw open.
           post_alert() {
-            local body=$1 found oldest url mine n
-            found=$(alert_issues) || found=""
-            oldest=${found%%$'\n'*}
-            if [ -n "$oldest" ]; then
-              gh_retry gh issue comment "$oldest" --body "$body"
-              return
-            fi
-            # A create that errors after the issue was made can leave a
-            # duplicate; that beats no alert.
-            url=$(gh_retry gh issue create --title "$ISSUE_TITLE" \
-                --body "$body") || return 1
-            echo "Opened $url"
-            mine=${url##*/}
-            found=$(alert_issues) || return 0
-            oldest=${found%%$'\n'*}
-            for n in $found; do
-              if [ "$n" = "$oldest" ]; then continue; fi
-              if [ "$n" = "$mine" ]; then
-                gh_retry gh issue comment "$oldest" --body "$body" || true
+            local body="$1
+
+          $ALERT_MARK" found oldest url mine="" on="" stuck="" left n round
+            for round in 1 2 3 4 5 6; do
+              if ! found=$(alert_issues); then
+                if [ -n "$on" ]; then
+                  alert_warn "Could not list the open alert issues, so duplicates of #$on may still be open."
+                  return 0
+                fi
+                alert_warn "Could not list the open alert issues, so the one opened here may be a duplicate."
+                found=""
               fi
-              gh_retry gh issue close "$n" --reason "not planned" \
-                --comment "Duplicate of #$oldest, opened by another failed deploy at the same moment." ||
-                true
+              oldest=${found%%$'\n'*}
+              if [ -z "$oldest" ]; then
+                url=$(gh_retry gh issue create --title "$ISSUE_TITLE" \
+                    --body "$body") || return 1
+                echo "Opened $url"
+                mine=${url##*/}
+                on=$mine
+                continue # list again: another run may have opened one too
+              fi
+              # Done once BODY is on the oldest and the rest could not be closed.
+              left=""
+              for n in $found; do
+                if [ "$n" != "$oldest" ] && ! in_list "$n" "$stuck"; then left=yes; fi
+              done
+              if [ "$on" = "$oldest" ] && [ -z "$left" ]; then return 0; fi
+              if [ "$on" != "$oldest" ]; then
+                if [ -n "$mine" ] && in_list "$mine" "$found"; then
+                  : # this run's issue is still open: copied to the oldest below
+                elif [ -n "$mine" ] &&
+                    has_text "$oldest" "<!-- pages-retry-copy-of: $mine -->"; then
+                  on=$oldest # another run copied it there before closing it
+                elif gh_retry gh issue comment "$oldest" --body "$body"; then
+                  on=$oldest
+                else
+                  return 1
+                fi
+              fi
+              for n in $found; do
+                if [ "$n" = "$oldest" ] || in_list "$n" "$stuck"; then continue; fi
+                if ! copy_to "$oldest" "$n"; then
+                  alert_warn "Could not copy alert issue #$n to #$oldest, so #$n stays open."
+                  stuck="$stuck"$'\n'"$n"
+                  continue
+                fi
+                if [ "$n" = "$mine" ]; then on=$oldest; fi
+                if ! gh_retry gh issue close "$n" --reason "not planned" \
+                    --comment "Duplicate of #$oldest, which now holds this issue's text."; then
+                  alert_warn "Could not close alert issue #$n, a duplicate of #$oldest."
+                  stuck="$stuck"$'\n'"$n"
+                fi
+              done
             done
+            if [ -z "$on" ]; then return 1; fi
+            alert_warn "The open alert issues were still changing after $round rounds; this alert is on #$on."
           }
           # END post_alert
           post_alert "$body" && exit 0
