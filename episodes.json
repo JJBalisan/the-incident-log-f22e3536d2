@@ -80,7 +80,7 @@
   {
     "no": 7,
     "date": "2026-09-18",
-    "title": "Plugin Four Shell",
+    "title": "Plugin4Shell",
     "summary": "Air Security discloses a flaw in how four coding agents install plugins, giving zero-click code execution, with two vendors patched and two not; plus Anthropic's first published internal monitoring figures.",
     "file": "audio/ep007.mp3",
     "bytes": 8070172,
@@ -795,7 +795,7 @@
     "no": 59,
     "date": "2026-11-12",
     "title": "A Cairn fork on Chinese models",
-    "summary": "Unit 42 reports a China-nexus cluster ran a customised Cairn fork on Zhipu GLM and DeepSeek models in 25 operations, with access confirmed at nine organisations; plus ARTEX, agent impersonation and agent-identity follow-ups.",
+    "summary": "Unit 42 reports a China-nexus cluster ran a customised Cairn fork on Zhipu GLM and DeepSeek models in 25 operations, with access confirmed at nine organisations; plus ARTEX, agent impersonation and agent-identity follow-ups. Corrected 18 December 2026: access is now said to be confirmed at nine organisations, the number of cases the episode lists, not ten.",
     "file": "audio/ep059r1.mp3",
     "bytes": 4593828,
     "duration": "00:12:40",
