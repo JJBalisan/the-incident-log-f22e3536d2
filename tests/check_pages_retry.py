@@ -1,10 +1,13 @@
-"""Checks on the alert issue logic in .github/workflows/pages-retry.yml.
+"""Checks on the alert in .github/workflows/pages-retry.yml.
 
-Runs each script that posts the alert issue under bash, against a fake
-`gh` that keeps issues in a temporary folder. Nothing reaches GitHub.
-Needs bash and timeout (Git Bash on Windows; set PAGES_RETRY_BASH to its
-bash.exe if another bash comes first on PATH). PAGES_RETRY_WORKFLOW
-points the checks at another copy of the workflow, for mutation runs.
+A failed deploy alerts by commenting on one standing issue, whose number
+is in the PAGES_ALERT_ISSUE repository variable, and reopening it if it
+is closed (#30). These checks run each script that posts the alert
+under bash, against a fake `gh` that keeps issues in a temporary folder
+and answers as the GitHub API does. Nothing reaches GitHub. Needs bash
+and timeout (Git Bash on Windows; set PAGES_RETRY_BASH to its bash.exe
+if another bash comes first on PATH). PAGES_RETRY_WORKFLOW points the
+checks at another copy of the workflow, for mutation runs.
 
 Run: python3 -I tests/check_pages_retry.py
 """
@@ -25,20 +28,17 @@ WORKFLOW = pathlib.Path(
     os.environ.get("PAGES_RETRY_WORKFLOW")
     or ROOT / ".github" / "workflows" / "pages-retry.yml"
 )
-TITLE = "Pages deploy failed after retries"
-BOT = "github-actions[bot]"
-MARK = "<!-- pages-retry-alert -->"
+ISSUE = 41
 
-# Stands in for gh. Issues live in $STATE/state.json. Each call gets an
-# id, RACER.KIND.K: the K-th call of that kind (list, create, comment,
-# close, view) by that racer, retries included. $STATE/plan.json
-# scripts the interleaving:
-#   barrier: each racer's first list is read, then held until every
-#     racer has read one, so all of them find no issue (#30);
-#   wait: {call: other}: call waits until other has finished;
-#   after: {call: [action]}: done as soon as call is: ["close", n] (a
-#     person closes issue n) or ["add", {title, login, body}];
-#   fail: [glob]: calls whose id matches fail.
+# Stands in for gh, for the calls the alert may make, with the argument
+# shapes and JSON the real gh and API give; any other call fails and is
+# logged as unexpected. Issues live in $STATE/state.json. --jq takes
+# only a path such as .id, and is applied to the real JSON. Each call
+# gets an id, RACER.KIND.K (the K-th call of that kind by that racer,
+# retries included). $STATE/plan.json:
+#   barrier: each racer's first call waits until every racer has made
+#     one, so they all post at the same moment;
+#   fail: [glob]: calls whose id matches fail as a 5xx would.
 FAKE_GH = r'''
 import fnmatch
 import json
@@ -46,11 +46,10 @@ import os
 import pathlib
 import sys
 import time
-import urllib.parse
 
 STATE = pathlib.Path(os.environ["STATE"])
 RACER = os.environ["RACER"]
-MARK = "<!-- pages-retry-alert -->"
+REPO = os.environ["GH_REPO"]
 
 
 def lock():
@@ -74,110 +73,138 @@ def save(s):
     (STATE / "state.json").write_text(json.dumps(s), "utf-8")
 
 
-def wait_until(test, what):
-    end = time.time() + 30
-    while not test():
-        if time.time() > end:
-            sys.exit(f"fake gh: gave up waiting for {what}")
-        time.sleep(0.01)
+class Usage(Exception):
+    pass
 
 
-def flag(args, name):
-    return args[args.index("--" + name) + 1]
+def parse(args, flags, switches=()):
+    """Splits args into positionals and {flag: [values]}."""
+    pos, opts = [], {}
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in switches:
+            opts.setdefault(a, []).append(True)
+        elif a in flags:
+            if i + 1 == len(args):
+                raise Usage(f"{a} needs a value")
+            opts.setdefault(a, []).append(args[i + 1])
+            i += 1
+        elif a.startswith("-"):
+            raise Usage(f"unknown flag {a}")
+        else:
+            pos.append(a)
+        i += 1
+    return pos, opts
 
 
-def add(s, title, login, body, state="open", made_by=None):
-    s["counter"] += 1
-    s["issues"][str(s["counter"])] = dict(
-        title=title, login=login, body=body, state=state, comments=[],
-        made_by=made_by)
-    return s["counter"]
+def jq(data, expr):
+    """Applies a path such as .id or .a.b, as gh --jq prints it."""
+    if not expr.startswith(".") or not all(
+            p.isidentifier() for p in expr[1:].split(".")):
+        raise Usage(f"fake gh only takes --jq paths, not {expr!r}")
+    for part in expr[1:].split("."):
+        data = data.get(part) if isinstance(data, dict) else None
+    if data is None:
+        return "null\n"
+    if isinstance(data, str):
+        return data + "\n"
+    return json.dumps(data) + "\n"
 
 
-def run(s, kind, args):
-    if kind == "list" and args[0] == "api":
-        url = next(a for a in args if a.startswith("repos/"))
-        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
-        assert query["state"] == ["open"], url
-        per_page = int(query.get("per_page", ["30"])[0])
-        rows = sorted(
-            ((int(n), i) for n, i in s["issues"].items()
-             if i["state"] == "open"), reverse=True)
-        if "--paginate" not in args:
-            rows = rows[:per_page]
-        return "".join(
-            f"{n}\t{i['login']}\t{str(MARK in i['body']).lower()}"
-            f"\t{i['title']}\n" for n, i in rows), 0
-    if kind == "list":  # gh issue list --limit N, as the old code did
-        rows = sorted(
-            ((int(n), i) for n, i in s["issues"].items()
-             if i["state"] == "open"), reverse=True)
-        rows = rows[:int(flag(args, "limit"))]
-        return "".join(f"{n}\t{i['title']}\n" for n, i in rows), 0
-    if kind == "create":
-        n = add(s, flag(args, "title"), "github-actions[bot]",
-                flag(args, "body"), made_by=RACER)
-        return f"https://github.com/o/r/issues/{n}\n", 0
-    issue = s["issues"].get(args[2])
-    if issue is None:
-        return "", 1
-    if kind == "comment":
-        issue["comments"].append(flag(args, "body"))
-        return "", 0
-    if kind == "close":
-        if issue["state"] == "closed":
-            sys.stderr.write(f"! Issue #{args[2]} is already closed\n")
-            return "", 0
-        issue["state"] = "closed"
-        if "--comment" in args:
-            issue["comments"].append(flag(args, "comment"))
-        return "", 0
-    if kind == "view":
-        texts = [issue["body"]]
-        if "comments" in flag(args, "json"):
-            texts += issue["comments"]
-        return "".join(t + "\n" for t in texts), 0
-    return "", 1
+def issue_of(s, number):
+    if not number.isdigit() or number not in s["issues"]:
+        return None
+    return s["issues"][number]
+
+
+def run(s, args):
+    """Returns (kind, stdout, stderr, code)."""
+    if args[:1] == ["api"]:
+        pos, opts = parse(
+            args[1:], {"--method", "-X", "-f", "--raw-field", "--jq"})
+        method = (opts.get("--method") or opts.get("-X") or ["GET"])[0]
+        fields = opts.get("-f", []) + opts.get("--raw-field", [])
+        prefix = f"repos/{REPO}/issues/"
+        if (method != "POST" or len(pos) != 1
+                or not pos[0].startswith(prefix)
+                or not pos[0].endswith("/comments")):
+            raise Usage(f"unexpected api call {args}")
+        number = pos[0][len(prefix):-len("/comments")]
+        if [f.split("=", 1)[0] for f in fields] != ["body"]:
+            raise Usage(f"comment needs exactly -f body=..., got {fields}")
+        issue = issue_of(s, number)
+        if issue is None:
+            return "comment", "", "gh: Not Found (HTTP 404)\n", 1
+        s["comment_ids"] += 1
+        comment = dict(id=s["comment_ids"], body=fields[0][5:],
+                       html_url=f"https://github.com/{REPO}/issues/"
+                       f"{number}#issuecomment-{s['comment_ids']}")
+        issue["comments"].append(comment)
+        out = jq(comment, opts["--jq"][0]) if "--jq" in opts else (
+            json.dumps(comment) + "\n")
+        return "comment", out, "", 0
+    if args[:2] == ["issue", "view"]:
+        pos, opts = parse(args[2:], {"--json", "--jq"})
+        if len(pos) != 1 or "--json" not in opts:
+            raise Usage(f"unexpected issue view {args}")
+        issue = issue_of(s, pos[0])
+        if issue is None:
+            return ("view", "", "GraphQL: Could not resolve to an issue "
+                    f"or pull request with the number of {pos[0]}.\n", 1)
+        data = {k: dict(number=int(pos[0]), state=issue["state"],
+                        title=issue["title"])[k]
+                for k in opts["--json"][0].split(",")}
+        out = jq(data, opts["--jq"][0]) if "--jq" in opts else (
+            json.dumps(data) + "\n")
+        return "view", out, "", 0
+    if args[:2] == ["issue", "reopen"]:
+        pos, opts = parse(args[2:], set())
+        issue = issue_of(s, pos[0]) if len(pos) == 1 else None
+        if issue is None:
+            raise Usage(f"unexpected issue reopen {args}")
+        if issue["state"] == "OPEN":
+            return "reopen", "", f"! Issue #{pos[0]} is already open\n", 0
+        issue["state"] = "OPEN"
+        return "reopen", "", f"✓ Reopened issue #{pos[0]}\n", 0
+    raise Usage(f"unexpected call {args}")
 
 
 def main():
     args = sys.argv[1:]
-    kind = "list" if args[0] == "api" else args[1]
     plan = json.loads((STATE / "plan.json").read_text("utf-8"))
+    kind = {"api": "comment"}.get(args[0]) or (
+        args[1] if len(args) > 1 else args[0])
     lock()
     s = load()
     key = f"{RACER}.{kind}"
     s["calls"][key] = s["calls"].get(key, 0) + 1
     call = f"{key}.{s['calls'][key]}"
-    s["log"].append(f"{call}: {' '.join(args)}")
+    s["log"].append([call, args])
     save(s)
     unlock()
-    if call in plan["wait"]:
-        other = STATE / "done" / plan["wait"][call]
-        wait_until(other.exists, other.name)
-    lock()
-    s = load()
-    if any(fnmatch.fnmatch(call, p) for p in plan["fail"]):
-        out, code = "", 1
-    else:
-        out, code = run(s, kind, args)
-    for action in plan["after"].get(call, []):
-        if action[0] == "close":
-            s["issues"][str(action[1])]["state"] = "closed"
-        else:
-            add(s, **action[1])
-        s["log"].append(f"after {call}: {action}")
-    save(s)
-    unlock()
-    if plan["barrier"] and call == f"{RACER}.list.1":
+    if plan["barrier"] and not (STATE / f"first.{RACER}").exists():
         (STATE / f"first.{RACER}").touch()
         racers = int(os.environ["RACERS"])
-        wait_until(
-            lambda: len(list(STATE.glob("first.*"))) >= racers, "barrier")
+        end = time.time() + 30
+        while len(list(STATE.glob("first.*"))) < racers:
+            if time.time() > end:
+                sys.exit("fake gh: gave up waiting at the barrier")
+            time.sleep(0.01)
+    lock()
+    s = load()
+    try:
+        if any(fnmatch.fnmatch(call, p) for p in plan["fail"]):
+            out, err, code = "", "gh: Server Error (HTTP 502)\n", 1
+        else:
+            _, out, err, code = run(s, args)
+    except Usage as e:
+        s["unexpected"].append(f"{call}: {e}")
+        out, err, code = "", f"fake gh: {e}\n", 1
+    save(s)
+    unlock()
     sys.stdout.buffer.write(out.encode())
-    (STATE / "done" / call).touch()
-    if code:
-        sys.stderr.write(f"fake gh: {call} failed\n")
+    sys.stderr.buffer.write(err.encode())
     sys.exit(code)
 
 
@@ -252,9 +279,8 @@ ALERT = "alert"
 
 
 @unittest.skipIf(bash() is None, "needs bash")
-class AlertIssueRaceTest(unittest.TestCase):
-    """Alerts posted at the same moment leave one open alert issue (#30),
-    which holds every run's details."""
+class StandingAlertIssueTest(unittest.TestCase):
+    """Every failed run comments on the standing issue and reopens it."""
 
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
@@ -267,29 +293,18 @@ class AlertIssueRaceTest(unittest.TestCase):
         self.fake = self.tmp / "fake_gh.py"
         self.fake.write_text(FAKE_GH, encoding="utf-8")
         self.state = self.tmp / "state"
-        (self.state / "done").mkdir(parents=True)
-        self.issues = {}
-        self.counter = 0
+        self.state.mkdir()
+        self.issues = {str(ISSUE): dict(
+            title="Pages deploy alerts", state="OPEN", comments=[])}
         self.outputs = []
 
-    def add_issue(self, title=TITLE, login=BOT, body=MARK, alert=True):
-        """Adds an open issue before the race; returns its number.
-
-        An alert is one the workflow opened earlier.
-        """
-        self.counter += 1
-        self.issues[str(self.counter)] = dict(
-            title=title, login=login, body=body, state="open",
-            comments=[], made_by="earlier" if alert else None)
-        return self.counter
-
-    def race(self, jobs, wait=None, after=None, fail=(), barrier=True):
+    def race(self, jobs, issue=str(ISSUE), fail=(), barrier=True):
         """Runs the jobs' scripts at once; returns their exit codes."""
         (self.state / "state.json").write_text(json.dumps(dict(
-            counter=self.counter, issues=self.issues, calls={}, log=[])))
+            issues=self.issues, comment_ids=1000, calls={}, log=[],
+            unexpected=[])))
         (self.state / "plan.json").write_text(json.dumps(dict(
-            barrier=barrier, wait=wait or {}, after=after or {},
-            fail=list(fail))))
+            barrier=barrier, fail=list(fail))))
         procs = []
         for n, job in enumerate(jobs):
             path = self.tmp / f"step{n}.sh"
@@ -305,7 +320,7 @@ class AlertIssueRaceTest(unittest.TestCase):
                 RACER=str(n),
                 RACERS=str(len(jobs)),
                 GH_TIMEOUT="60",
-                ISSUE_TITLE=TITLE,
+                ALERT_ISSUE=issue,
                 HEAD_SHA="0123456789abcdef0123456789abcdef01234567",
                 COMMIT_MSG=f"Add episode E{n}X\n\nBody",
                 SERVER_URL="https://github.com",
@@ -340,46 +355,34 @@ class AlertIssueRaceTest(unittest.TestCase):
         self.final = json.loads((self.state / "state.json").read_text())
         return codes
 
-    def text_of(self, n):
-        issue = self.final["issues"][str(n)]
-        return "\n".join([issue["body"]] + issue["comments"])
+    def tearDown(self):
+        # Whatever happened, only the expected calls were made: never
+        # an issue created, closed, listed or searched.
+        final = getattr(self, "final", None)
+        if final is not None:
+            self.assertEqual(final["unexpected"], [], final["log"])
+            self.assertEqual(sorted(final["issues"]), [str(ISSUE)])
 
-    def open_alerts(self):
-        """The open issues the workflow opened as alerts."""
-        return sorted(
-            int(n) for n, i in self.final["issues"].items()
-            if i["state"] == "open" and i["made_by"] is not None
-            and i["title"] == TITLE)
+    def comments(self):
+        return [c["body"] for c in
+                self.final["issues"][str(ISSUE)]["comments"]]
 
-    def created(self):
-        return self.final["counter"] - self.counter
-
-    def assert_details_kept(self, racers, one=True):
-        """Every racer's details are on an open alert issue; with one,
-        there is exactly one, and it holds them all."""
-        log = "\n".join(self.final["log"])
-        alerts = self.open_alerts()
-        if one:
-            self.assertEqual(len(alerts), 1, log)
+    def assert_each_posted(self, racers):
+        """Each racer's details are in a comment of its own."""
+        comments = self.comments()
         for n in range(racers):
-            self.assertTrue(
-                any(f"E{n}X" in self.text_of(a) for a in alerts),
-                f"racer {n}'s details are on no open alert {alerts}\n{log}")
-
-    def assert_warned(self, n, text):
-        self.assertRegex(self.outputs[n], rf"::warning[^\n]*{text}")
-        summary = (self.tmp / f"summary{n}").read_text()
-        self.assertRegex(summary, rf"WARNING[^\n]*\n[^\n]*{text}")
+            self.assertEqual(
+                sum(f"E{n}X" in c for c in comments), 1,
+                f"racer {n}: {comments}\n{self.final['log']}")
 
     def alerted(self, n):
         out = self.tmp / f"output{n}"
         return out.exists() and "alerted=true" in out.read_text()
 
-    def test_two_alert_jobs(self):
-        codes = self.race([ALERT] * 2)
-        self.assertEqual(codes, [0, 0])
-        self.assertEqual(self.created(), 2)
-        self.assert_details_kept(2)
+    def assert_loud(self, n):
+        self.assertRegex(self.outputs[n], r"::error[^\n]*alert")
+        summary = (self.tmp / f"summary{n}").read_text()
+        self.assertRegex(summary, r"CAUTION")
 
     def test_two_retry_steps(self):
         codes = self.race([RETRY] * 2)
@@ -387,128 +390,81 @@ class AlertIssueRaceTest(unittest.TestCase):
         # so the alert job stays out.
         self.assertEqual(codes, [1, 1])
         self.assertTrue(self.alerted(0) and self.alerted(1))
-        self.assertEqual(self.created(), 2)
-        self.assert_details_kept(2)
+        self.assert_each_posted(2)
+
+    def test_three_alert_jobs(self):
+        codes = self.race([ALERT] * 3)
+        self.assertEqual(codes, [0, 0, 0])
+        self.assert_each_posted(3)
 
     def test_retry_step_and_alert_job(self):
         codes = self.race([RETRY, ALERT])
         self.assertEqual(codes, [1, 0])
-        self.assertEqual(self.created(), 2)
-        self.assert_details_kept(2)
+        self.assertTrue(self.alerted(0))
+        self.assert_each_posted(2)
 
-    def test_three_at_once(self):
-        codes = self.race([ALERT] * 3)
-        self.assertEqual(codes, [0, 0, 0])
-        self.assertEqual(self.created(), 3)
-        self.assert_details_kept(3)
+    def test_a_closed_issue_is_reopened(self):
+        self.issues[str(ISSUE)]["state"] = "CLOSED"
+        codes = self.race([RETRY, ALERT])
+        self.assertEqual(codes, [1, 0])
+        self.assertEqual(self.final["issues"][str(ISSUE)]["state"], "OPEN")
+        self.assert_each_posted(2)
 
-    def test_oldest_closes_the_others_before_they_list_again(self):
-        # Review finding: racer 0 opens #1 and closes #2 and #3 before
-        # their owners list again. Their details must reach #1.
-        codes = self.race([RETRY] * 3, wait={
-            "1.create.1": "0.create.1",
-            "2.create.1": "1.create.1",
-            "0.list.2": "2.create.1",
-            "1.list.2": "0.close.2",
-            "2.list.2": "0.close.2",
-        })
-        self.assertEqual(codes, [1, 1, 1])
-        self.assertTrue(all(self.alerted(n) for n in range(3)))
-        self.assertEqual(self.open_alerts(), [1])
-        self.assert_details_kept(3)
-
-    def test_a_failed_copy_is_never_followed_by_a_close(self):
-        codes = self.race(
-            [ALERT] * 2, wait={"1.create.1": "0.create.1"},
-            fail=["*.comment.*"])
-        self.assertEqual(codes, [0, 0])
-        self.assert_details_kept(2, one=False)
-        self.assert_warned(1, "copy")
-
-    def test_a_person_closing_the_alert_meanwhile(self):
-        # Review finding: racer 1 copies its details to #1, someone
-        # closes #1, racer 1 closes its own #2: no open alert was left.
-        codes = self.race([ALERT] * 2, wait={
-            "1.create.1": "0.create.1",
-            "0.list.2": "1.close.1",
-        }, after={"1.comment.1": [["close", 1]]})
-        self.assertEqual(codes, [0, 0])
-        self.assertIn(1, [
-            int(n) for n, i in self.final["issues"].items()
-            if i["state"] == "closed"])
-        self.assert_details_kept(2)
-
-    def test_same_title_issues_not_made_here_are_never_closed(self):
-        # Review finding: only the workflow's own alerts are closed.
-        others = [
-            dict(title=TITLE, login="jj", body="A person's issue."),
-            dict(title=TITLE, login=BOT, body="No marker."),
-            dict(title=TITLE, login="jj", body=f"Quoted: {MARK}"),
-        ]
-        codes = self.race([ALERT], after={
-            "0.create.1": [["add", o] for o in others]})
-        self.assertEqual(codes, [0])
-        for n in (2, 3, 4):
-            issue = self.final["issues"][str(n)]
-            self.assertEqual(issue["state"], "open", n)
-            self.assertEqual(issue["comments"], [], n)
-        self.assert_details_kept(1)
-
-    def test_an_older_same_title_issue_by_a_person_is_not_the_alert(self):
-        mine = self.add_issue(
-            login="jj", body=f"Mine. {MARK}", alert=False)
+    def test_an_open_issue_is_left_open(self):
         codes = self.race([ALERT])
         self.assertEqual(codes, [0])
-        self.assertEqual(self.created(), 1)
-        self.assertEqual(self.final["issues"][str(mine)]["comments"], [])
-        self.assert_details_kept(1)
+        self.assertEqual(self.final["issues"][str(ISSUE)]["state"], "OPEN")
+        self.assertEqual(
+            [c for c, _ in self.final["log"] if ".reopen." in c], [])
 
-    def test_open_alert_gets_a_comment_not_a_new_issue(self):
-        alert = self.add_issue()
-        codes = self.race([ALERT])
-        self.assertEqual(codes, [0])
-        self.assertEqual(self.created(), 0)
-        self.assertEqual(self.open_alerts(), [alert])
-        self.assert_details_kept(1)
+    def test_a_failed_comment_is_loud_and_not_claimed(self):
+        codes = self.race([RETRY, ALERT], fail=["*.comment.*"])
+        self.assertEqual(codes, [1, 1])
+        self.assertFalse(self.alerted(0))
+        self.assertEqual(self.comments(), [])
+        self.assert_loud(0)
+        self.assert_loud(1)
 
-    def test_an_alert_behind_a_thousand_newer_issues_is_found(self):
-        # Review finding: one page, or --limit 1000, missed it.
-        alert = self.add_issue()
-        for n in range(1000):
-            self.add_issue(
-                title=f"Issue {n}", login="jj", body="", alert=False)
-        codes = self.race([ALERT])
-        self.assertEqual(codes, [0])
-        self.assertEqual(self.created(), 0)
-        self.assertEqual(self.open_alerts(), [alert])
-        self.assert_details_kept(1)
+    def test_one_failed_try_is_retried(self):
+        codes = self.race([RETRY], fail=["0.comment.1"])
+        self.assertEqual(codes, [1])
+        self.assertTrue(self.alerted(0))
+        self.assert_each_posted(1)
 
-    def test_other_open_issues_are_left_alone(self):
-        old = self.add_issue(title=TITLE + " (old)")
-        self.race([ALERT] * 2)
-        self.assertEqual(self.final["issues"][str(old)]["state"], "open")
-        self.assert_details_kept(2)
-
-    def test_a_failed_second_listing_is_reported(self):
-        codes = self.race([ALERT] * 2, fail=["*.list.[2-9]"])
-        self.assertEqual(codes, [0, 0])
-        self.assert_details_kept(2, one=False)
-        self.assert_warned(0, "list")
-        self.assert_warned(1, "list")
-
-    def test_a_failed_close_is_reported(self):
-        codes = self.race(
-            [ALERT] * 2, wait={"1.create.1": "0.create.1"},
-            fail=["*.close.*"])
-        self.assertEqual(codes, [0, 0])
-        self.assert_details_kept(2, one=False)
-        self.assertTrue(any(
-            re.search(r"::warning[^\n]*close", o) for o in self.outputs))
-
-    def test_a_failed_create_does_not_claim_an_alert(self):
-        codes = self.race([RETRY], fail=["*.create.*"])
+    def test_a_failed_reopen_is_loud_and_not_claimed(self):
+        self.issues[str(ISSUE)]["state"] = "CLOSED"
+        codes = self.race([RETRY], fail=["*.reopen.*"])
         self.assertEqual(codes, [1])
         self.assertFalse(self.alerted(0))
+        self.assert_loud(0)
+
+    def test_an_unreadable_issue_state_is_loud_and_not_claimed(self):
+        codes = self.race([RETRY], fail=["*.view.*"])
+        self.assertEqual(codes, [1])
+        self.assertFalse(self.alerted(0))
+        self.assert_loud(0)
+
+    def test_an_unset_variable_is_loud_and_not_claimed(self):
+        codes = self.race([RETRY, ALERT], issue="")
+        self.assertEqual(codes, [1, 1])
+        self.assertFalse(self.alerted(0))
+        self.assertEqual(self.final["log"], [])
+        self.assert_loud(0)
+        self.assert_loud(1)
+
+    def test_a_variable_that_is_not_a_number_is_loud(self):
+        codes = self.race([ALERT], issue="#41")
+        self.assertEqual(codes, [1])
+        self.assertEqual(self.final["log"], [])
+        self.assert_loud(0)
+
+    def test_a_missing_issue_is_loud_and_not_claimed(self):
+        codes = self.race([RETRY, ALERT], issue="999")
+        self.assertEqual(codes, [1, 1])
+        self.assertFalse(self.alerted(0))
+        self.assertEqual(self.comments(), [])
+        self.assert_loud(0)
+        self.assert_loud(1)
 
 
 class WorkflowTextTest(unittest.TestCase):
@@ -522,16 +478,17 @@ class WorkflowTextTest(unittest.TestCase):
 
         self.assertEqual(post_alert(RETRY), post_alert(ALERT))
 
-    def test_alert_issue_is_found_without_search(self):
-        # Issue search lags creation by seconds or more, which is the
-        # window #30 is about; listing open issues does not.
-        for job in (RETRY, ALERT):
-            self.assertNotIn("--search", script_of(job), job)
+    def test_the_issue_number_comes_from_the_repository_variable(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertRegex(
+            text, r"\n  ALERT_ISSUE: \$\{\{ vars\.PAGES_ALERT_ISSUE \}\}\n")
 
-    def test_the_marker_is_the_one_the_listing_looks_for(self):
-        script = script_of(ALERT)
-        self.assertIn(f"ALERT_MARK='{MARK}'", script)
-        self.assertIn(f'contains("{MARK}")', script)
+    def test_no_issue_is_ever_created_or_closed(self):
+        for job in (RETRY, ALERT):
+            script = script_of(job)
+            for call in ("issue create", "issue close", "issue list",
+                         "--search", "issue edit", "issue delete"):
+                self.assertNotIn(call, script, job)
 
 
 if __name__ == "__main__":
