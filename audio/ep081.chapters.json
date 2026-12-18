@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 63.767,
+      "title": "Asteria's judgement call"
+    },
+    {
+      "startTime": 267.13,
+      "title": "Abacus: the AI label meets ransomware"
+    },
+    {
+      "startTime": 404.64,
+      "title": "James Cook University's agent-like queries"
+    },
+    {
+      "startTime": 513.919,
+      "title": "Taiwan: arrests in the BOSSAI case"
+    },
+    {
+      "startTime": 698.852,
+      "title": "Checked, not filed"
+    },
+    {
+      "startTime": 767.096,
+      "title": "What to watch next"
+    }
+  ]
+}

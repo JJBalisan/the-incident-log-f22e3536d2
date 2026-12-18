@@ -1078,5 +1078,22 @@
     "transcript": "audio/ep080.transcript.html",
     "vtt": "audio/ep080.vtt",
     "cover": "covers/ep080.jpg"
+  },
+  {
+    "no": 81,
+    "guid": "the-incident-log-ep081",
+    "date": "2026-12-18",
+    "title": "Taiwan arrests in the BOSSAI case",
+    "summary": "Taiwan's Investigation Bureau says three suspects used the BOSSAI agent system against fire-dispatch systems; Abacus Research's AI-supported attack was ransomware; Asteria and James Cook University each say AI was likely used.",
+    "file": "audio/ep081.mp3",
+    "bytes": 4991305,
+    "duration": "00:13:47",
+    "published": "2026-12-18T07:52:37Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep081.chapters.json",
+    "transcript": "audio/ep081.transcript.html",
+    "vtt": "audio/ep081.vtt",
+    "cover": "covers/ep081.jpg"
   }
 ]
