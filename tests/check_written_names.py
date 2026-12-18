@@ -6,7 +6,9 @@ Run: python3 -I tests/check_written_names.py
 import json
 import pathlib
 import re
+import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -69,6 +71,27 @@ class CorrectionNoteTest(unittest.TestCase):
             and not CORRECTED.search(e["summary"])
         ]
         self.assertEqual(missing, [])
+
+
+class PrunedVocabularyTest(unittest.TestCase):
+    """spoken_variants() when no digit names are left in the feed."""
+
+    def test_no_digit_names_matches_nothing(self):
+        spoken = spoken_variants(["no names with digits here"])
+        self.assertEqual(spoken.findall("Plugin Four Shell and more"), [])
+
+    def test_feed_pruned_to_episodes_49_on_passes(self):
+        kept = [e for e in episodes() if e["no"] >= 49]
+        result = unittest.TestResult()
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(
+            WrittenNameTest
+        )
+        with mock.patch.object(
+            sys.modules[__name__], "episodes", return_value=kept
+        ):
+            suite.run(result)
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.failures, [])
 
 
 if __name__ == "__main__":

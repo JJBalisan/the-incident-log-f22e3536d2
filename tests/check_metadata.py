@@ -7,7 +7,9 @@ import hashlib
 import json
 import pathlib
 import re
+import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -134,6 +136,52 @@ class Episode59CountTest(unittest.TestCase):
         self.assertNotEqual(
             hashlib.sha256(mp3).hexdigest(), EP59_FIRST_RENDER_SHA256
         )
+
+
+def run_episode59(eps):
+    """Runs Episode59CountTest against eps instead of episodes.json."""
+    result = unittest.TestResult()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Episode59CountTest)
+    with mock.patch.object(sys.modules[__name__], "episodes", return_value=eps):
+        suite.run(result)
+    return result
+
+
+class PrunedFeedTest(unittest.TestCase):
+    """The episode 59 checks after the kit prunes old episodes."""
+
+    def test_skipped_once_59_is_pruned(self):
+        result = run_episode59([{"no": n} for n in range(60, 82)])
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.failures, [])
+        self.assertEqual(len(result.skipped), 3)
+
+    def test_fails_when_59_is_missing_in_range(self):
+        result = run_episode59([{"no": 58}, {"no": 60}])
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.skipped, [])
+        self.assertEqual(len(result.failures), 3)
+
+    def test_fails_when_59_is_duplicated(self):
+        e = {"no": 59, "summary": ""}
+        result = run_episode59([{"no": 58}, e, dict(e)])
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.skipped, [])
+        self.assertEqual(len(result.failures), 3)
+
+
+class SpokenCompoundTest(unittest.TestCase):
+    """SPOKEN leaves ordinary zero-day and zero-click compounds alone."""
+
+    def test_zero_day_and_zero_click_are_not_spoken_versions(self):
+        for text in (
+            "A Gemini zero-day",
+            "a Gemini zero-click flaw",
+            "two Grok zero-days",
+        ):
+            self.assertNotRegex(text, SPOKEN)
+        for text in ("Gemini zero", "Gemini three", "GPT six point one"):
+            self.assertRegex(text, SPOKEN)
 
 
 if __name__ == "__main__":
