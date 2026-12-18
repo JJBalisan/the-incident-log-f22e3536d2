@@ -38,7 +38,10 @@ ISSUE = 41
 # retries included). $STATE/plan.json:
 #   barrier: each racer's first call waits until every racer has made
 #     one, so they all post at the same moment;
-#   fail: [glob]: calls whose id matches fail as a 5xx would.
+#   fail: [glob]: calls whose id matches fail as a 5xx would;
+#   comment_id: the id the comments API answers with ("absent" leaves
+#     it out), though the comment is still posted;
+#   state: the state `issue view` answers with, whatever it really is.
 FAKE_GH = r'''
 import fnmatch
 import json
@@ -77,17 +80,21 @@ class Usage(Exception):
     pass
 
 
-def parse(args, flags, switches=()):
-    """Splits args into positionals and {flag: [values]}."""
+def parse(args, flags, repeatable=()):
+    """Splits args into positionals and {flag: [values]}.
+
+    As gh does, refuses a flag without its value, an unknown flag, and
+    a second value for a flag that takes one.
+    """
     pos, opts = [], {}
     i = 0
     while i < len(args):
         a = args[i]
-        if a in switches:
-            opts.setdefault(a, []).append(True)
-        elif a in flags:
+        if a in flags:
             if i + 1 == len(args):
                 raise Usage(f"{a} needs a value")
+            if a in opts and a not in repeatable:
+                raise Usage(f"{a} given twice")
             opts.setdefault(a, []).append(args[i + 1])
             i += 1
         elif a.startswith("-"):
@@ -118,11 +125,14 @@ def issue_of(s, number):
     return s["issues"][number]
 
 
-def run(s, args):
+def run(s, args, plan):
     """Returns (kind, stdout, stderr, code)."""
     if args[:1] == ["api"]:
         pos, opts = parse(
-            args[1:], {"--method", "-X", "-f", "--raw-field", "--jq"})
+            args[1:], {"--method", "-X", "-f", "--raw-field", "--jq"},
+            repeatable={"-f", "--raw-field"})
+        if "--method" in opts and "-X" in opts:
+            raise Usage("both --method and -X")
         method = (opts.get("--method") or opts.get("-X") or ["GET"])[0]
         fields = opts.get("-f", []) + opts.get("--raw-field", [])
         prefix = f"repos/{REPO}/issues/"
@@ -131,8 +141,14 @@ def run(s, args):
                 or not pos[0].endswith("/comments")):
             raise Usage(f"unexpected api call {args}")
         number = pos[0][len(prefix):-len("/comments")]
-        if [f.split("=", 1)[0] for f in fields] != ["body"]:
-            raise Usage(f"comment needs exactly -f body=..., got {fields}")
+        for f in fields:
+            if "=" not in f or f.startswith("="):
+                # gh: "field \"body\" requires a value separated by
+                # an '=' sign"
+                raise Usage(f"field {f!r} is not key=value")
+        if len(fields) != 1 or not fields[0].startswith("body=") or (
+                fields[0] == "body="):
+            raise Usage(f"comment needs one -f body=TEXT, got {fields}")
         issue = issue_of(s, number)
         if issue is None:
             return "comment", "", "gh: Not Found (HTTP 404)\n", 1
@@ -141,6 +157,11 @@ def run(s, args):
                        html_url=f"https://github.com/{REPO}/issues/"
                        f"{number}#issuecomment-{s['comment_ids']}")
         issue["comments"].append(comment)
+        comment = dict(comment)
+        if plan.get("comment_id") == "absent":
+            del comment["id"]
+        elif "comment_id" in plan:
+            comment["id"] = plan["comment_id"]
         out = jq(comment, opts["--jq"][0]) if "--jq" in opts else (
             json.dumps(comment) + "\n")
         return "comment", out, "", 0
@@ -155,6 +176,8 @@ def run(s, args):
         data = {k: dict(number=int(pos[0]), state=issue["state"],
                         title=issue["title"])[k]
                 for k in opts["--json"][0].split(",")}
+        if "state" in plan and "state" in data:
+            data["state"] = plan["state"]
         out = jq(data, opts["--jq"][0]) if "--jq" in opts else (
             json.dumps(data) + "\n")
         return "view", out, "", 0
@@ -197,7 +220,7 @@ def main():
         if any(fnmatch.fnmatch(call, p) for p in plan["fail"]):
             out, err, code = "", "gh: Server Error (HTTP 502)\n", 1
         else:
-            _, out, err, code = run(s, args)
+            _, out, err, code = run(s, args, plan)
     except Usage as e:
         s["unexpected"].append(f"{call}: {e}")
         out, err, code = "", f"fake gh: {e}\n", 1
@@ -298,13 +321,17 @@ class StandingAlertIssueTest(unittest.TestCase):
             title="Pages deploy alerts", state="OPEN", comments=[])}
         self.outputs = []
 
-    def race(self, jobs, issue=str(ISSUE), fail=(), barrier=True):
-        """Runs the jobs' scripts at once; returns their exit codes."""
+    def race(self, jobs, issue=str(ISSUE), fail=(), barrier=True,
+             **answers):
+        """Runs the jobs' scripts at once; returns their exit codes.
+
+        answers: comment_id or state, as in FAKE_GH's plan.
+        """
         (self.state / "state.json").write_text(json.dumps(dict(
             issues=self.issues, comment_ids=1000, calls={}, log=[],
             unexpected=[])))
         (self.state / "plan.json").write_text(json.dumps(dict(
-            barrier=barrier, fail=list(fail))))
+            barrier=barrier, fail=list(fail), **answers)))
         procs = []
         for n, job in enumerate(jobs):
             path = self.tmp / f"step{n}.sh"
@@ -465,6 +492,113 @@ class StandingAlertIssueTest(unittest.TestCase):
         self.assertEqual(self.comments(), [])
         self.assert_loud(0)
         self.assert_loud(1)
+
+
+    def calls_of(self, kind):
+        return [c for c, _ in self.final["log"] if f".{kind}." in c]
+
+    def assert_bad_comment_id_is_loud(self, comment_id):
+        codes = self.race([RETRY, ALERT], comment_id=comment_id)
+        self.assertEqual(codes, [1, 1])
+        self.assertFalse(self.alerted(0))
+        self.assertEqual(self.calls_of("view"), [])
+        self.assert_loud(0)
+        self.assert_loud(1)
+
+    def test_a_comment_answer_without_an_id_is_loud(self):
+        self.assert_bad_comment_id_is_loud("absent")
+
+    def test_a_comment_answer_with_a_non_numeric_id_is_loud(self):
+        self.assert_bad_comment_id_is_loud("abc")
+
+    def assert_bad_state_is_loud(self, state, real="OPEN"):
+        self.issues[str(ISSUE)]["state"] = real
+        codes = self.race([RETRY, ALERT], state=state)
+        self.assertEqual(codes, [1, 1])
+        self.assertFalse(self.alerted(0))
+        self.assertEqual(self.calls_of("reopen"), [])
+        self.assert_loud(0)
+        self.assert_loud(1)
+
+    def test_an_empty_state_is_loud(self):
+        self.assert_bad_state_is_loud("")
+
+    def test_a_null_state_is_loud(self):
+        self.assert_bad_state_is_loud(None)
+
+    def test_an_unknown_state_is_loud(self):
+        self.assert_bad_state_is_loud("closed", real="CLOSED")
+
+
+@unittest.skipIf(bash() is None, "needs bash")
+class FakeGhTest(unittest.TestCase):
+    """The fake refuses the calls real gh refuses, so a broken call in
+    the workflow cannot pass the checks above."""
+
+    def call(self, *args):
+        """Runs the fake once; returns (exit code, unexpected calls)."""
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        (tmp / "fake_gh.py").write_text(FAKE_GH, encoding="utf-8")
+        (tmp / "state.json").write_text(json.dumps(dict(
+            issues={str(ISSUE): dict(
+                title="Pages deploy alerts", state="OPEN", comments=[])},
+            comment_ids=1000, calls={}, log=[], unexpected=[])))
+        (tmp / "plan.json").write_text(json.dumps(dict(
+            barrier=False, fail=[])))
+        proc = subprocess.run(
+            [sys.executable, "-I", str(tmp / "fake_gh.py"), *args],
+            env=dict(os.environ, STATE=str(tmp), RACER="0", RACERS="1",
+                     GH_REPO="o/r"),
+            capture_output=True)
+        state = json.loads((tmp / "state.json").read_text())
+        return proc.returncode, state["unexpected"]
+
+    COMMENTS = f"repos/o/r/issues/{ISSUE}/comments"
+
+    def assert_refused(self, *args):
+        code, unexpected = self.call(*args)
+        self.assertEqual(code, 1, args)
+        self.assertEqual(len(unexpected), 1, args)
+
+    def test_a_well_formed_comment_is_taken(self):
+        self.assertEqual(self.call(
+            "api", "--method", "POST", self.COMMENTS, "-f", "body=Hi",
+            "--jq", ".id"), (0, []))
+
+    def test_a_field_without_a_value_is_refused(self):
+        self.assert_refused(
+            "api", "--method", "POST", self.COMMENTS, "-f", "body",
+            "--jq", ".id")
+
+    def test_an_empty_body_is_refused(self):
+        self.assert_refused(
+            "api", "--method", "POST", self.COMMENTS, "-f", "body=",
+            "--jq", ".id")
+
+    def test_a_second_field_is_refused(self):
+        self.assert_refused(
+            "api", "--method", "POST", self.COMMENTS, "-f", "body=Hi",
+            "-f", "title=x", "--jq", ".id")
+
+    def test_both_method_flags_are_refused(self):
+        self.assert_refused(
+            "api", "--method", "POST", "-X", "GET", self.COMMENTS,
+            "-f", "body=Hi", "--jq", ".id")
+
+    def test_a_second_jq_is_refused(self):
+        self.assert_refused(
+            "api", "--method", "POST", self.COMMENTS, "-f", "body=Hi",
+            "--jq", ".id", "--jq", ".bogus")
+
+    def test_a_second_json_is_refused(self):
+        self.assert_refused(
+            "issue", "view", str(ISSUE), "--json", "state", "--json",
+            "title", "--jq", ".state")
+
+    def test_a_get_is_refused(self):
+        self.assert_refused(
+            "api", "-X", "GET", self.COMMENTS, "-f", "body=Hi")
 
 
 class WorkflowTextTest(unittest.TestCase):
