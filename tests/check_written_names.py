@@ -36,6 +36,8 @@ def spoken_variants(texts):
             if int(num) < len(WORDS):
                 word = WORDS[int(num)]
                 forms.add(rf"{head}[\s-]+{word}[\s-]*{tail}")
+    if not forms:
+        return re.compile(r"(?!)")  # matches nothing
     return re.compile(r"\b(?:" + "|".join(sorted(forms)) + r")\b", re.I)
 
 

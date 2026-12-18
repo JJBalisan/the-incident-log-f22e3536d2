@@ -36,10 +36,12 @@ MODEL = (
 )
 # Spoken spellings the TTS scripts use, which titles and summaries
 # should give in written form (#15): "five point five", "GPT six",
-# "DeepSeek V four", and the n0n group read out as "N zero N".
+# "DeepSeek V four", and the n0n group read out as "N zero N". A
+# model name before "zero-day" or "zero-click" is not one of them.
 SPOKEN = re.compile(
     rf"\b{NUMBER}\s+point\s+{NUMBER}\b"
     rf"|\b{MODEL}(?:\s+[A-Z])?[\s-]+{NUMBER}\b"
+    r"(?!-(?:day|click)s?\b)"
     r"|\bN zero N\b",
     re.IGNORECASE,
 )
@@ -55,8 +57,22 @@ def episodes():
 
 
 def episode(no):
-    (e,) = [e for e in episodes() if e["no"] == no]
-    return e
+    """Returns entry no, or None once the kit has pruned it.
+
+    The kit drops the oldest episodes first, so an episode older than
+    every retained one is pruned, not lost.
+
+    Raises:
+        AssertionError: no is in the retained range but is missing or
+            appears more than once.
+    """
+    eps = episodes()
+    if not eps or min(e["no"] for e in eps) > no:
+        return None
+    found = [e for e in eps if e["no"] == no]
+    if len(found) != 1:
+        raise AssertionError(f"episode {no} appears {len(found)} times")
+    return found[0]
 
 
 class MusicCreditTest(unittest.TestCase):
@@ -110,6 +126,8 @@ class Episode59CountTest(unittest.TestCase):
 
     def setUp(self):
         self.e = episode(59)
+        if self.e is None:
+            self.skipTest("episode 59 has been pruned from the feed")
 
     def test_summary_says_nine(self):
         summary = self.e["summary"]
