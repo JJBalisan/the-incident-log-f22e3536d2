@@ -223,6 +223,10 @@ class AlertIssueRaceTest(unittest.TestCase):
         # The step still fails the run, as before.
         self.assertEqual(codes, [1, 1])
         self.assertEqual(self.open_alerts(), [1])
+        # Each posted, so the alert job stays out.
+        for n in (0, 1):
+            output = (self.tmp / f"output{n}").read_text()
+            self.assertIn("alerted=true", output)
 
     def test_retry_step_and_alert_job(self):
         self.race([script_of("retry"), script_of("alert")])
