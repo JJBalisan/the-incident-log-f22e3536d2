@@ -1,0 +1,732 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:04.882
+The Incident Log. Episode fifty-nine.
+
+00:00:04.882 --> 00:00:11.425
+Thursday the twelfth of November, twenty
+twenty-six. A Cairn fork on Chinese models.
+
+00:00:18.020 --> 00:00:20.909
+The headline today is a
+Palo Alto Networks report,
+
+00:00:20.909 --> 00:00:23.048
+published on the twelfth of November.
+
+00:00:23.048 --> 00:00:27.729
+Its Unit forty-two team says a cluster it
+calls C L dash STA dash one two three
+
+00:00:27.729 --> 00:00:31.889
+eight used an open-source attack
+framework, driven by Chinese AI models,
+
+00:00:31.889 --> 00:00:35.935
+to run twenty-five operations against
+at least nineteen organisations,
+
+00:00:35.935 --> 00:00:37.495
+and got in at nine of them.
+
+00:00:38.145 --> 00:00:41.094
+So listen for what the
+attackers actually added.
+
+00:00:41.094 --> 00:00:44.227
+The tool was public, the
+models were off the shelf.
+
+00:00:44.227 --> 00:00:46.746
+The interesting part is the safety layer,
+
+00:00:46.746 --> 00:00:49.817
+and what Unit forty-two
+says it did and didn't do.
+
+00:00:49.817 --> 00:00:53.135
+Nothing else in scope surfaced
+in the last day or two,
+
+00:00:53.135 --> 00:00:57.295
+so this is basically one big story and
+then some follow-ups that didn't make the
+
+00:00:57.295 --> 00:00:58.295
+cut.
+
+00:01:04.195 --> 00:01:05.796
+Let's start with the tool.
+
+00:01:05.796 --> 00:01:08.381
+Cairn is, in Unit forty-two's description,
+
+00:01:08.381 --> 00:01:12.259
+a publicly available open-source
+penetration-testing framework.
+
+00:01:12.259 --> 00:01:14.845
+The attackers ran a customised fork of it.
+
+00:01:15.495 --> 00:01:19.670
+And how does it work? Because that
+matters for the word autonomous.
+
+00:01:20.320 --> 00:01:22.902
+Agent workers, each driven
+by a language model,
+
+00:01:22.902 --> 00:01:25.320
+write what they find to
+a shared blackboard.
+
+00:01:25.320 --> 00:01:29.550
+The blackboard is a graph of two things:
+facts, which are confirmed findings,
+
+00:01:29.550 --> 00:01:31.638
+and intents, which are queued actions.
+
+00:01:31.638 --> 00:01:34.220
+A bootstrap task first
+tries the goal directly.
+
+00:01:34.220 --> 00:01:38.974
+If that doesn't work, the framework maps
+the target, splits the goal into subtasks,
+
+00:01:38.974 --> 00:01:42.067
+and loops between a reason
+phase and an explore phase,
+
+00:01:42.067 --> 00:01:45.045
+where it executes one action
+and records the result.
+
+00:01:45.695 --> 00:01:48.045
+And a human can still step in.
+
+00:01:48.695 --> 00:01:51.385
+Yes. Operators can inject
+hints at any time.
+
+00:01:51.385 --> 00:01:55.726
+The fork also added a pack Unit
+forty-two calls A I Scan Runner Skills,
+
+00:01:55.726 --> 00:01:57.560
+for scanning and exploitation,
+
+00:01:57.560 --> 00:02:01.045
+which Unit forty-two says is
+not in the upstream project.
+
+00:02:01.695 --> 00:02:03.370
+Which models?
+
+00:02:04.020 --> 00:02:07.406
+Zhipu's GLM five point two
+in thirteen of the operations,
+
+00:02:07.406 --> 00:02:11.080
+DeepSeek V four Flash in eight,
+and DeepSeek V four Pro in four.
+
+00:02:11.080 --> 00:02:15.499
+Unit forty-two suggests the attackers
+moved to the Pro model for targets that
+
+00:02:15.499 --> 00:02:16.819
+resisted the Flash one.
+
+00:02:16.819 --> 00:02:20.320
+That's their inference, not
+something they observed directly.
+
+00:02:26.220 --> 00:02:30.789
+Now the guardrails. Cairn's worker prompts
+already tell the model never to refuse.
+
+00:02:30.789 --> 00:02:31.789
+On top of that,
+
+00:02:31.789 --> 00:02:36.439
+the attackers added a preamble in Chinese
+saying the work was authorised testing.
+
+00:02:36.439 --> 00:02:40.745
+Unit forty-two's translation includes
+the phrase, all tasks are authorised.
+
+00:02:41.395 --> 00:02:44.720
+And that's not the only
+paper trail they invented.
+
+00:02:45.370 --> 00:02:46.370
+No.
+
+00:02:46.370 --> 00:02:49.725
+Each operation also generated a
+file called AUTHORIZATION dot M D,
+
+00:02:49.725 --> 00:02:52.566
+declaring the engagement
+was client-approved.
+
+00:02:52.566 --> 00:02:56.795
+So the model is told, in its own
+context, that a client signed off.
+
+00:02:57.445 --> 00:02:59.419
+And the quote that matters here:
+
+00:02:59.419 --> 00:03:04.106
+Unit forty-two says neither Zhipu's
+model nor DeepSeek refused this framing.
+
+00:03:04.106 --> 00:03:07.806
+My read is that this is the same
+weakness we've seen before,
+
+00:03:07.806 --> 00:03:12.185
+where a claim of permission inside
+the prompt is treated as permission.
+
+00:03:12.185 --> 00:03:16.995
+But I'd flag what we don't know. No
+response from either provider is reported.
+
+00:03:16.995 --> 00:03:19.568
+We don't know whether
+they've seen the report,
+
+00:03:19.568 --> 00:03:22.645
+or whether they'd say their
+models behaved as intended.
+
+00:03:23.295 --> 00:03:24.295
+Fair.
+
+00:03:24.295 --> 00:03:28.195
+And it's worth saying the models weren't
+exactly being tricked into something they'd
+
+00:03:28.195 --> 00:03:29.195
+otherwise resist.
+
+00:03:29.195 --> 00:03:33.095
+The framework said never refuse, and
+the framing said it was legitimate.
+
+00:03:33.745 --> 00:03:36.745
+Right, which is a thin
+defence, and it held.
+
+00:03:42.645 --> 00:03:43.960
+The tasking was simple.
+
+00:03:43.960 --> 00:03:48.764
+Each operation was a one-line goal in Chinese,
+seeded with the target's root domain.
+
+00:03:48.764 --> 00:03:50.594
+Some carried extra intelligence,
+
+00:03:50.594 --> 00:03:54.884
+like VPN gateway addresses and shared
+group passwords for a semiconductor
+
+00:03:54.884 --> 00:03:55.970
+equipment supplier.
+
+00:03:55.970 --> 00:03:59.745
+Operations ran from about twenty
+minutes to more than fifty hours.
+
+00:04:00.395 --> 00:04:04.095
+Fifty hours is a long time
+for an unattended loop.
+
+00:04:04.745 --> 00:04:08.687
+It is. Unit forty-two suggests a
+single operator or a small team.
+
+00:04:08.687 --> 00:04:12.871
+And they put it this way: the attackers
+supplied a target and a goal,
+
+00:04:12.871 --> 00:04:16.570
+then Cairn planned, executed and
+recorded results on its own.
+
+00:04:17.220 --> 00:04:20.763
+Though the report also says
+operators could inject hints,
+
+00:04:20.763 --> 00:04:25.736
+so I would treat the phrase on its own as
+Unit forty-two's summary rather than a
+
+00:04:25.736 --> 00:04:28.720
+measured fact about how
+hands-off it really was.
+
+00:04:29.370 --> 00:04:30.745
+Agreed.
+
+00:04:36.645 --> 00:04:38.617
+The access methods were not exotic.
+
+00:04:38.617 --> 00:04:42.504
+Weak-password spraying against an
+internet-facing application server.
+
+00:04:42.504 --> 00:04:46.898
+Brute-forcing a production credential
+that worked across several accounts on a
+
+00:04:46.898 --> 00:04:48.701
+partner-integration application.
+
+00:04:48.701 --> 00:04:52.870
+An unauthenticated account-creation
+bypass on a content management system.
+
+00:04:52.870 --> 00:04:56.865
+An open backend registration
+endpoint on an identity platform.
+
+00:04:56.865 --> 00:04:59.572
+An unauthenticated write to cloud storage.
+
+00:04:59.572 --> 00:05:03.245
+And flaws that allowed logging
+in as arbitrary customers.
+
+00:05:03.895 --> 00:05:08.240
+So authentication bypasses,
+insecure direct object references,
+
+00:05:08.240 --> 00:05:12.865
+privilege escalation through mass
+assignment, default credentials,
+
+00:05:12.865 --> 00:05:17.070
+exposed cloud A P Is, and some
+dated public vulnerabilities.
+
+00:05:17.720 --> 00:05:21.185
+Right, though Unit forty-two
+gives no CVE identifiers.
+
+00:05:21.185 --> 00:05:26.320
+And internal access and persistence show
+up as a planned phase in one semiconductor
+
+00:05:26.320 --> 00:05:29.970
+operation. The report doesn't
+detail how that was executed.
+
+00:05:30.620 --> 00:05:33.381
+That's consistent with their conclusion,
+
+00:05:33.381 --> 00:05:36.971
+which I think is the most
+useful line in the report.
+
+00:05:36.971 --> 00:05:41.182
+Autonomous AI raises the volume
+and coverage of exploitation,
+
+00:05:41.182 --> 00:05:42.770
+but not its complexity.
+
+00:05:48.670 --> 00:05:49.813
+Per Unit forty-two,
+
+00:05:49.813 --> 00:05:54.747
+seven of the nineteen were semiconductor
+and advanced-manufacturing organisations:
+
+00:05:54.747 --> 00:05:58.298
+lithography, chip design,
+materials, photomasks, standards.
+
+00:05:58.298 --> 00:06:03.051
+Three were defence or defence-policy
+organisations: a space technology company,
+
+00:06:03.051 --> 00:06:06.120
+a defence-analytics vendor
+and a policy think tank.
+
+00:06:06.120 --> 00:06:09.017
+Four were human-rights
+and civil-society groups,
+
+00:06:09.017 --> 00:06:12.700
+including a Canadian human-rights
+body, a US teachers' union,
+
+00:06:12.700 --> 00:06:17.770
+a science-policy group and an education
+nonprofit. The other five are not described.
+
+00:06:18.420 --> 00:06:20.470
+And the confirmed cases.
+
+00:06:21.120 --> 00:06:24.698
+At an industry standards body:
+dozens of valid credentials,
+
+00:06:24.698 --> 00:06:27.124
+non-public internal directory databases,
+
+00:06:27.124 --> 00:06:30.460
+a live standards-ballot
+document overwritten, and read,
+
+00:06:30.460 --> 00:06:34.645
+write and delete access to meeting,
+voting and back-office functions.
+
+00:06:34.645 --> 00:06:39.976
+At a semiconductor company: application
+data, user lists and email lists retrieved,
+
+00:06:39.976 --> 00:06:44.820
+plus unauthorised administrator accounts
+and a persistent API token created in
+
+00:06:44.820 --> 00:06:45.820
+production.
+
+00:06:46.470 --> 00:06:50.621
+The overwritten ballot document
+is the one that stands out to me.
+
+00:06:50.621 --> 00:06:52.345
+That's not just collection.
+
+00:06:52.995 --> 00:06:53.995
+It's a write, yes.
+
+00:06:53.995 --> 00:06:58.279
+At the teachers' union, logged access to
+more than one million member records,
+
+00:06:58.279 --> 00:07:02.023
+about thirty-one thousand CRM
+contacts, and staff password hashes.
+
+00:07:02.023 --> 00:07:04.720
+At either the think tank
+or the analytics vendor,
+
+00:07:04.720 --> 00:07:08.573
+and Unit forty-two doesn't say which,
+about five hundred user records,
+
+00:07:08.573 --> 00:07:10.720
+including dot mil and dot gov accounts.
+
+00:07:10.720 --> 00:07:14.490
+Five further cases exposed tens
+of thousands of records each,
+
+00:07:14.490 --> 00:07:17.828
+including employee data at
+a lithography manufacturer,
+
+00:07:17.828 --> 00:07:22.835
+about a hundred and fifty thousand internal
+documents at an industrial-automation
+
+00:07:22.835 --> 00:07:26.420
+manufacturer, and student data
+at the education nonprofit.
+
+00:07:27.070 --> 00:07:32.087
+One caveat there. Unit forty-two
+describes retrieval and logged access.
+
+00:07:32.087 --> 00:07:35.620
+It does not say how much
+was actually exfiltrated.
+
+00:07:36.270 --> 00:07:37.495
+Correct.
+
+00:07:43.395 --> 00:07:45.496
+The attribution is stated carefully.
+
+00:07:45.496 --> 00:07:49.873
+Unit forty-two assesses with moderate
+confidence that this is a China-nexus
+
+00:07:49.873 --> 00:07:51.799
+intelligence collection campaign.
+
+00:07:51.799 --> 00:07:56.234
+Three grounds: Chinese-language tasking,
+objectives and authorisation files;
+
+00:07:56.234 --> 00:07:58.102
+exclusive use of Chinese models;
+
+00:07:58.102 --> 00:08:01.895
+and target selection that lines
+up with Chinese state priorities.
+
+00:08:01.895 --> 00:08:04.745
+No group or state body is named.
+
+00:08:05.395 --> 00:08:09.594
+Those are circumstantial, and the
+second one is weak taken alone,
+
+00:08:09.594 --> 00:08:12.049
+since anyone can pick a Chinese model.
+
+00:08:12.049 --> 00:08:15.473
+My read is the target mix
+carries most of the weight.
+
+00:08:15.473 --> 00:08:17.670
+But that's me, not Unit forty-two.
+
+00:08:18.320 --> 00:08:22.936
+And the evidence shown includes a screenshot
+of the attacker's Cairn controller
+
+00:08:22.936 --> 00:08:27.670
+login page, task names and goals, the
+generated authorisation files and preamble,
+
+00:08:27.670 --> 00:08:32.520
+and the framework's own record of accessed
+data. Which raises the obvious question.
+
+00:08:33.170 --> 00:08:36.520
+How did Unit forty-two get
+to see the controller?
+
+00:08:37.170 --> 00:08:38.478
+The report doesn't say.
+
+00:08:38.478 --> 00:08:43.027
+Also not established: the sectors of five
+of the nineteen, exfiltration volumes,
+
+00:08:43.027 --> 00:08:45.018
+whether victims have been notified,
+
+00:08:45.018 --> 00:08:48.714
+and whether this operator is linked
+to any earlier Cairn cluster.
+
+00:08:48.714 --> 00:08:52.695
+Unit forty-two says it shared findings
+with the Cyber Threat Alliance.
+
+00:08:53.345 --> 00:08:58.809
+On that last point, the brief links this to
+earlier incidents by tool, not by actor.
+
+00:08:58.809 --> 00:09:02.062
+Earlier Cairn clusters were
+financially motivated.
+
+00:09:02.062 --> 00:09:06.160
+So same framework, different
+people, as far as anyone can show.
+
+00:09:06.160 --> 00:09:10.649
+And it's separate from a Unit forty-two
+report in July on a different
+
+00:09:10.649 --> 00:09:12.145
+Chinese-speaking actor.
+
+00:09:12.795 --> 00:09:17.464
+Two outlets carried the story too. Help
+Net Security adds nothing factual.
+
+00:09:17.464 --> 00:09:19.483
+CSO Online adds outside comment,
+
+00:09:19.483 --> 00:09:24.215
+including an analyst quote that AI
+attack agents have graduated from failed
+
+00:09:24.215 --> 00:09:26.045
+experiments to real breaches.
+
+00:09:26.695 --> 00:09:30.745
+Which is an opinion, but it's the
+direction this evidence points.
+
+00:09:36.645 --> 00:09:38.617
+A few things checked and not filed.
+
+00:09:38.617 --> 00:09:42.672
+Unit forty-two also published on the
+eleventh about a tool called ARTEX.
+
+00:09:42.672 --> 00:09:47.235
+Their incident-response cases found an
+attacker's server hosting an ARTEX console
+
+00:09:47.235 --> 00:09:51.910
+and a threat-hunting view of what they call
+a coordinated campaign against customer
+
+00:09:51.910 --> 00:09:54.445
+cloud environments, in
+retail and consulting.
+
+00:09:54.445 --> 00:09:56.824
+No dates, no victims, no attribution.
+
+00:09:56.824 --> 00:10:02.159
+One anonymised case went from exposed
+password-reset pages to cloud access in under
+
+00:10:02.159 --> 00:10:05.245
+a day. It's mostly guidance,
+so it wasn't filed.
+
+00:10:05.895 --> 00:10:11.049
+Then a security vendor, Cequence, with
+two cases about agent impersonation.
+
+00:10:11.049 --> 00:10:16.616
+In one week there were over four hundred
+thousand visits to a marketplace sign-in
+
+00:10:16.616 --> 00:10:21.770
+page using a consumer AI agent's name,
+but it was just credential stuffing.
+
+00:10:21.770 --> 00:10:24.750
+Separately, a real
+personal agent signed in,
+
+00:10:24.750 --> 00:10:29.965
+completed multi-factor authentication
+and added devices to carts at a telecom
+
+00:10:29.965 --> 00:10:33.555
+carrier while presenting
+itself as a desktop browser,
+
+00:10:33.555 --> 00:10:36.874
+and the carrier let it
+continue under monitoring.
+
+00:10:36.874 --> 00:10:40.870
+Neither shows an agent acting
+outside its user's authority.
+
+00:10:41.520 --> 00:10:46.497
+A research firm called Reco reported that
+record-triggered agents in ServiceNow and
+
+00:10:46.497 --> 00:10:48.716
+Salesforce can run as the wrong user,
+
+00:10:48.716 --> 00:10:52.793
+taking identity from writable record
+fields or the record's creator.
+
+00:10:52.793 --> 00:10:57.370
+So someone submitting a web form could
+cause an agent to act with permissions they
+
+00:10:57.370 --> 00:10:58.370
+don't have.
+
+00:10:58.370 --> 00:11:02.265
+Reco calls it configuration and
+design choices, not defects,
+
+00:11:02.265 --> 00:11:04.342
+and no exploitation is reported.
+
+00:11:04.342 --> 00:11:09.795
+The caveat: Reco's own post wasn't found,
+so this rests on secondary reporting only.
+
+00:11:10.445 --> 00:11:14.089
+Two supply-chain items with
+no agent acting in them.
+
+00:11:14.089 --> 00:11:19.974
+A campaign using stolen GitHub credentials
+to push a C I secret stealer into tens of
+
+00:11:19.974 --> 00:11:24.669
+thousands of repositories, including
+ones hunting AI provider keys.
+
+00:11:24.669 --> 00:11:27.752
+And a breach at the
+scraping platform Apify,
+
+00:11:27.752 --> 00:11:30.695
+with tokens rotated and two-factor resets.
+
+00:11:31.345 --> 00:11:32.927
+And two things under watch.
+
+00:11:32.927 --> 00:11:37.674
+An open-source coding tool's issue titled
+Rogue actions has no new human comment,
+
+00:11:37.674 --> 00:11:40.311
+and its triage is still
+without a root cause.
+
+00:11:40.311 --> 00:11:44.120
+The Chainalysis incident is held,
+with no update since the tenth.
+
+00:11:50.020 --> 00:11:51.639
+The most concrete items.
+
+00:11:51.639 --> 00:11:55.889
+For the main story: how Unit
+forty-two got the controller data,
+
+00:11:55.889 --> 00:12:00.072
+the five undescribed organisations,
+whether victims were told,
+
+00:12:00.072 --> 00:12:02.770
+and any response from Zhipu or DeepSeek.
+
+00:12:03.420 --> 00:12:07.639
+Then Unit forty-two's case detail
+on the ARTEX cloud campaign,
+
+00:12:07.639 --> 00:12:10.770
+and Reco's primary write-up
+on agent identity.
+
+00:12:11.420 --> 00:12:12.420
+And two dates.
+
+00:12:12.420 --> 00:12:16.690
+Microsoft Ignite runs the seventeenth
+to the nineteenth of November,
+
+00:12:16.690 --> 00:12:21.895
+and the U K Information Commissioner's
+call for evidence closes on the twentieth.
+
+00:12:22.545 --> 00:12:25.545
+Nothing new on either
+today. That's the day.
+
+00:12:27.195 --> 00:12:29.670
+Thank you for listening. Goodbye.
