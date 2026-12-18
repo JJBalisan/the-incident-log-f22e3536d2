@@ -152,7 +152,8 @@ jobs:
           # Runs that alert at once each add a comment of their own, so none is
           # lost (#30); nothing here creates or closes an issue. Succeeds only
           # once the comments API has returned the new comment's id and the
-          # issue is open; otherwise it says why, as an error, and fails.
+          # issue is open (an answer other than OPEN or CLOSED counts as
+          # unknown); otherwise it says why, as an error, and fails.
           post_alert() {
             local id state
             if ! [[ $ALERT_ISSUE =~ ^[1-9][0-9]*$ ]]; then
@@ -171,10 +172,17 @@ jobs:
               alert_error "Commented on alert issue #$ALERT_ISSUE, but could not read whether it is open."
               return 1
             fi
-            if [ "$state" != OPEN ] && ! gh_retry gh issue reopen "$ALERT_ISSUE"; then
-              alert_error "Commented on alert issue #$ALERT_ISSUE, but could not reopen it."
-              return 1
-            fi
+            case $state in
+              OPEN) ;;
+              CLOSED)
+                if ! gh_retry gh issue reopen "$ALERT_ISSUE"; then
+                  alert_error "Commented on alert issue #$ALERT_ISSUE, but could not reopen it."
+                  return 1
+                fi ;;
+              *)
+                alert_error "Commented on alert issue #$ALERT_ISSUE, but its state came back as '$state', so it may be closed."
+                return 1 ;;
+            esac
           }
           # END post_alert
           trap 'rc=$?; if [ "$rc" -ne 0 ]; then set +e; alert; fi; exit "$rc"' EXIT
@@ -295,7 +303,8 @@ jobs:
           # Runs that alert at once each add a comment of their own, so none is
           # lost (#30); nothing here creates or closes an issue. Succeeds only
           # once the comments API has returned the new comment's id and the
-          # issue is open; otherwise it says why, as an error, and fails.
+          # issue is open (an answer other than OPEN or CLOSED counts as
+          # unknown); otherwise it says why, as an error, and fails.
           post_alert() {
             local id state
             if ! [[ $ALERT_ISSUE =~ ^[1-9][0-9]*$ ]]; then
@@ -314,10 +323,17 @@ jobs:
               alert_error "Commented on alert issue #$ALERT_ISSUE, but could not read whether it is open."
               return 1
             fi
-            if [ "$state" != OPEN ] && ! gh_retry gh issue reopen "$ALERT_ISSUE"; then
-              alert_error "Commented on alert issue #$ALERT_ISSUE, but could not reopen it."
-              return 1
-            fi
+            case $state in
+              OPEN) ;;
+              CLOSED)
+                if ! gh_retry gh issue reopen "$ALERT_ISSUE"; then
+                  alert_error "Commented on alert issue #$ALERT_ISSUE, but could not reopen it."
+                  return 1
+                fi ;;
+              *)
+                alert_error "Commented on alert issue #$ALERT_ISSUE, but its state came back as '$state', so it may be closed."
+                return 1 ;;
+            esac
           }
           # END post_alert
           post_alert "$body" && exit 0
