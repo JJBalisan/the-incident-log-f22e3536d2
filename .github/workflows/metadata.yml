@@ -1,0 +1,29 @@
+name: Episode metadata
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          # The checks read episodes.json, the transcripts and episode
+          # 59's audio; the rest of audio/ is left out to keep it quick.
+          sparse-checkout: |
+            /episodes.json
+            /tests/check_metadata.py
+            /audio/*.transcript.html
+            /audio/*.vtt
+            /audio/ep059*
+      - name: Check titles, summaries, credits and episode 59
+        run: python3 -I tests/check_metadata.py
