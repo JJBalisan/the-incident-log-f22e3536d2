@@ -22,8 +22,11 @@ jobs:
           sparse-checkout: |
             /episodes.json
             /tests/check_metadata.py
+            /tests/check_written_names.py
             /audio/*.transcript.html
             /audio/*.vtt
             /audio/ep059*
       - name: Check titles, summaries, credits and episode 59
-        run: python3 -I tests/check_metadata.py
+        run: |
+          python3 -I tests/check_metadata.py
+          python3 -I tests/check_written_names.py
