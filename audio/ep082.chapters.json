@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 62.37,
+      "title": "LOLA, the agent that ran the intrusions"
+    },
+    {
+      "startTime": 489.572,
+      "title": "Allstate blames A I-driven attacks"
+    },
+    {
+      "startTime": 623.127,
+      "title": "ENI and the Kyiv Independent"
+    },
+    {
+      "startTime": 904.962,
+      "title": "Smaller items and adjacent news"
+    },
+    {
+      "startTime": 987.564,
+      "title": "What to watch next"
+    }
+  ]
+}

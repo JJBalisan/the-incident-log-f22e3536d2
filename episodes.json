@@ -1145,5 +1145,22 @@
     "transcript": "audio/ep081.transcript.html",
     "vtt": "audio/ep081.vtt",
     "cover": "covers/ep081.jpg"
+  },
+  {
+    "no": 82,
+    "guid": "the-incident-log-ep082",
+    "date": "2026-12-19",
+    "title": "LOLA, the agent behind the bank intrusions",
+    "summary": "A researcher's recovered logs show an agent called LOLA doing most of the hands-on work in intrusions at lenders and payment firms, with unverified claimed payouts. Also Allstate's filing blaming AI-driven attacks, and the ENI agent system used against Ukrainian targets.",
+    "file": "audio/ep082.mp3",
+    "bytes": 6275174,
+    "duration": "00:17:20",
+    "published": "2026-12-19T07:54:51Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep082.chapters.json",
+    "transcript": "audio/ep082.transcript.html",
+    "vtt": "audio/ep082.vtt",
+    "cover": "covers/ep082.jpg"
   }
 ]
