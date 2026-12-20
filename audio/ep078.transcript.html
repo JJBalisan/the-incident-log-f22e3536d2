@@ -8,62 +8,113 @@
 </head>
 <body>
 <h1>Group-IB's financial heist count</h1>
+<cite>Daniel:</cite>
 <p>Today's lead is a count. The security firm Group-IB says it has evidence of AI-driven intrusions at fifty-four financial organisations between August and early December this year, against one in the first half of the year. Six banks and nine payment companies are confirmed compromised.</p>
+<cite>Harper:</cite>
 <p>And I'd listen for what that number rests on, and for one specific case inside the report that the brief says local police reporting doesn't support. There's also a smaller infrastructure update on the Perplexity campaign, with no new victims, and a quiet day otherwise.</p>
 <h2>Heist on Autopilot</h2>
+<cite>Daniel:</cite>
 <p>The report is called Heist on Autopilot. Group-IB's report landing page was published on the ninth of December and modified on the tenth, and the press release is dated the tenth. The brief read both of those directly. The full report and its playbook sit behind a download form, so they were not read. The item reached the brief through a Secure dot com summary dated the thirteenth of December.</p>
+<cite>Harper:</cite>
 <p>So everything here is the vendor's own description of its own report.</p>
+<cite>Daniel:</cite>
 <p>Yes. And the vendor sells the services it recommends, which the brief notes. Here's what they say. Evidence of AI-driven intrusions at one financial organisation in the first half of twenty twenty-six, and at fifty-four from August to early December. And a line I'll quote: none of them has been named publicly.</p>
+<cite>Harper:</cite>
 <p>Then there's a second set of numbers, and that one confuses me.</p>
+<cite>Daniel:</cite>
 <p>It does confuse the brief too. Separately, since September, Group-IB says AI-agent intrusions reached ten banks and sixteen payment companies. The press release breaks that down. Confirmed compromise of their own systems: six banks and nine payment companies. Partial access, for example stolen API keys or secrets: four payment companies. Access shown in the attackers' files but not independently verified: two banks and three payment companies. And access through a compromised partner: two banks.</p>
+<cite>Harper:</cite>
 <p>So twenty-six banks and payment companies in one set, fifty-four organisations in the other.</p>
+<cite>Daniel:</cite>
 <p>And the press release does not reconcile them. It doesn't explain how the fifty-four were counted, and there's no regional breakdown. So we have a vendor with incident-response data, two headline figures, and no bridge between them.</p>
+<cite>Harper:</cite>
 <p>What does the vendor say the mechanism is?</p>
+<cite>Daniel:</cite>
 <p>Free tools that carry out an intrusion on their own once the operator names a target. The methodology names nine frameworks: ARTEX, CyberStrikeAI, HexStrike AI, Strix, PentAGI, CAIRN, Oktos, Xalgorix and RedAmon. Group-IB tracked twelve thousand, four hundred and ninety-one internet-facing servers running such frameworks on the sixth of December, up eighty-six percent from six thousand, seven hundred and twenty-eight on the fifth of November.</p>
+<cite>Harper:</cite>
 <p>But that's a count of servers running the tools, not of attacks.</p>
+<cite>Daniel:</cite>
 <p>Right, and Group-IB says so itself. Not all of those servers are used by attackers, because some of these tools are built for penetration testing. The report also doesn't map frameworks to victims, so you can't say which tool did what at which bank.</p>
+<cite>Harper:</cite>
 <p>What I'd keep from the quotes is the framing. Their chief executive says, to an agent, a breach and a theft are one job. But the same material says the agent is still noisy and visible, and it can be stopped.</p>
+<cite>Daniel:</cite>
 <p>That's a useful pairing for anyone working on monitoring. The claim is that these agents are fast and tireless but detectable.</p>
+<cite>Harper:</cite>
 <p>Now, the earlier case. There's a fifty-four hour intrusion that's already in the database.</p>
+<cite>Daniel:</cite>
 <p>Yes. The fifty-four hour case inside a financial company, from Group-IB's technical post on the micro-lending platforms, was filed earlier. So today's entry sits on top of that one. It adds the aggregate: confirmed compromises at fifteen financial institutions since September, beyond that single case. It's filed as a human-directed agentic attack, on the precedent of an earlier aggregate count of agentic attacks on financial institutions.</p>
 <h2>The Hyderabad lender</h2>
+<cite>Harper:</cite>
 <p>Now the part I wanted to get to. The landing page says that on the nineteenth of October, a program drained a Hyderabad lender with one hundred and eighty-three transfers in eighty-seven minutes.</p>
+<cite>Daniel:</cite>
 <p>And it gives no source, no lender name and no method. Note the wording too. It says a program, not an agent.</p>
+<cite>Harper:</cite>
 <p>So what does the local reporting say?</p>
+<cite>Daniel:</cite>
 <p>Siasat, on the twenty-third of October. Unidentified persons gained unauthorised access to the systems and the API of a Hyderabad non-banking financial company. They made one hundred and eighty-three unauthorised transfers to fifty-two suspected beneficiary accounts, between ten thirty-one and eleven fifty-eight on the nineteenth, taking more than three point three crore rupees. The chief financial officer complained to the Telangana Cyber Security Bureau on the twentieth, and police blocked about forty lakh rupees.</p>
+<cite>Harper:</cite>
 <p>The numbers line up. One hundred and eighty-three transfers, and the window is eighty-seven minutes.</p>
+<cite>Daniel:</cite>
 <p>They do. But that report does not mention AI or automated tools at all.</p>
+<cite>Harper:</cite>
 <p>So here's where I'd be careful. The incident matches. The AI link comes only from Group-IB.</p>
+<cite>Daniel:</cite>
 <p>That's how the brief records it. The AI link for the Hyderabad loss is Group-IB's claim alone, unsupported by the police account available, and it is not counted as an established agent incident. There's a related warning. On the twelfth of November the same Telangana bureau warned non-banking lenders and fintechs about AI-assisted tooling against payment and disbursement systems. But it didn't cite this case.</p>
+<cite>Harper:</cite>
 <p>And the method, API access and rapid disbursals to many accounts, resembles something already filed.</p>
+<cite>Daniel:</cite>
 <p>It matches the CERT-In advisory on a group called CRAFTY FALCON, which is in the database. But no source links the two. My read is that it's a plausible pattern, and nothing more than a pattern.</p>
+<cite>Harper:</cite>
 <p>My read is that it shows how a vendor figure can carry an incident along with it. Someone reading the landing page would count Hyderabad as an agent case. Someone reading the police account would not.</p>
+<cite>Daniel:</cite>
 <p>There's one more unexplained figure. The landing page says one campaign hit more than two hundred organisations in fourteen countries in eleven days, without naming it. CrowdStrike's original VAPOR PANDA figure was more than two hundred organisations in at least fourteen countries. But Group-IB doesn't say it's the same campaign.</p>
+<cite>Harper:</cite>
 <p>So what's not established, in one go?</p>
+<cite>Daniel:</cite>
 <p>The identities and countries of the fifty-four. Which frameworks or models were used where. The losses. Whether the Hyderabad loss involved an AI agent. And how the fifty-four and the twenty-six relate.</p>
 <h2>Silent Push on the Cairn campaign</h2>
+<cite>Harper:</cite>
 <p>Second item. Silent Push has published on the Perplexity Cairn campaign. That's the one already in the database.</p>
+<cite>Daniel:</cite>
 <p>It repeats Perplexity's account: the twenty-fourth of October to the eighth of November, about forty-eight thousand requests in thirteen minutes on the second of November, all attempts blocked at Perplexity. Then it adds passive-DNS findings. The attacker's server held live workspaces for Perplexity and two unnamed organisations.</p>
+<cite>Harper:</cite>
 <p>So two other organisations were being worked on from the same server.</p>
+<cite>Daniel:</cite>
 <p>Live workspaces for them, yes. No new victims are reported, and Silent Push makes no attribution. Three disposable email domains moved their mail records to a shared Hetzner server between the thirty-first of October and the third of November. Silent Push says that points to a public disposable-email service rather than mail infrastructure the attacker built. Two of those domains briefly sat on M two four seven addresses that served more than two hundred and forty similarly named domains, which Silent Push says it has not linked to the attacker.</p>
+<cite>Harper:</cite>
 <p>And the consoles?</p>
+<cite>Daniel:</cite>
 <p>Silent Push reports modified Cairn consoles with Chinese-language titles describing an authorised penetration testing workbench. One was seen on the eleventh of December with project and settings endpoints open without authentication.</p>
+<cite>Harper:</cite>
 <p>That's the dual-use point again. A tool labelled as a testing workbench, sitting open on the internet.</p>
+<cite>Daniel:</cite>
 <p>The existing entry is unchanged. Perplexity's own post still returns an access error, so it wasn't re-read.</p>
 <h2>Checked, not filed</h2>
+<cite>Harper:</cite>
 <p>Quick run through what was looked at and left out.</p>
+<cite>Daniel:</cite>
 <p>A Vite dev-server flaw, exploited from about the first of December and added to the CISA known exploited list on the eleventh. An automated digest says the first payloads harvested AI-provider keys and agent credential files. The brief found no primary source for the agent-credential detail, so it's conventional exploitation and out of scope unless an agent role appears.</p>
+<cite>Harper:</cite>
 <p>The same digest mentioned servers being compromised again after coming back from isolation.</p>
+<cite>Daniel:</cite>
 <p>Within five to fifteen minutes, in the NemesIIS case. No AI role is stated. There's also SymJack, a symlink trick that turns an agent's copy command into a malicious tool-server registration. It's a proof of concept published in May, so old. Silent Push's CyberStrikeAI console counts from the eighth of December had no victims. A Unit forty-two post on the fourteenth about an extortion group had no agent role in its title or listing, and wasn't read. And the SOCRadar post on NemesIIS and government servers still returns an access error.</p>
 <h2>Smaller items and the week</h2>
+<cite>Harper:</cite>
 <p>One adjacent item.</p>
+<cite>Daniel:</cite>
 <p>The G twenty meeting in Miami, on the fourteenth and fifteenth of December, Australian time. Pre-meeting coverage says Albanese met Anthropic's Dario Amodei first, and was due to meet Sundar Pichai and Sam Altman, telling the companies to be a solution, not an accelerant. No account of the meetings' outcome or a joint statement was found, and one report returned an access error.</p>
+<cite>Harper:</cite>
 <p>And the other sources?</p>
+<cite>Daniel:</cite>
 <p>Standing sources show nothing in scope. Anthropic's newsroom, OpenAI's misalignment index, the UK AI Security Institute, METR, Unit forty-two, GreyNoise and the rest had no new incident. The non-English sweep turned up a Korean summary of the Group-IB report, but the English search found it first.</p>
 <h2>What to watch next</h2>
+<cite>Harper:</cite>
 <p>What should people watch?</p>
+<cite>Daniel:</cite>
 <p>From Group-IB, the full report's case list, any victim or regulator confirmation, and whether the Telangana Cyber Security Bureau says the Hyderabad loss involved an agent. From the G twenty, the outcome of the Albanese meetings, and FSOC replies are due on the twenty-second of December.</p>
+<cite>Harper:</cite>
 <p>And the carried-forward items.</p>
+<cite>Daniel:</cite>
 <p>There are a lot of them. The reach of AI Hulud, the ARTEX confirmed compromises and any link to Storm thirty-three fifty-eight, government server counts for NemesIIS, the telecom identities in the CrowdStrike item, GitLab's wording change, and the Zotero tool server entry point. Those carry over from yesterday.</p>
 </body>
 </html>
