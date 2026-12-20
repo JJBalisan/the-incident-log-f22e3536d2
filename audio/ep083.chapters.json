@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 54.541,
+      "title": "Instructions written for agents"
+    },
+    {
+      "startTime": 271.96,
+      "title": "XERJ, where agents acted"
+    },
+    {
+      "startTime": 431.775,
+      "title": "What changed since, and what is not known"
+    },
+    {
+      "startTime": 524.55,
+      "title": "Checked and not filed"
+    },
+    {
+      "startTime": 620.622,
+      "title": "Smaller items"
+    },
+    {
+      "startTime": 668.249,
+      "title": "What to watch next"
+    }
+  ]
+}

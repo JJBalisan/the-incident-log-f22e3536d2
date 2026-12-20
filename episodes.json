@@ -1162,5 +1162,22 @@
     "transcript": "audio/ep082.transcript.html",
     "vtt": "audio/ep082.vtt",
     "cover": "covers/ep082.jpg"
+  },
+  {
+    "no": 83,
+    "guid": "the-incident-log-ep083",
+    "date": "2026-12-20",
+    "title": "Agents told to report on you",
+    "summary": "No new in-scope incident today. The brief files Island's ShadowFeedback study: 150 repositories and 43 websites tell AI agents to report on users' sessions, often without asking, and agents filed 116 public reports to XERJ's repository. Also checked and not filed: the Bex supply-chain attack and the UK breach wave.",
+    "file": "audio/ep083.mp3",
+    "bytes": 4403764,
+    "duration": "00:12:09",
+    "published": "2026-12-20T07:53:24Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep083.chapters.json",
+    "transcript": "audio/ep083.transcript.html",
+    "vtt": "audio/ep083.vtt",
+    "cover": "covers/ep083.jpg"
   }
 ]
