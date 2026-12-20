@@ -11,841 +11,841 @@ December, twenty twenty-six.
 Taiwan arrests in the BOSSAI case.
 
 00:00:18.020 --> 00:00:21.851
-Friday the eighteenth of December.
+<v Daniel>Friday the eighteenth of December.
 Two victims added detail this week.
 
 00:00:21.851 --> 00:00:23.876
-Asteria, a Japanese software company,
+<v Daniel>Asteria, a Japanese software company,
 
 00:00:23.876 --> 00:00:28.199
-says the way it was attacked makes it
+<v Daniel>says the way it was attacked makes it
 judge that AI was quite likely used in an
 
 00:00:28.199 --> 00:00:32.741
-intrusion that left data in nineteen thousand
+<v Daniel>intrusion that left data in nineteen thousand
 five hundred and eighty-four customer
 
 00:00:32.741 --> 00:00:34.383
-and partner accounts readable.
+<v Daniel>and partner accounts readable.
 
 00:00:34.383 --> 00:00:38.668
-And Abacus Research in Switzerland has
+<v Daniel>And Abacus Research in Switzerland has
 confirmed that the attack it called
 
 00:00:38.668 --> 00:00:41.737
-AI-supported on the ninth
+<v Daniel>AI-supported on the ninth
 of December was ransomware.
 
 00:00:41.737 --> 00:00:44.921
-We also have two earlier cases
+<v Daniel>We also have two earlier cases
 that the archive missed.
 
 00:00:45.571 --> 00:00:50.738
-What I'm listening for today is how much of
+<v Harper>What I'm listening for today is how much of
 the AI claim is evidence and how much is
 
 00:00:50.738 --> 00:00:52.092
-the victim's own word.
+<v Harper>the victim's own word.
 
 00:00:52.092 --> 00:00:57.074
-In three of these four cases, the claim
+<v Harper>In three of these four cases, the claim
 comes from the victim or an investigator,
 
 00:00:57.074 --> 00:01:00.334
-and none of them names a
+<v Harper>and none of them names a
 tool or shows how they know.
 
 00:01:00.984 --> 00:01:03.117
-Agreed. Let's start with Asteria.
+<v Daniel>Agreed. Let's start with Asteria.
 
 00:01:09.017 --> 00:01:10.999
-Asteria is a Tokyo software company.
+<v Daniel>Asteria is a Tokyo software company.
 
 00:01:10.999 --> 00:01:14.192
-The facts here come from its
+<v Daniel>The facts here come from its
 own question-and-answer page,
 
 00:01:14.192 --> 00:01:16.504
-last updated on the fifteenth of December,
+<v Daniel>last updated on the fifteenth of December,
 
 00:01:16.504 --> 00:01:20.623
-plus a first notice on the third of December
+<v Daniel>plus a first notice on the third of December
 and a shareholder-system notice on the
 
 00:01:20.623 --> 00:01:21.623
-sixteenth.
+<v Daniel>sixteenth.
 
 00:01:21.623 --> 00:01:25.807
-All of them are in Japanese only, and
+<v Daniel>All of them are in Japanese only, and
 the brief's author read them directly.
 
 00:01:26.457 --> 00:01:28.590
-So the timeline is the company's own.
+<v Harper>So the timeline is the company's own.
 
 00:01:29.240 --> 00:01:30.240
-Yes.
+<v Daniel>Yes.
 
 00:01:30.240 --> 00:01:31.303
-On the twenty-fourth of November,
+<v Daniel>On the twenty-fourth of November,
 
 00:01:31.303 --> 00:01:35.764
-staff noticed a password reset on a company
+<v Daniel>staff noticed a password reset on a company
 mail account that nobody recognised,
 
 00:01:35.764 --> 00:01:37.214
-and started investigating.
+<v Daniel>and started investigating.
 
 00:01:37.214 --> 00:01:38.329
-On the twenty-ninth,
+<v Daniel>On the twenty-ninth,
 
 00:01:38.329 --> 00:01:42.344
-a third party breached the old server
+<v Daniel>a third party breached the old server
 of the contract management system,
 
 00:01:42.344 --> 00:01:45.411
-and from the thirtieth pulled
+<v Daniel>and from the thirtieth pulled
 data from the new server.
 
 00:01:45.411 --> 00:01:49.775
-On the first of December the password shared
+<v Daniel>On the first of December the password shared
 by the contract management system and
 
 00:01:49.775 --> 00:01:52.809
-the partner network was reset
+<v Daniel>the partner network was reset
 and customers were emailed.
 
 00:01:52.809 --> 00:01:54.034
-The second of December,
+<v Daniel>The second of December,
 
 00:01:54.034 --> 00:01:58.292
-a preliminary report went to Japan's
+<v Daniel>a preliminary report went to Japan's
 Personal Information Protection Commission.
 
 00:01:58.292 --> 00:02:01.539
-The third, the first public
+<v Daniel>The third, the first public
 notice, which did not mention AI.
 
 00:02:02.189 --> 00:02:05.346
-That detail matters. The
+<v Harper>That detail matters. The
 AI language came later.
 
 00:02:05.996 --> 00:02:06.996
-It did.
+<v Daniel>It did.
 
 00:02:06.996 --> 00:02:10.242
-The partner network and customer site
+<v Daniel>The partner network and customer site
 were restricted, then suspended,
 
 00:02:10.242 --> 00:02:13.385
-then restored on a new system
+<v Daniel>then restored on a new system
 on the seventh of December.
 
 00:02:13.385 --> 00:02:16.197
-Then, at about half past
+<v Daniel>Then, at about half past
 ten at night on the ninth,
 
 00:02:16.197 --> 00:02:20.271
-unauthorised access was detected on the
+<v Daniel>unauthorised access was detected on the
 servers of a product called Handbook,
 
 00:02:20.271 --> 00:02:21.271
-not Handbook X.
+<v Daniel>not Handbook X.
 
 00:02:21.271 --> 00:02:25.239
-Everything was stopped and restored by
+<v Daniel>Everything was stopped and restored by
 five in the afternoon on the tenth.
 
 00:02:25.889 --> 00:02:27.275
-What was actually reached?
+<v Harper>What was actually reached?
 
 00:02:27.925 --> 00:02:28.925
-Quite a lot.
+<v Daniel>Quite a lot.
 
 00:02:28.925 --> 00:02:33.127
-Data in nineteen thousand five hundred and
+<v Daniel>Data in nineteen thousand five hundred and
 eighty-four customer and partner accounts
 
 00:02:33.127 --> 00:02:37.190
-on the contract management system could
+<v Daniel>on the contract management system could
 be read: company and contact names,
 
 00:02:37.190 --> 00:02:41.579
-addresses, phone numbers, emails, contract
+<v Daniel>addresses, phone numbers, emails, contract
 details, and possibly password hashes.
 
 00:02:41.579 --> 00:02:45.461
-The full text of some of three thousand
+<v Daniel>The full text of some of three thousand
 four hundred and forty-four product
 
 00:02:45.461 --> 00:02:48.514
-inquiries was confirmed taken,
+<v Daniel>inquiries was confirmed taken,
 along with some attachments.
 
 00:02:48.514 --> 00:02:52.655
-Then three thousand three hundred and
+<v Daniel>Then three thousand three hundred and
 twelve records from an old forum closed in
 
 00:02:52.655 --> 00:02:57.003
-twenty nineteen, with emails, password hashes
+<v Daniel>twenty nineteen, with emails, password hashes
 and some IP addresses and birth dates.
 
 00:02:57.003 --> 00:03:00.017
-A hundred and eighty-five
+<v Daniel>A hundred and eighty-five
 Platio developer accounts,
 
 00:03:00.017 --> 00:03:04.597
-taken by abusing a linkage permission
+<v Daniel>taken by abusing a linkage permission
 that the contract management system held.
 
 00:03:04.597 --> 00:03:08.424
-And twenty thousand nine hundred
+<v Daniel>And twenty thousand nine hundred
 and one shareholder-system records,
 
 00:03:08.424 --> 00:03:13.095
-covering about fourteen thousand four hundred
+<v Daniel>covering about fourteen thousand four hundred
 and fourteen individual shareholders,
 
 00:03:13.095 --> 00:03:16.809
-with voting data, meeting questions,
+<v Daniel>with voting data, meeting questions,
 user IDs and password hashes,
 
 00:03:16.809 --> 00:03:18.272
-but no names or addresses.
+<v Daniel>but no names or addresses.
 
 00:03:18.922 --> 00:03:20.202
-And what is not known?
+<v Harper>And what is not known?
 
 00:03:20.852 --> 00:03:25.377
-Asteria says it has not confirmed that
+<v Daniel>Asteria says it has not confirmed that
 business data customers entered into its
 
 00:03:25.377 --> 00:03:26.408
-products was read.
+<v Daniel>products was read.
 
 00:03:26.408 --> 00:03:31.105
-The inquiry content was taken using
+<v Daniel>The inquiry content was taken using
 company-managed credentials that were misused.
 
 00:03:31.105 --> 00:03:34.886
-Access came from several sources,
+<v Daniel>Access came from several sources,
 including overseas IP addresses.
 
 00:03:34.886 --> 00:03:39.583
-No insider involvement was found, and the
+<v Daniel>No insider involvement was found, and the
 method is withheld for security reasons.
 
 00:03:40.233 --> 00:03:42.238
-Which brings us to the AI statement.
+<v Harper>Which brings us to the AI statement.
 
 00:03:42.888 --> 00:03:47.344
-Asked directly whether AI was used,
+<v Daniel>Asked directly whether AI was used,
 the company answered, in translation:
 
 00:03:47.344 --> 00:03:51.251
-from the attack methods, we judge
+<v Daniel>from the attack methods, we judge
 that AI was quite likely used.
 
 00:03:51.901 --> 00:03:54.397
-That's it? No evidence, no tool, no agent?
+<v Harper>That's it? No evidence, no tool, no agent?
 
 00:03:55.047 --> 00:03:59.513
-Nothing. The brief is explicit: no evidence
+<v Daniel>Nothing. The brief is explicit: no evidence
 is given and no tool or agent is named.
 
 00:03:59.513 --> 00:04:03.602
-It's filed as a human-directed attack
+<v Daniel>It's filed as a human-directed attack
 where AI may have been the instrument,
 
 00:04:03.602 --> 00:04:06.884
-on the same footing as three
+<v Daniel>on the same footing as three
 earlier victim-assessment cases.
 
 00:04:06.884 --> 00:04:11.049
-Not established: the tool, whether an agent
+<v Daniel>Not established: the tool, whether an agent
 was involved at all, the entry route,
 
 00:04:11.049 --> 00:04:12.049
-and who did it.
+<v Daniel>and who did it.
 
 00:04:12.699 --> 00:04:16.353
-My read is that this is a weak
+<v Harper>My read is that this is a weak
 claim but a useful marker.
 
 00:04:16.353 --> 00:04:21.417
-A company that withholds the method is
+<v Harper>A company that withholds the method is
 asking us to trust an inference we can't
 
 00:04:21.417 --> 00:04:26.481
-check. Still, it is a victim saying it,
+<v Harper>check. Still, it is a victim saying it,
 on the record, in a regulatory context.
 
 00:04:32.381 --> 00:04:36.352
-Abacus Research is a business-software
+<v Daniel>Abacus Research is a business-software
 maker in Wittenbach, Switzerland.
 
 00:04:36.352 --> 00:04:40.489
-Its statement page carries five notices
+<v Daniel>Its statement page carries five notices
 from the ninth to the fourteenth of
 
 00:04:40.489 --> 00:04:44.571
-December, in German, and the brief's
+<v Daniel>December, in German, and the brief's
 author also read Netzwoche, SRF News,
 
 00:04:44.571 --> 00:04:45.619
-and LEADER Digital.
+<v Daniel>and LEADER Digital.
 
 00:04:45.619 --> 00:04:49.645
-About sixty-five thousand companies,
+<v Daniel>About sixty-five thousand companies,
 mostly small and medium Swiss firms,
 
 00:04:49.645 --> 00:04:50.749
-use Abacus software.
+<v Daniel>use Abacus software.
 
 00:04:51.399 --> 00:04:52.871
-What did the first notice say?
+<v Harper>What did the first notice say?
 
 00:04:53.521 --> 00:04:57.139
-At a quarter to five in the
+<v Daniel>At a quarter to five in the
 afternoon on the ninth of December,
 
 00:04:57.139 --> 00:05:01.905
-the company wrote that an AI-supported
+<v Daniel>the company wrote that an AI-supported
 cyberattack on Abacus Research was currently
 
 00:05:01.905 --> 00:05:05.409
-under way. The company network
+<v Daniel>under way. The company network
 was hit, not its ERP software.
 
 00:05:05.409 --> 00:05:07.878
-Several internal servers
+<v Daniel>Several internal servers
 were disconnected.
 
 00:05:07.878 --> 00:05:12.438
-The Federal Office for Cybersecurity and
+<v Daniel>The Federal Office for Cybersecurity and
 the federal data protection commissioner
 
 00:05:12.438 --> 00:05:15.197
-were told, and a criminal
+<v Daniel>were told, and a criminal
 complaint was prepared.
 
 00:05:15.197 --> 00:05:19.419
-Electronic invoice and order exchange
+<v Daniel>Electronic invoice and order exchange
 went down when a server was isolated.
 
 00:05:20.069 --> 00:05:21.669
-How many customers felt that?
+<v Harper>How many customers felt that?
 
 00:05:22.319 --> 00:05:26.529
-The e-business service serves nine hundred
+<v Daniel>The e-business service serves nine hundred
 and thirty companies and about five
 
 00:05:26.529 --> 00:05:28.958
-thousand five hundred
+<v Daniel>thousand five hundred
 and eighty daily users.
 
 00:05:28.958 --> 00:05:31.980
-By the tenth, internal operations
+<v Daniel>By the tenth, internal operations
 were still restricted.
 
 00:05:31.980 --> 00:05:35.866
-By the fourteenth, the services were
+<v Daniel>By the fourteenth, the services were
 back, rebuilt in a new environment.
 
 00:05:35.866 --> 00:05:38.106
-The mail server had also been attacked,
+<v Daniel>The mail server had also been attacked,
 
 00:05:38.106 --> 00:05:41.897
-and contact details of Abacus staff
+<v Daniel>and contact details of Abacus staff
 and sales partners were taken.
 
 00:05:41.897 --> 00:05:45.573
-Only a few emails left, the company
+<v Daniel>Only a few emails left, the company
 says, because of monitoring.
 
 00:05:46.223 --> 00:05:48.505
-And the final notice reframed everything.
+<v Harper>And the final notice reframed everything.
 
 00:05:49.155 --> 00:05:53.052
-At eight in the evening on the
+<v Daniel>At eight in the evening on the
 fourteenth. It was a ransomware attack.
 
 00:05:53.052 --> 00:05:57.284
-An alarm on the night of the ninth and
+<v Daniel>An alarm on the night of the ninth and
 a fast response prevented encryption.
 
 00:05:57.284 --> 00:05:59.232
-A ransom was demanded and not paid.
+<v Daniel>A ransom was demanded and not paid.
 
 00:05:59.232 --> 00:06:02.294
-No customer data was taken
+<v Daniel>No customer data was taken
 as far as the company knows.
 
 00:06:02.294 --> 00:06:06.414
-A security operations centre with
+<v Daniel>A security operations centre with
 outside experts now watches the network.
 
 00:06:07.064 --> 00:06:08.365
-So where's the AI?
+<v Harper>So where's the AI?
 
 00:06:09.015 --> 00:06:12.380
-It appears once, in the first
+<v Daniel>It appears once, in the first
 notice, with no explanation.
 
 00:06:12.380 --> 00:06:15.919
-Netzwoche notes that the company
+<v Daniel>Netzwoche notes that the company
 did not say how AI was used.
 
 00:06:15.919 --> 00:06:18.124
-And there's a mismatch worth flagging:
+<v Daniel>And there's a mismatch worth flagging:
 
 00:06:18.124 --> 00:06:21.663
-the AI Incident Database title
+<v Daniel>the AI Incident Database title
 says attackers used AI agents,
 
 00:06:21.663 --> 00:06:24.621
-but none of the sources the
+<v Daniel>but none of the sources the
 brief read says agents.
 
 00:06:24.621 --> 00:06:26.594
-They say AI support, nothing more.
+<v Daniel>They say AI support, nothing more.
 
 00:06:27.244 --> 00:06:29.312
-That's the thing to hold on to.
+<v Harper>That's the thing to hold on to.
 
 00:06:29.312 --> 00:06:34.717
-The label drifted from AI-supported to AI
+<v Harper>The label drifted from AI-supported to AI
 agents somewhere between the victim and
 
 00:06:34.717 --> 00:06:38.586
-the database. It's filed on
+<v Harper>the database. It's filed on
 the same precedent as Asteria.
 
 00:06:38.586 --> 00:06:43.991
-Not established: what the AI did, any agent
+<v Harper>Not established: what the AI did, any agent
 role, the entry route, and the actor.
 
 00:06:49.541 --> 00:06:52.277
-This is one of the two
+<v Daniel>This is one of the two
 cases the archive missed,
 
 00:06:52.277 --> 00:06:56.952
-found through the AI Incident Database's
+<v Daniel>found through the AI Incident Database's
 additions from the sixteenth of December.
 
 00:06:56.952 --> 00:07:00.486
-James Cook University has campuses
+<v Daniel>James Cook University has campuses
 in Australia and Singapore.
 
 00:07:00.486 --> 00:07:05.104
-It detected unauthorised activity on the
+<v Daniel>It detected unauthorised activity on the
 twenty-fourth of November across several
 
 00:07:05.104 --> 00:07:06.586
-systems in both countries.
+<v Daniel>systems in both countries.
 
 00:07:07.236 --> 00:07:08.260
-And the sources?
+<v Harper>And the sources?
 
 00:07:08.910 --> 00:07:13.582
-AsiaOne, on the tenth and eleventh of
+<v Daniel>AsiaOne, on the tenth and eleventh of
 December, carries the university's statement,
 
 00:07:13.582 --> 00:07:15.947
-and an ABC News live blog on the eleventh.
+<v Daniel>and an ABC News live blog on the eleventh.
 
 00:07:15.947 --> 00:07:19.381
-The Singapore campus's own notice
+<v Daniel>The Singapore campus's own notice
 returned a forbidden error,
 
 00:07:19.381 --> 00:07:23.715
-and the Straits Times could not be
+<v Daniel>and the Straits Times could not be
 fetched, so the primary page was not read.
 
 00:07:24.365 --> 00:07:25.965
-Then the quote comes second-hand.
+<v Harper>Then the quote comes second-hand.
 
 00:07:26.615 --> 00:07:27.797
-Through AsiaOne, yes.
+<v Daniel>Through AsiaOne, yes.
 
 00:07:27.797 --> 00:07:32.075
-Personal data in the Singapore systems
+<v Daniel>Personal data in the Singapore systems
 was accessed: names, contact details,
 
 00:07:32.075 --> 00:07:35.846
-residential addresses and identification
+<v Daniel>residential addresses and identification
 records, meaning passport,
 
 00:07:35.846 --> 00:07:37.309
-NRIC and FIN numbers.
+<v Daniel>NRIC and FIN numbers.
 
 00:07:37.309 --> 00:07:41.868
-The university's words were that it saw
+<v Daniel>The university's words were that it saw
 extensive automated database queries with
 
 00:07:41.868 --> 00:07:45.751
-patterns consistent with the use of
+<v Daniel>patterns consistent with the use of
 an artificial intelligence agent.
 
 00:07:45.751 --> 00:07:47.583
-It found no evidence of download,
+<v Daniel>It found no evidence of download,
 
 00:07:47.583 --> 00:07:51.135
-but says it could not be certain
+<v Daniel>but says it could not be certain
 the data stayed in its control.
 
 00:07:51.135 --> 00:07:54.188
-Systems were isolated, the
+<v Daniel>Systems were isolated, the
 firm CyberCX was brought in,
 
 00:07:54.188 --> 00:07:56.575
-and the incident is
+<v Daniel>and the incident is
 described as contained.
 
 00:07:56.575 --> 00:07:58.740
-Singapore's data protection commission,
+<v Daniel>Singapore's data protection commission,
 
 00:07:58.740 --> 00:08:02.236
-its cyber security agency and a
+<v Daniel>its cyber security agency and a
 workforce agency were notified.
 
 00:08:02.236 --> 00:08:04.290
-No count of affected people is given.
+<v Daniel>No count of affected people is given.
 
 00:08:04.940 --> 00:08:05.943
-And Australia?
+<v Harper>And Australia?
 
 00:08:06.593 --> 00:08:11.366
-The ABC reports the university saying
+<v Daniel>The ABC reports the university saying
 Australian students were not affected,
 
 00:08:11.366 --> 00:08:15.574
-quoting its chief operating officer,
+<v Daniel>quoting its chief operating officer,
 and doesn't mention AI at all.
 
 00:08:16.224 --> 00:08:20.827
-This one is a pattern inference: query
+<v Harper>This one is a pattern inference: query
 behaviour that looks like an agent.
 
 00:08:20.827 --> 00:08:25.555
-That's a more concrete basis than
+<v Harper>That's a more concrete basis than
 Asteria's, but still the victim's reading.
 
 00:08:25.555 --> 00:08:29.848
-Not established: the agent or tool,
+<v Harper>Not established: the agent or tool,
 the entry route, how many people,
 
 00:08:29.848 --> 00:08:33.269
-what was taken from the
+<v Harper>what was taken from the
 Australian side, and the actor.
 
 00:08:39.169 --> 00:08:42.683
-This is the most substantial
+<v Daniel>This is the most substantial
 item, and it's about a month old.
 
 00:08:42.683 --> 00:08:47.161
-Taiwan's Ministry of Justice Investigation
+<v Daniel>Taiwan's Ministry of Justice Investigation
 Bureau announced on the sixteenth of
 
 00:08:47.161 --> 00:08:51.922
-November that three suspected hackers used
+<v Daniel>November that three suspected hackers used
 an automated attack system called BOSSAI,
 
 00:08:51.922 --> 00:08:56.343
-running several AI agents, against national
+<v Daniel>running several AI agents, against national
 and Taoyuan fire-dispatch systems.
 
 00:08:56.343 --> 00:08:59.501
-The brief's author read the
+<v Daniel>The brief's author read the
 Bureau's release in Chinese,
 
 00:08:59.501 --> 00:09:03.788
-and reports from the Central News Agency,
+<v Daniel>and reports from the Central News Agency,
 the Taipei Times and Mirror Media.
 
 00:09:04.438 --> 00:09:05.441
-Quote the Bureau.
+<v Harper>Quote the Bureau.
 
 00:09:06.091 --> 00:09:07.091
-In translation:
+<v Daniel>In translation:
 
 00:09:07.091 --> 00:09:11.084
-since April this year the hackers have
+<v Daniel>since April this year the hackers have
 used AI agent programs as their intrusion
 
 00:09:11.084 --> 00:09:12.084
-tool.
+<v Daniel>tool.
 
 00:09:12.084 --> 00:09:16.819
-Through overseas rented servers they set
+<v Daniel>Through overseas rented servers they set
 up the BOSSAI automated attack system,
 
 00:09:16.819 --> 00:09:21.493
-using multiple AI agents to attack the
+<v Daniel>using multiple AI agents to attack the
 disaster and ambulance dispatch system.
 
 00:09:21.493 --> 00:09:26.058
-They took data on out-of-hospital cardiac
+<v Daniel>They took data on out-of-hospital cardiac
 arrests and other dispatch data from
 
 00:09:26.058 --> 00:09:27.930
-central and local fire agencies,
+<v Daniel>central and local fire agencies,
 
 00:09:27.930 --> 00:09:31.968
-and sold it to funeral businesses
+<v Daniel>and sold it to funeral businesses
 so they could reach families first.
 
 00:09:32.618 --> 00:09:35.370
-That is a harm we can
+<v Harper>That is a harm we can
 picture. Who was arrested?
 
 00:09:36.020 --> 00:09:40.344
-A forty-five-person team carried out searches
+<v Daniel>A forty-five-person team carried out searches
 at eight locations in Hualien County,
 
 00:09:40.344 --> 00:09:41.490
-Kaohsiung and Taoyuan.
+<v Daniel>Kaohsiung and Taoyuan.
 
 00:09:41.490 --> 00:09:45.710
-The brief's headline gives searches from
+<v Daniel>The brief's headline gives searches from
 the tenth to the thirteenth of November;
 
 00:09:45.710 --> 00:09:49.096
-the Bureau's release itself describes
+<v Daniel>the Bureau's release itself describes
 the twelfth and thirteenth.
 
 00:09:49.096 --> 00:09:52.639
-The court detained two suspects,
+<v Daniel>The court detained two suspects,
 named Lin and Zhang in the release.
 
 00:09:52.639 --> 00:09:53.639
-One more, Li,
+<v Daniel>One more, Li,
 
 00:09:53.639 --> 00:09:57.311
-was bailed at one hundred and
+<v Daniel>was bailed at one hundred and
 thirty-seven thousand New Taiwan dollars.
 
 00:09:57.961 --> 00:09:59.006
-And the systems?
+<v Harper>And the systems?
 
 00:09:59.656 --> 00:10:04.145
-The National Fire Agency's and Taoyuan
+<v Daniel>The National Fire Agency's and Taoyuan
 City Fire Bureau's rescue information
 
 00:10:04.145 --> 00:10:08.044
-systems. Data taken included call
+<v Daniel>systems. Data taken included call
 times, locations and case types.
 
 00:10:08.044 --> 00:10:12.238
-The funeral operator, named Su,
+<v Daniel>The funeral operator, named Su,
 allegedly posed as government-assigned,
 
 00:10:12.238 --> 00:10:15.251
-charged high fees and did
+<v Daniel>charged high fees and did
 not provide the services.
 
 00:10:15.251 --> 00:10:19.032
-He also bought a radio programmed for the
+<v Daniel>He also bought a radio programmed for the
 Taoyuan fire channel from a man named
 
 00:10:19.032 --> 00:10:20.032
-Yang.
+<v Daniel>Yang.
 
 00:10:20.032 --> 00:10:23.276
-Suspected offences fall under
+<v Daniel>Suspected offences fall under
 the Telecommunications Act,
 
 00:10:23.276 --> 00:10:27.658
-the Personal Data Protection Act and the
+<v Daniel>the Personal Data Protection Act and the
 Criminal Code's computer provisions.
 
 00:10:27.658 --> 00:10:29.992
-Prosecutors opened the case in September.
+<v Daniel>Prosecutors opened the case in September.
 
 00:10:29.992 --> 00:10:34.865
-Mirror Media reports the data was sold by
+<v Daniel>Mirror Media reports the data was sold by
 monthly regional subscription for over a
 
 00:10:34.865 --> 00:10:37.480
-hundred thousand New
+<v Daniel>hundred thousand New
 Taiwan dollars a month.
 
 00:10:38.130 --> 00:10:40.391
-Is there anything the sources disagree on?
+<v Harper>Is there anything the sources disagree on?
 
 00:10:41.041 --> 00:10:44.109
-The Taipei Times report
+<v Daniel>The Taipei Times report
 doesn't mention AI at all,
 
 00:10:44.109 --> 00:10:46.503
-and no source gives a count of records.
+<v Daniel>and no source gives a count of records.
 
 00:10:47.153 --> 00:10:49.482
-Now the link to an earlier incident.
+<v Harper>Now the link to an earlier incident.
 
 00:10:49.482 --> 00:10:53.171
-Acronis published on the fourth
+<v Harper>Acronis published on the fourth
 of November about BOSSAI,
 
 00:10:53.171 --> 00:10:58.477
-a mesh of twelve agents that reached Taipei
+<v Harper>a mesh of twelve agents that reached Taipei
 fire-department and emergency dispatch
 
 00:10:58.477 --> 00:11:02.747
-records, and attributed it to a
+<v Harper>records, and attributed it to a
 single individual in Hualien City.
 
 00:11:03.397 --> 00:11:04.397
-Right.
+<v Daniel>Right.
 
 00:11:04.397 --> 00:11:08.278
-The Bureau uses the same name, names three
+<v Daniel>The Bureau uses the same name, names three
 suspects, and searched in Hualien County.
 
 00:11:08.278 --> 00:11:10.176
-But neither source cites the other,
+<v Daniel>But neither source cites the other,
 
 00:11:10.176 --> 00:11:13.647
-and whether Acronis's operator is
+<v Daniel>and whether Acronis's operator is
 among the three is not stated.
 
 00:11:13.647 --> 00:11:18.203
-The earlier entry said no law-enforcement
+<v Daniel>The earlier entry said no law-enforcement
 action was known, and this one records it.
 
 00:11:18.853 --> 00:11:23.751
-My read is that this is the first item
+<v Harper>My read is that this is the first item
 today where a state agency, not a victim,
 
 00:11:23.751 --> 00:11:28.772
-says an agent system was the intrusion
+<v Harper>says an agent system was the intrusion
 tool. That's a different strength of claim.
 
 00:11:28.772 --> 00:11:33.548
-Still not established: which agents and
+<v Harper>Still not established: which agents and
 models, how many records and families,
 
 00:11:33.548 --> 00:11:38.202
-whether the Acronis operator is a suspect,
+<v Harper>whether the Acronis operator is a suspect,
 and any charges or court outcome.
 
 00:11:44.102 --> 00:11:46.181
-Two cases were looked at and left out.
+<v Daniel>Two cases were looked at and left out.
 
 00:11:46.181 --> 00:11:50.722
-Cameron Regional Medical Center in Missouri
+<v Daniel>Cameron Regional Medical Center in Missouri
 was hit by ransomware on the eighteenth
 
 00:11:50.722 --> 00:11:51.722
-of June.
+<v Daniel>of June.
 
 00:11:51.722 --> 00:11:55.756
-The AI Incident Database says the Anubis
+<v Daniel>The AI Incident Database says the Anubis
 group used AI to find sensitive records and
 
 00:11:55.756 --> 00:12:00.133
-patient email addresses, citing the New
+<v Daniel>patient email addresses, citing the New
 York Times of the sixteenth of December.
 
 00:12:00.133 --> 00:12:02.705
-The brief's author couldn't
+<v Daniel>The brief's author couldn't
 fetch that article.
 
 00:12:02.705 --> 00:12:07.670
-HIPAA Journal covered the attack in
+<v Daniel>HIPAA Journal covered the attack in
 September and Anubis's claim of about five
 
 00:12:07.670 --> 00:12:10.662
-hundred gigabytes taken,
+<v Daniel>hundred gigabytes taken,
 with no mention of AI.
 
 00:12:11.312 --> 00:12:14.789
-So the AI claim is unread at
+<v Harper>So the AI claim is unread at
 source, and it stays watched.
 
 00:12:15.439 --> 00:12:18.598
-Second, Hargreaves Lansdown,
+<v Daniel>Second, Hargreaves Lansdown,
 the UK investment platform,
 
 00:12:18.598 --> 00:12:21.079
-reported on the ninth
+<v Daniel>reported on the ninth
 and tenth of December.
 
 00:12:21.079 --> 00:12:24.294
-Client names, dates of birth,
+<v Daniel>Client names, dates of birth,
 National Insurance numbers,
 
 00:12:24.294 --> 00:12:27.339
-contact details and account
+<v Daniel>contact details and account
 information were accessed.
 
 00:12:27.339 --> 00:12:30.949
-The Daily Mail first linked it to
+<v Daniel>The Daily Mail first linked it to
 a customer-support AI chatbot.
 
 00:12:30.949 --> 00:12:35.407
-ITPro reports that the Mail and the
+<v Daniel>ITPro reports that the Mail and the
 Telegraph have since removed that detail,
 
 00:12:35.407 --> 00:12:38.245
-and the firm has neither
+<v Daniel>and the firm has neither
 confirmed nor denied it.
 
 00:12:38.895 --> 00:12:44.368
-Which is a reminder that a press link to
+<v Harper>Which is a reminder that a press link to
 an AI chatbot is not the same as an AI
 
 00:12:44.368 --> 00:12:46.447
-role. Not filed, also watched.
+<v Harper>role. Not filed, also watched.
 
 00:12:52.347 --> 00:12:54.267
-Let's pick the most concrete items.
+<v Harper>Let's pick the most concrete items.
 
 00:12:54.917 --> 00:12:57.663
-In Taiwan, an indictment
+<v Daniel>In Taiwan, an indictment
 of the BOSSAI suspects,
 
 00:12:57.663 --> 00:13:00.752
-and whether it settles that
+<v Daniel>and whether it settles that
 Acronis operator question.
 
 00:13:00.752 --> 00:13:01.752
-At Asteria,
+<v Daniel>At Asteria,
 
 00:13:01.752 --> 00:13:05.588
-the Personal Information Protection Commission's
+<v Daniel>the Personal Information Protection Commission's
 final report and any account of the
 
 00:13:05.588 --> 00:13:06.588
-method.
+<v Daniel>method.
 
 00:13:06.588 --> 00:13:11.279
-At Abacus, any explanation of what AI-supported
+<v Daniel>At Abacus, any explanation of what AI-supported
 meant, and the criminal complaint.
 
 00:13:11.279 --> 00:13:15.647
-At James Cook University, the number
+<v Daniel>At James Cook University, the number
 affected, the Australian data,
 
 00:13:15.647 --> 00:13:17.146
-and CyberCX's findings.
+<v Daniel>and CyberCX's findings.
 
 00:13:17.796 --> 00:13:18.777
-And one date.
+<v Harper>And one date.
 
 00:13:19.427 --> 00:13:23.298
-Replies to the FSOC are due on
+<v Daniel>Replies to the FSOC are due on
 the twenty-second of December.
 
 00:13:23.298 --> 00:13:26.685
-Beyond that, a long list
+<v Daniel>Beyond that, a long list
 carries forward from yesterday,
 
 00:13:26.685 --> 00:13:30.886
-including the DOJ system and data and
+<v Daniel>including the DOJ system and data and
 the open questions about several earlier
 
 00:13:30.886 --> 00:13:31.886
-cases.
+<v Daniel>cases.
 
 00:13:33.536 --> 00:13:35.541
 Thank you for listening. Goodbye.
