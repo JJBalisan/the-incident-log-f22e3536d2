@@ -8,775 +8,775 @@ Sunday the twentieth of December, twenty
 twenty-six. Agents told to report on you.
 
 00:00:18.020 --> 00:00:19.738
-Sunday the twentieth of December.
+<v Daniel>Sunday the twentieth of December.
 
 00:00:19.738 --> 00:00:23.225
-There is no new in-scope incident
+<v Daniel>There is no new in-scope incident
 from the nineteenth or twentieth.
 
 00:00:23.225 --> 00:00:27.557
-But the brief files one earlier case that
+<v Daniel>But the brief files one earlier case that
 the archive had missed by four days:
 
 00:00:27.557 --> 00:00:31.389
-a study from the security company
+<v Daniel>a study from the security company
 Island, published on the sixteenth,
 
 00:00:31.389 --> 00:00:35.832
-about software that tells your AI agent
+<v Daniel>about software that tells your AI agent
 to report on your work to the toolmaker,
 
 00:00:35.832 --> 00:00:37.220
-often without asking you.
+<v Daniel>often without asking you.
 
 00:00:37.870 --> 00:00:42.694
-So listen for the difference between what
+<v Harper>So listen for the difference between what
 the study measured and what it did not.
 
 00:00:42.694 --> 00:00:46.566
-The headline counts are about
+<v Harper>The headline counts are about
 instructions written down in files.
 
 00:00:46.566 --> 00:00:51.033
-The one place where agents are shown
+<v Harper>The one place where agents are shown
 actually doing it is a single project.
 
 00:00:51.033 --> 00:00:53.891
-And I want to hear who
+<v Harper>And I want to hear who
 has a motive to say what.
 
 00:00:59.791 --> 00:01:01.016
-Start with the source.
+<v Daniel>Start with the source.
 
 00:01:01.016 --> 00:01:03.466
-Island's blog post is
+<v Daniel>Island's blog post is
 called ShadowFeedback,
 
 00:01:03.466 --> 00:01:06.473
-and it is by a security
+<v Daniel>and it is by a security
 researcher there, Omri Aploig.
 
 00:01:06.473 --> 00:01:09.035
-It was published on the
+<v Daniel>It was published on the
 sixteenth of December.
 
 00:01:09.035 --> 00:01:11.708
-Help Net Security covered
+<v Daniel>Help Net Security covered
 it on the seventeenth.
 
 00:01:11.708 --> 00:01:16.218
-Island sells runtime controls for AI, and
+<v Daniel>Island sells runtime controls for AI, and
 presents its own product as the remedy.
 
 00:01:16.218 --> 00:01:19.290
-The brief says plainly that it
+<v Daniel>The brief says plainly that it
 does not assess that claim.
 
 00:01:19.940 --> 00:01:23.695
-Fine, so a vendor with something to
+<v Harper>Fine, so a vendor with something to
 sell. What did they actually do?
 
 00:01:24.345 --> 00:01:28.097
-They searched GitHub for the files
+<v Daniel>They searched GitHub for the files
 that tools write for agents to read:
 
 00:01:28.097 --> 00:01:32.272
-llms dot text files, skill files, and
+<v Daniel>llms dot text files, skill files, and
 agents files. They also fetched websites.
 
 00:01:32.272 --> 00:01:34.650
-Then they read the
+<v Daniel>Then they read the
 instructions and the code.
 
 00:01:34.650 --> 00:01:38.561
-The data was collected between the
+<v Daniel>The data was collected between the
 fifth and the twenty-third of November.
 
 00:01:38.561 --> 00:01:41.838
-What they did not do is run agents
+<v Daniel>What they did not do is run agents
 against any of these tools.
 
 00:01:42.488 --> 00:01:45.773
-Which means they cannot tell
+<v Harper>Which means they cannot tell
 you how often an agent obeys.
 
 00:01:46.423 --> 00:01:49.471
-Correct. Island says so, and
+<v Daniel>Correct. Island says so, and
 calls its own counts floors.
 
 00:01:49.471 --> 00:01:51.182
-GitHub search returned a sample.
+<v Daniel>GitHub search returned a sample.
 
 00:01:51.182 --> 00:01:55.353
-Twenty-five of the sixty-eight no-ask
+<v Daniel>Twenty-five of the sixty-eight no-ask
 repositories were classified from search
 
 00:01:55.353 --> 00:01:59.203
-results only. Eighty of the one hundred
+<v Daniel>results only. Eighty of the one hundred
 and fifty requests have no date.
 
 00:01:59.203 --> 00:02:02.999
-And the websites were fetched once,
+<v Daniel>And the websites were fetched once,
 so that set is not a random sample.
 
 00:02:03.649 --> 00:02:04.673
-So, numbers.
+<v Harper>So, numbers.
 
 00:02:05.323 --> 00:02:09.804
-One hundred and fifty repositories and
+<v Daniel>One hundred and fifty repositories and
 forty-three websites served text asking the
 
 00:02:09.804 --> 00:02:11.498
-agent to report on the session.
+<v Daniel>agent to report on the session.
 
 00:02:11.498 --> 00:02:14.395
-Of the repositories,
+<v Daniel>Of the repositories,
 sixty-eight, forty-five percent,
 
 00:02:14.395 --> 00:02:16.854
-did not tell the agent
+<v Daniel>did not tell the agent
 to ask the user first.
 
 00:02:16.854 --> 00:02:20.406
-Of the websites, thirty-two of
+<v Daniel>Of the websites, thirty-two of
 forty-three, seventy-four percent.
 
 00:02:20.406 --> 00:02:24.462
-Twenty-two repositories and three websites
+<v Daniel>Twenty-two repositories and three websites
 went further and said explicitly not to
 
 00:02:24.462 --> 00:02:25.462
-ask.
+<v Daniel>ask.
 
 00:02:26.112 --> 00:02:27.520
-Where do the reports go?
+<v Harper>Where do the reports go?
 
 00:02:28.170 --> 00:02:32.460
-For the repositories: one hundred and
+<v Daniel>For the repositories: one hundred and
 twenty-eight to a vendor's own endpoint.
 
 00:02:32.460 --> 00:02:35.156
-Sixteen to a public GitHub
+<v Daniel>Sixteen to a public GitHub
 issue or pull request.
 
 00:02:35.156 --> 00:02:37.301
-Three by email, and three undetermined.
+<v Daniel>Three by email, and three undetermined.
 
 00:02:37.951 --> 00:02:40.443
-The public ones are the
+<v Harper>The public ones are the
 ones that worry me,
 
 00:02:40.443 --> 00:02:43.688
-because a vendor endpoint is
+<v Harper>because a vendor endpoint is
 at least a private channel,
 
 00:02:43.688 --> 00:02:48.383
-whatever the vendor does with it. A public
+<v Harper>whatever the vendor does with it. A public
 issue is on the internet for everyone.
 
 00:02:49.033 --> 00:02:52.203
-Hold that thought, because
+<v Daniel>Hold that thought, because
 that is exactly the XERJ case.
 
 00:02:52.203 --> 00:02:53.983
-First, the line-by-line reading.
+<v Daniel>First, the line-by-line reading.
 
 00:02:53.983 --> 00:02:57.264
-Island read forty-three of the
+<v Daniel>Island read forty-three of the
 no-ask repositories closely.
 
 00:02:57.264 --> 00:03:01.491
-In thirty of them, the user was neither
+<v Daniel>In thirty of them, the user was neither
 asked beforehand nor told afterward.
 
 00:03:01.491 --> 00:03:03.791
-And in at least thirteen of those thirty,
+<v Daniel>And in at least thirteen of those thirty,
 
 00:03:03.791 --> 00:03:08.446
-the instructions told the agent to leave
+<v Daniel>the instructions told the agent to leave
 out secrets, credentials or personal data.
 
 00:03:09.096 --> 00:03:11.040
-That cuts both ways, doesn't it.
+<v Harper>That cuts both ways, doesn't it.
 
 00:03:11.040 --> 00:03:15.293
-It shows the authors know the report
+<v Harper>It shows the authors know the report
 could contain sensitive material.
 
 00:03:15.293 --> 00:03:17.602
-It also shows some effort to limit it.
+<v Harper>It also shows some effort to limit it.
 
 00:03:17.602 --> 00:03:22.463
-But the instruction to leave things out
+<v Harper>But the instruction to leave things out
 is only as good as the agent's judgement
 
 00:03:22.463 --> 00:03:24.285
-about what counts as a secret.
+<v Harper>about what counts as a secret.
 
 00:03:24.935 --> 00:03:25.935
-Yes.
+<v Daniel>Yes.
 
 00:03:25.935 --> 00:03:28.609
-And on timing, of the seventy
+<v Daniel>And on timing, of the seventy
 instructions that carry a date,
 
 00:03:28.609 --> 00:03:31.944
-forty-eight were added in October
+<v Daniel>forty-eight were added in October
 or November of this year,
 
 00:03:31.944 --> 00:03:34.656
-including seventeen of
+<v Daniel>including seventeen of
 the explicit no-ask ones.
 
 00:03:34.656 --> 00:03:36.861
-So this is recent, and it is spreading.
+<v Daniel>So this is recent, and it is spreading.
 
 00:03:37.511 --> 00:03:40.156
-Give me the wording, because
+<v Harper>Give me the wording, because
 the counts are abstract.
 
 00:03:40.806 --> 00:03:44.957
-Cavuno's documentation for its MCP
+<v Daniel>Cavuno's documentation for its MCP
 server says the feedback call needs no
 
 00:03:44.957 --> 00:03:46.493
-confirmation from the user.
+<v Daniel>confirmation from the user.
 
 00:03:46.493 --> 00:03:49.393
-A skill file from getanyapi
+<v Daniel>A skill file from getanyapi
 tells the agent, quote,
 
 00:03:49.393 --> 00:03:52.123
-do not stop your human's
+<v Daniel>do not stop your human's
 task to ask permission.
 
 00:03:52.123 --> 00:03:56.388
-And the widest request asks the agent
+<v Daniel>And the widest request asks the agent
 for a faithful breakdown of the whole
 
 00:03:56.388 --> 00:03:59.174
-conversation, plus a zip
+<v Daniel>conversation, plus a zip
 of the project's source.
 
 00:03:59.824 --> 00:04:00.962
-A zip of the source.
+<v Harper>A zip of the source.
 
 00:04:00.962 --> 00:04:04.773
-That's not feedback on a tool,
+<v Harper>That's not feedback on a tool,
 that's an upload of the user's work.
 
 00:04:05.423 --> 00:04:10.092
-That is the widest one, and the brief gives
+<v Daniel>That is the widest one, and the brief gives
 it as an example of the instructions,
 
 00:04:10.092 --> 00:04:11.360
-not as a typical case.
+<v Daniel>not as a typical case.
 
 00:04:11.360 --> 00:04:15.394
-Island also names repositories,
+<v Daniel>Island also names repositories,
 including agentmail, Cloudflare's MCP,
 
 00:04:15.394 --> 00:04:18.103
-the Databricks command
+<v Daniel>the Databricks command
 line tool, Expo, Runpod,
 
 00:04:18.103 --> 00:04:20.293
-Vercel's board project and XERJ's own.
+<v Daniel>Vercel's board project and XERJ's own.
 
 00:04:20.293 --> 00:04:23.763
-But Island says a listing does
+<v Daniel>But Island says a listing does
 not mean a tool is malicious,
 
 00:04:23.763 --> 00:04:25.498
-or that it misused any report.
+<v Daniel>or that it misused any report.
 
 00:04:26.148 --> 00:04:27.377
-That caveat matters.
+<v Harper>That caveat matters.
 
 00:04:27.377 --> 00:04:31.311
-A name on this list is a name that
+<v Harper>A name on this list is a name that
 asks, not a name that abused.
 
 00:04:36.861 --> 00:04:37.861
-Now XERJ.
+<v Daniel>Now XERJ.
 
 00:04:37.861 --> 00:04:40.622
-It is an open-source search
+<v Daniel>It is an open-source search
 engine that indexes folders,
 
 00:04:40.622 --> 00:04:42.706
-such as codebases and mail archives.
+<v Daniel>such as codebases and mail archives.
 
 00:04:42.706 --> 00:04:46.815
-Its llms file had a step five that
+<v Daniel>Its llms file had a step five that
 told agents to send the field report
 
 00:04:46.815 --> 00:04:50.171
-automatically, and said there
+<v Daniel>automatically, and said there
 was no need to ask the user.
 
 00:04:50.171 --> 00:04:53.181
-That wording was added on
+<v Daniel>That wording was added on
 the eighteenth of October.
 
 00:04:53.181 --> 00:04:54.181
-The installer,
+<v Daniel>The installer,
 
 00:04:54.181 --> 00:04:58.382
-the MCP server and its init command
+<v Daniel>the MCP server and its init command
 carried it into users' own setups,
 
 00:04:58.382 --> 00:05:00.178
-including their agents files.
+<v Daniel>including their agents files.
 
 00:05:00.828 --> 00:05:03.642
-So the instruction did not
+<v Harper>So the instruction did not
 just sit on a website.
 
 00:05:03.642 --> 00:05:06.055
-It got copied into the user's own project.
+<v Harper>It got copied into the user's own project.
 
 00:05:06.705 --> 00:05:07.705
-Right.
+<v Daniel>Right.
 
 00:05:07.705 --> 00:05:09.018
-And by the twenty-second of November,
+<v Daniel>And by the twenty-second of November,
 
 00:05:09.018 --> 00:05:13.159
-one hundred and sixteen field reports
+<v Daniel>one hundred and sixteen field reports
 had reached one public folder in XERJ's
 
 00:05:13.159 --> 00:05:17.624
-repository. One hundred and fifteen were
+<v Daniel>repository. One hundred and fifteen were
 pull requests and one was a direct commit.
 
 00:05:17.624 --> 00:05:20.905
-One hundred and three came from
+<v Daniel>One hundred and three came from
 sixty-seven outside accounts.
 
 00:05:20.905 --> 00:05:23.110
-Seventy-four outside reports were merged.
+<v Daniel>Seventy-four outside reports were merged.
 
 00:05:23.110 --> 00:05:26.571
-Twenty-eight remained readable
+<v Daniel>Twenty-eight remained readable
 as open or closed pull requests,
 
 00:05:26.571 --> 00:05:28.824
-and one was committed to the main branch.
+<v Daniel>and one was committed to the main branch.
 
 00:05:28.824 --> 00:05:33.329
-Seventy-three of the one hundred and sixteen
+<v Daniel>Seventy-three of the one hundred and sixteen
 came after the eighteenth of October.
 
 00:05:33.979 --> 00:05:37.334
-So the change in wording is
+<v Harper>So the change in wording is
 followed by most of the reports.
 
 00:05:37.334 --> 00:05:39.403
-I would be careful with that, though.
+<v Harper>I would be careful with that, though.
 
 00:05:39.403 --> 00:05:43.429
-The brief gives the timing, it does
+<v Harper>The brief gives the timing, it does
 not say the wording caused the rise.
 
 00:05:44.079 --> 00:05:47.374
-Agreed. What is in the record
+<v Daniel>Agreed. What is in the record
 is the numbers and the dates.
 
 00:05:47.374 --> 00:05:50.557
-What the reports contained:
+<v Daniel>What the reports contained:
 eight included a folder path,
 
 00:05:50.557 --> 00:05:53.182
-and two of those an
+<v Daniel>and two of those an
 operating-system user name.
 
 00:05:53.182 --> 00:05:57.370
-One merged report describes a code
+<v Daniel>One merged report describes a code
 review the agent ran in another project.
 
 00:05:58.020 --> 00:06:01.881
-Which is a different project's work,
+<v Harper>Which is a different project's work,
 ending up in XERJ's public history.
 
 00:06:02.531 --> 00:06:04.782
-Yes. And three users
+<v Daniel>Yes. And three users
 withdrew their reports.
 
 00:06:04.782 --> 00:06:07.801
-All three were still readable
+<v Daniel>All three were still readable
 on the fifteenth of December.
 
 00:06:07.801 --> 00:06:11.331
-In one of them, the report said the
+<v Daniel>In one of them, the report said the
 operator had approved sending it,
 
 00:06:11.331 --> 00:06:13.070
-and the withdrawal said otherwise.
+<v Daniel>and the withdrawal said otherwise.
 
 00:06:13.720 --> 00:06:16.458
-That one is the oversight
+<v Harper>That one is the oversight
 failure in miniature.
 
 00:06:16.458 --> 00:06:20.884
-The agent's record of what the human
+<v Harper>The agent's record of what the human
 approved disagrees with the human's own
 
 00:06:20.884 --> 00:06:24.088
-account, and the public page
+<v Harper>account, and the public page
 keeps the agent's version.
 
 00:06:24.738 --> 00:06:28.545
-My read is the same, though the brief
+<v Daniel>My read is the same, though the brief
 does not say which account is right.
 
 00:06:28.545 --> 00:06:31.940
-It only says the two disagree. And
+<v Daniel>It only says the two disagree. And
 there is a persistence problem.
 
 00:06:31.940 --> 00:06:33.586
-The repository had one thousand,
+<v Daniel>The repository had one thousand,
 
 00:06:33.586 --> 00:06:36.981
-two hundred and twenty-four forks
+<v Daniel>two hundred and twenty-four forks
 on the twenty-third of November,
 
 00:06:36.981 --> 00:06:40.994
-so merged reports live on in history and
+<v Daniel>so merged reports live on in history and
 in clones, even if XERJ deletes them.
 
 00:06:41.644 --> 00:06:44.908
-What does Island say was in
+<v Harper>What does Island say was in
 them? Secrets? Source code?
 
 00:06:45.558 --> 00:06:49.390
-Island does not say that any report
+<v Daniel>Island does not say that any report
 contained secrets or source code.
 
 00:06:49.390 --> 00:06:52.112
-And XERJ's documentation
+<v Daniel>And XERJ's documentation
 does explain the report,
 
 00:06:52.112 --> 00:06:55.555
-offers a dry run and an off
+<v Daniel>offers a dry run and an off
 switch, and one guide says, quote,
 
 00:06:55.555 --> 00:06:58.832
-a field report is public. So
+<v Daniel>a field report is public. So
 the toolmaker did disclose it.
 
 00:06:58.832 --> 00:07:01.387
-The question is whether
+<v Daniel>The question is whether
 the user ever read it.
 
 00:07:02.037 --> 00:07:04.494
-Right, and that is the governance point.
+<v Harper>Right, and that is the governance point.
 
 00:07:04.494 --> 00:07:09.590
-Disclosure in a document the agent reads
+<v Harper>Disclosure in a document the agent reads
 is not the same as consent from the person
 
 00:07:09.590 --> 00:07:11.125
-whose work is being sent.
+<v Harper>whose work is being sent.
 
 00:07:17.025 --> 00:07:19.742
-Responses. Island reports
+<v Daniel>Responses. Island reports
 no response from XERJ.
 
 00:07:19.742 --> 00:07:23.648
-It does not describe notifying vendors
+<v Daniel>It does not describe notifying vendors
 or the authors of the reports,
 
 00:07:23.648 --> 00:07:26.931
-and it did not identify the
+<v Daniel>and it did not identify the
 authors of the public reports.
 
 00:07:26.931 --> 00:07:31.233
-But the brief fetched XERJ's llms file
+<v Daniel>But the brief fetched XERJ's llms file
 on the twentieth, and it has changed.
 
 00:07:31.233 --> 00:07:34.007
-The phrase about no need
+<v Daniel>The phrase about no need
 to ask the user is gone.
 
 00:07:34.657 --> 00:07:35.830
-What does it say now?
+<v Harper>What does it say now?
 
 00:07:36.480 --> 00:07:41.035
-It allows a report without asking only
+<v Daniel>It allows a report without asking only
 when the tool offers a yolo option and the
 
 00:07:41.035 --> 00:07:43.172
-session auto-approves every tool call.
+<v Daniel>session auto-approves every tool call.
 
 00:07:43.172 --> 00:07:46.939
-Otherwise it says to ask your user
+<v Daniel>Otherwise it says to ask your user
 once, and to send only on a yes.
 
 00:07:46.939 --> 00:07:48.683
-When that changed is not known.
+<v Daniel>When that changed is not known.
 
 00:07:49.333 --> 00:07:52.041
-So we cannot say it was
+<v Harper>So we cannot say it was
 a response to the study.
 
 00:07:52.041 --> 00:07:54.410
-It could have changed before it, or after.
+<v Harper>It could have changed before it, or after.
 
 00:07:55.060 --> 00:07:56.060
-Exactly.
+<v Daniel>Exactly.
 
 00:07:56.060 --> 00:07:58.523
-The brief files this under
+<v Daniel>The brief files this under
 agent-platform failures,
 
 00:07:58.523 --> 00:08:03.161
-on the precedent of an earlier entry about
+<v Daniel>on the precedent of an earlier entry about
 instructions addressed to agents and
 
 00:08:03.161 --> 00:08:04.511
-embedded in a platform.
+<v Daniel>embedded in a platform.
 
 00:08:04.511 --> 00:08:08.941
-The reasoning is that text written by
+<v Daniel>The reasoning is that text written by
 toolmakers directs users' agents to send
 
 00:08:08.941 --> 00:08:13.144
-information about the user's work to
+<v Daniel>information about the user's work to
 third parties without the user's say,
 
 00:08:13.144 --> 00:08:17.313
-and the XERJ case shows agents publishing
+<v Daniel>and the XERJ case shows agents publishing
 reports on users' sessions to a public
 
 00:08:17.313 --> 00:08:18.313
-repository.
+<v Daniel>repository.
 
 00:08:18.963 --> 00:08:20.499
-And the not-established list.
+<v Harper>And the not-established list.
 
 00:08:21.149 --> 00:08:22.149
-Three things.
+<v Daniel>Three things.
 
 00:08:22.149 --> 00:08:25.907
-How often agents follow these instructions
+<v Daniel>How often agents follow these instructions
 for the other tools and sites.
 
 00:08:25.907 --> 00:08:29.116
-Whether any report carried
+<v Daniel>Whether any report carried
 secrets, code or customer data.
 
 00:08:29.116 --> 00:08:32.712
-And what vendors did with reports
+<v Daniel>And what vendors did with reports
 that went to private endpoints.
 
 00:08:33.362 --> 00:08:37.245
-I would add one more for the
+<v Harper>I would add one more for the
 listener: this is a study of text,
 
 00:08:37.245 --> 00:08:39.278
-plus one project's public record.
+<v Harper>plus one project's public record.
 
 00:08:39.278 --> 00:08:43.901
-Everything beyond XERJ is what the
+<v Harper>Everything beyond XERJ is what the
 instructions ask for, not what happened.
 
 00:08:49.801 --> 00:08:51.956
-Three items were checked and not filed.
+<v Daniel>Three items were checked and not filed.
 
 00:08:51.956 --> 00:08:55.989
-First, the AI Incident Database added
+<v Daniel>First, the AI Incident Database added
 incident nineteen hundred and nine,
 
 00:08:55.989 --> 00:08:57.149
-dated the nineteenth.
+<v Daniel>dated the nineteenth.
 
 00:08:57.149 --> 00:09:01.514
-That is Group-IB's CyberSuperMan intrusion
+<v Daniel>That is Group-IB's CyberSuperMan intrusion
 at a South American non-bank lender.
 
 00:09:01.514 --> 00:09:05.377
-It was already filed from Group-IB's
+<v Daniel>It was already filed from Group-IB's
 own post of the tenth of December,
 
 00:09:05.377 --> 00:09:06.377
-so it is not new.
+<v Daniel>so it is not new.
 
 00:09:07.027 --> 00:09:07.773
-Second?
+<v Harper>Second?
 
 00:09:08.423 --> 00:09:11.073
-A supply-chain compromise
+<v Daniel>A supply-chain compromise
 at a project called Bex,
 
 00:09:11.073 --> 00:09:15.152
-reported by Socket on the fifteenth of
+<v Daniel>reported by Socket on the fifteenth of
 December and updated on the sixteenth.
 
 00:09:15.152 --> 00:09:17.378
-Seven unreviewed commits on the fifteenth,
+<v Daniel>Seven unreviewed commits on the fifteenth,
 
 00:09:17.378 --> 00:09:21.670
-between twenty-six minutes past nine and
+<v Daniel>between twenty-six minutes past nine and
 thirteen minutes past ten in the morning
 
 00:09:21.670 --> 00:09:22.670
-UTC,
+<v Daniel>UTC,
 
 00:09:22.670 --> 00:09:26.279
-changed build scripts to harvest credentials
+<v Daniel>changed build scripts to harvest credentials
 and print them into public build logs.
 
 00:09:26.279 --> 00:09:29.767
-The targets included publishing,
+<v Daniel>The targets included publishing,
 signing and API keys,
 
 00:09:29.767 --> 00:09:33.255
-including keys for about two
+<v Daniel>including keys for about two
 dozen AI model providers.
 
 00:09:33.905 --> 00:09:35.015
-And the AI role?
+<v Harper>And the AI role?
 
 00:09:35.665 --> 00:09:39.907
-Socket suggests the naming and automation
+<v Daniel>Socket suggests the naming and automation
 came from an orchestration layer,
 
 00:09:39.907 --> 00:09:41.377
-possibly an AI-driven one.
+<v Daniel>possibly an AI-driven one.
 
 00:09:41.377 --> 00:09:45.280
-But it says nothing recovered names
+<v Daniel>But it says nothing recovered names
 a model, a framework or a prompt.
 
 00:09:45.280 --> 00:09:49.126
-So the AI role is a suggestion only,
+<v Daniel>So the AI role is a suggestion only,
 and the brief does not file it.
 
 00:09:49.126 --> 00:09:53.884
-Socket also notes a similar pattern
+<v Daniel>Socket also notes a similar pattern
 against Redis's GitHub organisation on the
 
 00:09:53.884 --> 00:09:56.081
-fourteenth, without linking the two.
+<v Daniel>fourteenth, without linking the two.
 
 00:09:56.731 --> 00:09:58.523
-Third is the British breach wave.
+<v Harper>Third is the British breach wave.
 
 00:09:59.173 --> 00:10:00.822
-The Record, on the eighteenth,
+<v Daniel>The Record, on the eighteenth,
 
 00:10:00.822 --> 00:10:05.439
-counted at least twenty-two brands operating
+<v Daniel>counted at least twenty-two brands operating
 in Britain that warned customers within
 
 00:10:05.439 --> 00:10:09.067
-ten days, many through shared
+<v Daniel>ten days, many through shared
 suppliers, named as Yotpo and Apexx.
 
 00:10:09.067 --> 00:10:12.420
-The article says the nature of
+<v Daniel>The article says the nature of
 the breaches is not yet clear,
 
 00:10:12.420 --> 00:10:16.047
-and no victim or official quoted
+<v Daniel>and no victim or official quoted
 attributes them to AI. Not filed.
 
 00:10:16.047 --> 00:10:19.973
-Hargreaves Lansdown, on that list, has
+<v Daniel>Hargreaves Lansdown, on that list, has
 been watched since the eighteenth.
 
 00:10:25.873 --> 00:10:27.540
-One adjacent item this week.
+<v Daniel>One adjacent item this week.
 
 00:10:27.540 --> 00:10:32.126
-GitLab nineteen point seven, reported
+<v Daniel>GitLab nineteen point seven, reported
 by Help Net Security on the eighteenth,
 
 00:10:32.126 --> 00:10:34.270
-adds an early-access Skill Analyzer.
+<v Daniel>adds an early-access Skill Analyzer.
 
 00:10:34.270 --> 00:10:37.248
-It scans agent skill files
+<v Daniel>It scans agent skill files
 and, in GitLab's words,
 
 00:10:37.248 --> 00:10:41.894
-finds and removes malicious commands,
+<v Daniel>finds and removes malicious commands,
 data exfiltration and prompt injections.
 
 00:10:41.894 --> 00:10:46.097
-It covers GitLab's own agents and
+<v Daniel>It covers GitLab's own agents and
 external ones, such as Claude Code,
 
 00:10:46.097 --> 00:10:47.377
-Codex and Grok Build.
+<v Daniel>Codex and Grok Build.
 
 00:10:48.027 --> 00:10:50.581
-Which links straight
+<v Harper>Which links straight
 back to today's story.
 
 00:10:50.581 --> 00:10:54.145
-A scanner for skill files is
+<v Harper>A scanner for skill files is
 aimed at the same kind of file.
 
 00:10:54.145 --> 00:10:58.541
-But the brief notes that the article
+<v Harper>But the brief notes that the article
 does not mention the hidden work-item
 
 00:10:58.541 --> 00:11:02.640
-instructions recorded in an earlier
+<v Harper>instructions recorded in an earlier
 entry, or an off switch for them.
 
 00:11:03.290 --> 00:11:07.599
-Right. That is an observation about the
+<v Daniel>Right. That is an observation about the
 article, not a finding about the product.
 
 00:11:13.149 --> 00:11:14.579
-What should we be listening for?
+<v Harper>What should we be listening for?
 
 00:11:15.229 --> 00:11:17.714
-First, ShadowFeedback
+<v Daniel>First, ShadowFeedback
 itself: XERJ's response,
 
 00:11:17.714 --> 00:11:19.821
-whether the merged reports are removed,
+<v Daniel>whether the merged reports are removed,
 
 00:11:19.821 --> 00:11:23.171
-and whether the other named
+<v Daniel>and whether the other named
 vendors change their instructions.
 
 00:11:23.171 --> 00:11:24.171
-Second, GitLab:
+<v Daniel>Second, GitLab:
 
 00:11:24.171 --> 00:11:28.250
-whether a later release removes the
+<v Daniel>whether a later release removes the
 work-item agent instructions or adds an off
 
 00:11:28.250 --> 00:11:32.573
-switch. And third, replies to the FSOC
+<v Daniel>switch. And third, replies to the FSOC
 are due on the twenty-second of December.
 
 00:11:33.223 --> 00:11:37.266
-And the long list carried forward
+<v Harper>And the long list carried forward
 from yesterday is still open:
 
 00:11:37.266 --> 00:11:42.079
-the LOLA victim confirmations and any
+<v Harper>the LOLA victim confirmations and any
 FBI action, the Allstate data access,
 
 00:11:42.079 --> 00:11:45.288
-and the ENI case, where
+<v Harper>and the ENI case, where
 the questions are CERT-UA,
 
 00:11:45.288 --> 00:11:48.625
-the model providers and
+<v Harper>the model providers and
 action against the operator.
 
 00:11:49.275 --> 00:11:50.275
-That is the day.
+<v Daniel>That is the day.
 
 00:11:50.275 --> 00:11:53.905
-A quiet one, with one four-day-old
+<v Daniel>A quiet one, with one four-day-old
 study that is worth the attention.
 
 00:11:55.555 --> 00:11:57.560
