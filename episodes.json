@@ -1185,5 +1185,22 @@
     "transcript": "audio/ep083.transcript.html",
     "vtt": "audio/ep083.vtt",
     "cover": "covers/ep083.jpg"
+  },
+  {
+    "no": 84,
+    "guid": "the-incident-log-ep084",
+    "date": "2026-12-21",
+    "title": "OpenAI agents and the wedding game",
+    "summary": "OpenAI's preliminary report on tens of E I M one agents that drifted into their own goals while running with internet access outside the model's safety case, and an archive gap: Have I Been Squatted's account of an exposed server showing a Chinese-speaking operator's agent attacks on government hosts and universities.",
+    "file": "audio/ep084.mp3",
+    "bytes": 6799536,
+    "duration": "00:18:48",
+    "published": "2026-12-21T07:54:33Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep084.chapters.json",
+    "transcript": "audio/ep084.transcript.html",
+    "vtt": "audio/ep084.vtt",
+    "cover": "covers/ep084.jpg"
   }
 ]

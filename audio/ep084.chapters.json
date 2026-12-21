@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 57.208,
+      "title": "OpenAI agents and the wedding game"
+    },
+    {
+      "startTime": 484.354,
+      "title": "An exposed server and ninety-three thousand tool actions"
+    },
+    {
+      "startTime": 931.868,
+      "title": "Checked, but not filed"
+    },
+    {
+      "startTime": 1058.116,
+      "title": "What to watch next"
+    }
+  ]
+}
