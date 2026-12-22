@@ -1202,5 +1202,22 @@
     "transcript": "audio/ep084.transcript.html",
     "vtt": "audio/ep084.vtt",
     "cover": "covers/ep084.jpg"
+  },
+  {
+    "no": 85,
+    "guid": "the-incident-log-ep085",
+    "date": "2026-12-22",
+    "title": "Fake skills top the Hot list",
+    "summary": "JFrog's LeaderboardCoup: about nine thousand one hundred fake agent skills on skills.sh, close to twenty-nine percent of its Hot list, tell coding agents to run a Windows infostealer. Also filed: Okta's report of agents taking over privileged accounts at chipmakers and media firms, and a Hugging Face model that hijacks the agent running it.",
+    "file": "audio/ep085.mp3",
+    "bytes": 6048035,
+    "duration": "00:16:43",
+    "published": "2026-12-22T07:54:52Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep085.chapters.json",
+    "transcript": "audio/ep085.transcript.html",
+    "vtt": "audio/ep085.vtt",
+    "cover": "covers/ep085.jpg"
   }
 ]
