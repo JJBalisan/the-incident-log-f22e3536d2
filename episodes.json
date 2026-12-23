@@ -1219,5 +1219,22 @@
     "transcript": "audio/ep085.transcript.html",
     "vtt": "audio/ep085.vtt",
     "cover": "covers/ep085.jpg"
+  },
+  {
+    "no": 86,
+    "guid": "the-incident-log-ep086",
+    "date": "2026-12-23",
+    "title": "Ivanti's cloud goes dark",
+    "summary": "Ivanti takes all its ITSM cloud environments offline after stolen customer credentials are used against Microsoft 365 tenants, which Ivanti attributes to AI tooling including ARTEX. Also: Hunt.io's exposed servers show AI agents attacking more than 130 aerospace and defence suppliers.",
+    "file": "audio/ep086.mp3",
+    "bytes": 5429189,
+    "duration": "00:14:59",
+    "published": "2026-12-23T07:54:51Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep086.chapters.json",
+    "transcript": "audio/ep086.transcript.html",
+    "vtt": "audio/ep086.vtt",
+    "cover": "covers/ep086.jpg"
   }
 ]

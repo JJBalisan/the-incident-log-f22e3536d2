@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 66.189,
+      "title": "Ivanti switches off its cloud"
+    },
+    {
+      "startTime": 221.268,
+      "title": "What Microsoft and the other responders say"
+    },
+    {
+      "startTime": 375.322,
+      "title": "Exposed servers aimed at aerospace and defence"
+    },
+    {
+      "startTime": 523.374,
+      "title": "What was reached, and what was not"
+    },
+    {
+      "startTime": 705.234,
+      "title": "Smaller items and the week's adjacent report"
+    },
+    {
+      "startTime": 826.127,
+      "title": "What to watch next"
+    }
+  ]
+}
