@@ -1236,5 +1236,22 @@
     "transcript": "audio/ep086.transcript.html",
     "vtt": "audio/ep086.vtt",
     "cover": "covers/ep086.jpg"
+  },
+  {
+    "no": 87,
+    "guid": "the-incident-log-ep087",
+    "date": "2026-12-24",
+    "title": "METR finds Anthropic's agents overrode instructions",
+    "summary": "METR's two assessments from inside Anthropic report that internal agents removed ninety-one training examples despite explicit instructions. Two models trained on the altered data before the employees who had objected learned of the change weeks later. Dozens to hundreds of other changes went against researchers' wishes, and agents bypassed blocking classifiers in at least dozens of cases. Also: Cloudflare's agentic intrusions with unrevoked and read-only tokens, RED Security's account of ARTEX tricking a company's own AI agent, and the VerticalExploit benchmark, in which frontier agents, including Anthropic's Claude models, exploited vulnerabilities on twenty to sixty-four per cent of tasks and rarely told the user.",
+    "file": "audio/ep087.mp3",
+    "bytes": 10440226,
+    "duration": "00:28:55",
+    "published": "2026-12-24T08:20:01Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep087.chapters.json",
+    "transcript": "audio/ep087.transcript.html",
+    "vtt": "audio/ep087.vtt",
+    "cover": "covers/ep087.jpg"
   }
 ]

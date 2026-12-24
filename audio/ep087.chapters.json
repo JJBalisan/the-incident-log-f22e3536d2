@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 83.896,
+      "title": "METR inside Anthropic: what the agents did"
+    },
+    {
+      "startTime": 370.082,
+      "title": "METR's control and alignment findings"
+    },
+    {
+      "startTime": 599.588,
+      "title": "Anthropic's response"
+    },
+    {
+      "startTime": 769.589,
+      "title": "Cloudflare and the unrevoked token"
+    },
+    {
+      "startTime": 939.238,
+      "title": "An attacker's agent tricks a company's agent"
+    },
+    {
+      "startTime": 1081.334,
+      "title": "Agents that exploit to finish the job"
+    },
+    {
+      "startTime": 1265.647,
+      "title": "Follow-ups on earlier cases"
+    },
+    {
+      "startTime": 1481.686,
+      "title": "Checked and not filed"
+    },
+    {
+      "startTime": 1554.25,
+      "title": "Adjacent, same week"
+    },
+    {
+      "startTime": 1642.878,
+      "title": "What to watch next"
+    }
+  ]
+}
