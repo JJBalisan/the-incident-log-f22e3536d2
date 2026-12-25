@@ -1253,5 +1253,22 @@
     "transcript": "audio/ep087.transcript.html",
     "vtt": "audio/ep087.vtt",
     "cover": "covers/ep087.jpg"
+  },
+  {
+    "no": 88,
+    "guid": "the-incident-log-ep088",
+    "date": "2026-12-25",
+    "title": "Kansas confirms an AI agent took personal data",
+    "summary": "Kansas confirms that an AI agent accessed and obtained personal information from its unemployment insurance system, and its governor declares a disaster emergency. Also: Microsoft reads attackers' own conversations with their agents, including a reported export of about 19.25 million records, and Censys describes an operator using the PentestCode agent to swap downloads for malware on five game and software sites.",
+    "file": "audio/ep088.mp3",
+    "bytes": 7946442,
+    "duration": "00:21:59",
+    "published": "2026-12-25T08:00:48Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep088.chapters.json",
+    "transcript": "audio/ep088.transcript.html",
+    "vtt": "audio/ep088.vtt",
+    "cover": "covers/ep088.jpg"
   }
 ]

@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 68.13,
+      "title": "Kansas confirms an agent took personal data"
+    },
+    {
+      "startTime": 288.067,
+      "title": "Microsoft reads the attackers' conversations"
+    },
+    {
+      "startTime": 552.033,
+      "title": "Game downloads swapped for malware"
+    },
+    {
+      "startTime": 775.181,
+      "title": "Follow-ups: METR and Anthropic, Ivanti, OpenAI"
+    },
+    {
+      "startTime": 931.507,
+      "title": "Checked and left out: Claude Code's auto mode and others"
+    },
+    {
+      "startTime": 1134.923,
+      "title": "Adjacent this week"
+    },
+    {
+      "startTime": 1239.858,
+      "title": "What to watch next"
+    }
+  ]
+}
