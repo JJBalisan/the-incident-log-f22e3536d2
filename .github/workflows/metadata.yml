@@ -4,13 +4,18 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   metadata:
-    runs-on: ubuntu-24.04
+    # CI_RUNNER counts only while this repo is private: anyone can open a
+    # pull request on a public one, and it would run on that machine.
+    runs-on: >-
+      ${{ github.event.repository.private && vars.CI_RUNNER ||
+      'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -28,6 +33,15 @@ jobs:
             /audio/*.transcript.html
             /audio/*.vtt
             /audio/ep059*
+      - name: Require tools
+        run: |
+          missing=0
+          for tool in python3; do
+            command -v "$tool" > /dev/null && continue
+            echo "::error::$tool is not installed on this runner"
+            missing=1
+          done
+          exit "$missing"
       - name: Check titles, summaries, credits, episode 59 and Pages alerts
         run: |
           python3 -I tests/check_metadata.py

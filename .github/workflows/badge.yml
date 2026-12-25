@@ -4,13 +4,18 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   badge:
-    runs-on: ubuntu-24.04
+    # CI_RUNNER counts only while this repo is private: anyone can open a
+    # pull request on a public one, and it would run on that machine.
+    runs-on: >-
+      ${{ github.event.repository.private && vars.CI_RUNNER ||
+      'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -20,6 +25,19 @@ jobs:
           sparse-checkout: |
             /show.json
             /tests/check_badge.py
+      - name: Require tools
+        run: |
+          missing=0
+          for tool in python3 curl; do
+            command -v "$tool" > /dev/null && continue
+            echo "::error::$tool is not installed on this runner"
+            missing=1
+          done
+          if ! python3 -c 'import ensurepip, venv'; then
+            echo "::error::python3-venv is not installed on this runner"
+            missing=1
+          fi
+          exit "$missing"
       - name: Render sample labels with the kit font
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
