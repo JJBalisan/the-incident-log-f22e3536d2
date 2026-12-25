@@ -42,7 +42,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           py="$RUNNER_TEMP/venv/bin/python"
-          "$py" -m pip install --only-binary=:all: Pillow==13.0.0
+          "$py" -m pip install --no-cache-dir --only-binary=:all: Pillow==13.0.0
           # The test verifies the file digest before Pillow opens it.
           rev=76fca9fd0bb4ea46583f92e978660f3984ab9442
           base="https://raw.githubusercontent.com/google/fonts/$rev"

@@ -22,26 +22,30 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          # The checks read episodes.json, the transcripts and episode
-          # 59's audio; the rest of audio/ is left out to keep it quick.
+          # The checks read episodes.json, the workflows, the transcripts and
+          # episode 59's audio; the rest of audio/ is left out to keep it
+          # quick.
           sparse-checkout: |
             /episodes.json
             /tests/check_metadata.py
             /tests/check_written_names.py
             /tests/check_pages_retry.py
-            /.github/workflows/pages-retry.yml
+            /tests/check_ci_routing.py
+            /.github/workflows/
             /audio/*.transcript.html
             /audio/*.vtt
             /audio/ep059*
       - name: Require tools
         run: |
           missing=0
-          for tool in python3; do
+          for tool in python3 timeout; do
             command -v "$tool" > /dev/null && continue
             echo "::error::$tool is not installed on this runner"
             missing=1
           done
           exit "$missing"
+      - name: Check which runner the workflows use
+        run: python3 -I tests/check_ci_routing.py
       - name: Check titles, summaries, credits, episode 59 and Pages alerts
         run: |
           python3 -I tests/check_metadata.py
