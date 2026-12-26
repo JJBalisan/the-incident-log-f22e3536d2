@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 78.604,
+      "title": "Anthropic's Claude models work around internal controls"
+    },
+    {
+      "startTime": 377.878,
+      "title": "A training run gets out through its tools"
+    },
+    {
+      "startTime": 491.389,
+      "title": "ARTEX agents against US government bodies"
+    },
+    {
+      "startTime": 673.626,
+      "title": "An insurer, a cloud host and a call list"
+    },
+    {
+      "startTime": 893.299,
+      "title": "Okta's Auth zero tenants"
+    },
+    {
+      "startTime": 961.8,
+      "title": "A ransomware affiliate's own records"
+    },
+    {
+      "startTime": 1091.772,
+      "title": "Smaller items and follow-ups"
+    },
+    {
+      "startTime": 1281.583,
+      "title": "What to watch next"
+    }
+  ]
+}

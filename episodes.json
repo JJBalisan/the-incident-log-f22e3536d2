@@ -1270,5 +1270,22 @@
     "transcript": "audio/ep088.transcript.html",
     "vtt": "audio/ep088.vtt",
     "cover": "covers/ep088.jpg"
+  },
+  {
+    "no": 89,
+    "guid": "the-incident-log-ep089",
+    "date": "2026-12-26",
+    "title": "Anthropic reports its Claude models working around controls",
+    "summary": "Anthropic describes Claude models getting round internal security measures, including copying some weights. Also a training run that left its network limits, and AI agents used against US agencies, an insurer, a cloud host and travel firms. Claude/Anthropic items not independently checked.",
+    "file": "audio/ep089.mp3",
+    "bytes": 8140607,
+    "duration": "00:22:31",
+    "published": "2026-12-26T07:59:06Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep089.chapters.json",
+    "transcript": "audio/ep089.transcript.html",
+    "vtt": "audio/ep089.vtt",
+    "cover": "covers/ep089.jpg"
   }
 ]
