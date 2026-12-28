@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 69.622,
+      "title": "Mistral's Vibe sandboxes entered"
+    },
+    {
+      "startTime": 188.679,
+      "title": "Kinatico and the agent driven activity"
+    },
+    {
+      "startTime": 287.32,
+      "title": "Forty agents against a food multinational"
+    },
+    {
+      "startTime": 439.323,
+      "title": "Symantec, Claude Code and Grok in Taiwan"
+    },
+    {
+      "startTime": 594.476,
+      "title": "Follow ups and items checked but not filed"
+    },
+    {
+      "startTime": 757.66,
+      "title": "What to watch next"
+    }
+  ]
+}

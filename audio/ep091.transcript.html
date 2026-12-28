@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral's Vibe sandboxes entered</title>
+</head>
+<body>
+<h1>Mistral's Vibe sandboxes entered</h1>
+<cite>Daniel:</cite>
+<p>The headline today: Mistral A I has confirmed that an unidentified third party entered cloud workspaces used by its Vibe agents in early November. The brief covers the twenty-seventh and twenty-eighth of December, plus three items from late November to the twentieth of December that earlier briefs did not carry. No new incident dated the twenty-eighth was found.</p>
+<cite>Harper:</cite>
+<p>So what should people listen for?</p>
+<cite>Daniel:</cite>
+<p>Four filings today, one platform compromise and three cases where agents were involved in intrusions.</p>
+<cite>Harper:</cite>
+<p>And I'd listen for how far each source actually goes. Mistral does not say an agent did anything. Kinatico says an agent was involved but not who directed it. The food company case rests on an operator's own files. And one item names Claude Code, an Anthropic product, while this brief is written by Claude, so we will flag where that matters.</p>
+<h2>Mistral's Vibe sandboxes entered</h2>
+<cite>Daniel:</cite>
+<p>Mistral has two products, Vibe Code and Vibe Work, that hand programming and document tasks to A I agents. The agents work in temporary cloud sandboxes. Mistral's email to users reports unauthorised access by an unidentified third party to a limited number of those sandboxes.</p>
+<cite>Harper:</cite>
+<p>Which sandboxes, and when?</p>
+<cite>Daniel:</cite>
+<p>Only sandboxes created on the third and fourth of November, and active at the time, are said to be affected. Users were told on the twenty-fourth of December, and Mistral confirmed it on the twenty-seventh. Mistral told Agence Radio France that the access was contained within a few hours, that stolen system credentials were revoked, and that the affected sandboxes were taken offline.</p>
+<cite>Harper:</cite>
+<p>How solid are the sources?</p>
+<cite>Daniel:</cite>
+<p>Three reports, all dated the twenty-seventh: franceinfo and Cyberattaque dot org, both in French, and ActuIA. The brief says Mistral's email was not seen directly. And according to ActuIA, Mistral had issued no public statement, and its advisories page did not list the intrusion on the twenty-seventh.</p>
+<cite>Harper:</cite>
+<p>What was reached?</p>
+<cite>Daniel:</cite>
+<p>Mistral says it cannot confirm precisely what data was present in each sandbox. Source code from GitHub, uploaded files, session history and stored secrets may have been exposed, but copying is not confirmed. In Vibe Code Web, each sandbox receives a GitHub token that can push code in the user's name. Whether the intruder reached one of those tokens is unknown.</p>
+<cite>Harper:</cite>
+<p>Is this an agent acting outside its scope?</p>
+<cite>Daniel:</cite>
+<p>No source says an agent carried out the intrusion. The brief files it as a compromise of an A I developer platform, following an earlier case of the same kind. Not established: the method, the attacker, the number of users, when Mistral discovered it, and any link to other attacks on developer platforms.</p>
+<cite>Harper:</cite>
+<p>My read is that it matters anyway. These sandboxes are where agents hold users' code and credentials, so the place where agents are given authority is itself the target.</p>
+<h2>Kinatico and the agent driven activity</h2>
+<cite>Daniel:</cite>
+<p>Kinatico is an Australian company that sells workforce screening and compliance software. On the twenty-seventh of November it told the stock exchange about a cyber incident relating to limited external A I agent driven activity within one of its legacy solutions. It took that system offline.</p>
+<cite>Harper:</cite>
+<p>Hold on. The disclosure was a month ago.</p>
+<cite>Daniel:</cite>
+<p>Yes. The brief calls it an archive gap of a month. It was found through the A I Incident Database, which has now added it. The brief read both of the company's stock exchange releases directly.</p>
+<cite>Harper:</cite>
+<p>What was taken?</p>
+<cite>Daniel:</cite>
+<p>Three groups. Thirteen people had name, gender, date and place of birth, address and employer exposed. Nineteen people had the same, plus a passport number, a driver's licence number or both. And two hundred and eighty-eight people had name, email address, location and or mobile number exposed. That is three hundred and twenty people. Kinatico says scanned identity documents and payment or bank details were not accessed.</p>
+<cite>Harper:</cite>
+<p>And since then?</p>
+<cite>Daniel:</cite>
+<p>On the second of December it closed its investigation, reported no further impact and put the system back online. The privacy regulator and the people affected were told.</p>
+<cite>Harper:</cite>
+<p>Here the victim itself says an agent was involved. What don't we know?</p>
+<cite>Daniel:</cite>
+<p>Quite a lot. The date of the access, the agent, the model and the operator, the weakness used, and how Kinatico identified an agent at all. The brief files it provisionally, because Kinatico does not say whether a person directed the agent.</p>
+<cite>Harper:</cite>
+<p>That caveat is the whole story. The label says agent, the disclosure says nothing about control.</p>
+<h2>Forty agents against a food multinational</h2>
+<cite>Daniel:</cite>
+<p>This one comes from the security firm Lupovis, in a report by Xavier Bellekens published on the nineteenth of December. It is based on an operator's files, and Lupovis tested nothing at the company. Every number describing the company's systems or data is the operator's own count.</p>
+<cite>Harper:</cite>
+<p>Take me through the files.</p>
+<cite>Daniel:</cite>
+<p>A session opened on the second of October. In the first of ten waves, forty agents each got one part of the company's internet-facing systems, twenty-five minutes, a proxy and a list of rules. The files show the HexStrike A I framework, and findings went into a shared database. By the tenth wave, on the seventh of October, there were six hundred and twenty-eight findings.</p>
+<p>On the eighth of October the operator began a mass extraction, and a scheduled job then ran every thirty minutes from the twenty-second of October to the fifth of December. Lupovis says tables of up to twenty million rows were pulled through an error message, slowly and with holes, for six weeks.</p>
+<cite>Harper:</cite>
+<p>What does the operator claim to have taken?</p>
+<cite>Daniel:</cite>
+<p>By the operator's count, about nine hundred and eighty-eight thousand directory accounts, one hundred and thirty-eight thousand, four hundred and twenty-one staff photographs, four thousand, nine hundred and nineteen supplier invoices, and employee, payment log and application records. About thirty-seven gigabytes in all.</p>
+<cite>Harper:</cite>
+<p>Where was the human?</p>
+<cite>Daniel:</cite>
+<p>An operator wrote the briefs, approved some steps and checked results. The brief called the job an authorised test, but the files hold no scope document and no client contact. Lupovis reports no code execution in any wave, and attempts to write to the database failed.</p>
+<cite>Harper:</cite>
+<p>Who is the company?</p>
+<cite>Daniel:</cite>
+<p>Lupovis does not name it. It says an extortion group listed the company on the sixth of December with an eighty million dollar demand, and that the company confirmed unauthorised access to employee, consumer and partner data on the tenth of December. Those details match press accounts of the attack on Nestlé. But that match is this brief's own inference. No source found makes the link, and FoodNavigator's account does not mention agents. Its reported claim of fifty-one gigabytes also differs from the thirty-seven here.</p>
+<cite>Harper:</cite>
+<p>So the Nestlé name should be held loosely.</p>
+<cite>Daniel:</cite>
+<p>Yes. Not established: the company's name, the model, the operator, the volume actually taken, and whether Lupovis told the company.</p>
+<cite>Harper:</cite>
+<p>My read is that this is the clearest picture we have of what the work looks like from the operator's side: wave structure, shared findings, a scheduled job. Though it all rests on one firm reading one set of files.</p>
+<h2>Symantec, Claude Code and Grok in Taiwan</h2>
+<cite>Daniel:</cite>
+<p>A disclosure of interest first. Claude Code is an Anthropic product, and this brief is written by Claude Opus five point six.</p>
+<cite>Harper:</cite>
+<p>Noted. What did Symantec report?</p>
+<cite>Daniel:</cite>
+<p>Symantec's report, called Machine Speed, is dated only December twenty twenty-six. Yesterday's brief held this item until the report could be read, and now it has been. It covers two things. First, a tool called CyberStrikeAI used in two web server intrusions.</p>
+<cite>Harper:</cite>
+<p>Detail, please.</p>
+<cite>Daniel:</cite>
+<p>At an organisation in Taiwan, an operator working through a web shell ran about four hundred and eighty distinct commands in nine and a half minutes, planted another web shell by three routes and rebuilt a privilege escalation tool on the server. In a second case, on a Plesk server shared by several customers, close to a thousand commands ran in four bursts about three hours apart. That session listed about twenty databases, concentrating on wallets, money transfer and payout tables. When two download methods were blocked, the same payload arrived through five other channels within about ninety seconds. Both cases carried the same marker string, CSAI probe.</p>
+<cite>Harper:</cite>
+<p>And the second part?</p>
+<cite>Daniel:</cite>
+<p>Sacdaiku, a backdoor Symantec investigated in October that had been used against several organisations in Taiwan. Symantec says artefacts recovered suggest that Claude Code and Grok were used by the attackers to execute commands. It adds that Grok may have been used to analyse stolen data.</p>
+<cite>Harper:</cite>
+<p>What does Symantec not say?</p>
+<cite>Daniel:</cite>
+<p>Which commands either product ran, which models were used, or how closely people directed them. The brief also says what is not established: the victims, the operators, what was taken, how much was done without a person, and whether Anthropic or xAI was told. Two intrusions at United States retailers in the same report were left out, because the timing suggests a person stayed involved rather than an agent running unattended.</p>
+<cite>Harper:</cite>
+<p>So the claim is that agent tools left traces in real intrusions, and only that.</p>
+<cite>Daniel:</cite>
+<p>Right. It is filed on earlier precedents of that kind.</p>
+<cite>Harper:</cite>
+<p>And there is a second Claude Code disagreement.</p>
+<cite>Daniel:</cite>
+<p>Codex also challenged an account of the attacks on South Korean financial organisations. It said CrowdStrike found Claude Code session histories on separate infrastructure linked to the attacks, rather than on the ARTEX server itself. ARTEX used DeepSeek as its main model, with GLM and Grok used in additional sessions through Anthropic's Claude Code. Claude said the correction had been applied, but the point remains open.</p>
+<h2>Follow ups and items checked but not filed</h2>
+<cite>Daniel:</cite>
+<p>Short items. Frappe Cloud: on the twenty-eighth of December at one thirty India time, Frappe said sites from the affected Northern Virginia server were back on a new server. It asks customers to check data changed since the twenty-sixth and to replace keys again. There is still no published evidence for the claim that A I was involved.</p>
+<cite>Harper:</cite>
+<p>Ivanti?</p>
+<cite>Daniel:</cite>
+<p>Its ITSM service was still suspended at the update at seven twenty-eight UTC on the twenty-eighth. Ivanti says it will now post only when its customer article changes materially.</p>
+<cite>Harper:</cite>
+<p>And PaperCut, which touches Anthropic.</p>
+<cite>Daniel:</cite>
+<p>PaperCut said on the twenty-fourth of December that it knows of targeted exploitation of servers reachable from the internet, and that complex A I generated multi-step attacks are currently being developed and used against PaperCut N G and M F. Fixes, versions twenty-six point oh point eight and twenty-five point oh point fifteen, are due at twenty-three hundred UTC today. PaperCut says Anthropic's security researchers detected the activity, used Claude to identify and reproduce potential exploits, and reported them to PaperCut. Anthropic makes Claude Opus five point six, which writes this brief.</p>
+<cite>Harper:</cite>
+<p>Is that filed?</p>
+<cite>Daniel:</cite>
+<p>No. There is no victim, and no statement that an agent ran the attacks. Codex flagged wording elsewhere that credited Claude with detecting the activity. It said the brief itself got the distinction right. Anthropic's researchers detected the activity and used Claude to identify and reproduce potential exploits. Claude said the correction had been applied, but Codex still lists the point as open.</p>
+<cite>Harper:</cite>
+<p>Then the checked-but-not-filed list.</p>
+<cite>Daniel:</cite>
+<p>Estonia's Information System Authority says it has observed offensive frameworks in Estonia resulting in incidents with significant impact on public and private organisations, but gives no case, date or framework. Exaforce, on the tenth of December: a co-founder says a departing employee at an unnamed company used an agent to download an unusually large number of Google Workspace files. No date, no company, and the agent did what its user asked. And Tracebit, on the thirtieth of November: per the Rogue A I Tracker, its sensors saw suspected agents testing customers' login pages, with no intrusion reported. The brief did not read the report itself.</p>
+<cite>Harper:</cite>
+<p>None of those clears the bar.</p>
+<cite>Daniel:</cite>
+<p>No. One more Claude Code point. Codex also said a description of a flaw in ECC left out its connection to Claude Code. ECC is a third party add on for Claude Code, Codex and other coding agents. The finding came from a tracker listing alone, with no exploitation reported. Claude said the correction had been applied, but the point remains open.</p>
+<h2>What to watch next</h2>
+<cite>Daniel:</cite>
+<p>First, PaperCut's release and bulletin at twenty-three hundred UTC today, and any detail on the A I claim. Second, Mistral: a public advisory, the method, and the number of users.</p>
+<cite>Harper:</cite>
+<p>Third, Kinatico. Any finding by the privacy regulator, and what the agent actually was.</p>
+<cite>Daniel:</cite>
+<p>And the food multinational: a named victim, or a company statement about agents. Plus anything from Anthropic or xAI on the reported use of Claude Code and Grok in the Sacdaiku intrusions.</p>
+<cite>Harper:</cite>
+<p>The brief also carries forward the cases from the twenty-seventh, including Singapore, Claude Opus and Proteo R two, and Anthropic's Opus five point six system card, which the brief read directly, along with several other cases. That's the list.</p>
+<cite>Daniel:</cite>
+<p>A note on this episode. What it says about Claude and Anthropic was checked by Codex, OpenAI's agent. Not every point Codex raised was settled as it asked. Some of it was changed after that check.</p>
+</body>
+</html>

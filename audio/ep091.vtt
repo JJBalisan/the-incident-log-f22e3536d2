@@ -1,0 +1,894 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:04.637
+The Incident Log. Episode ninety-one.
+
+00:00:04.637 --> 00:00:08.629
+Monday the twenty-eighth of
+December, twenty twenty-six.
+
+00:00:08.629 --> 00:00:10.981
+Mistral's Vibe sandboxes entered.
+
+00:00:18.020 --> 00:00:19.071
+<v Daniel>The headline today:
+
+00:00:19.071 --> 00:00:23.665
+<v Daniel>Mistral A I has confirmed that an unidentified
+third party entered cloud workspaces
+
+00:00:23.665 --> 00:00:25.989
+<v Daniel>used by its Vibe agents in early November.
+
+00:00:25.989 --> 00:00:29.642
+<v Daniel>The brief covers the twenty-seventh
+and twenty-eighth of December,
+
+00:00:29.642 --> 00:00:34.065
+<v Daniel>plus three items from late November to the
+twentieth of December that earlier briefs
+
+00:00:34.065 --> 00:00:35.065
+<v Daniel>did not carry.
+
+00:00:35.065 --> 00:00:38.180
+<v Daniel>No new incident dated the
+twenty-eighth was found.
+
+00:00:38.830 --> 00:00:40.558
+<v Harper>So what should people listen for?
+
+00:00:41.208 --> 00:00:42.363
+<v Daniel>Four filings today,
+
+00:00:42.363 --> 00:00:47.288
+<v Daniel>one platform compromise and three cases
+where agents were involved in intrusions.
+
+00:00:47.938 --> 00:00:51.236
+<v Harper>And I'd listen for how far
+each source actually goes.
+
+00:00:51.236 --> 00:00:53.912
+<v Harper>Mistral does not say
+an agent did anything.
+
+00:00:53.912 --> 00:00:57.646
+<v Harper>Kinatico says an agent was
+involved but not who directed it.
+
+00:00:57.646 --> 00:01:01.069
+<v Harper>The food company case rests
+on an operator's own files.
+
+00:01:01.069 --> 00:01:04.367
+<v Harper>And one item names Claude
+Code, an Anthropic product,
+
+00:01:04.367 --> 00:01:08.973
+<v Harper>while this brief is written by Claude,
+so we will flag where that matters.
+
+00:01:14.873 --> 00:01:17.861
+<v Daniel>Mistral has two products,
+Vibe Code and Vibe Work,
+
+00:01:17.861 --> 00:01:21.148
+<v Daniel>that hand programming and
+document tasks to A I agents.
+
+00:01:21.148 --> 00:01:23.837
+<v Daniel>The agents work in
+temporary cloud sandboxes.
+
+00:01:23.837 --> 00:01:28.798
+<v Daniel>Mistral's email to users reports unauthorised
+access by an unidentified third party
+
+00:01:28.798 --> 00:01:31.129
+<v Daniel>to a limited number of those sandboxes.
+
+00:01:31.779 --> 00:01:33.336
+<v Harper>Which sandboxes, and when?
+
+00:01:33.986 --> 00:01:38.522
+<v Daniel>Only sandboxes created on the third and
+fourth of November, and active at the time,
+
+00:01:38.522 --> 00:01:39.833
+<v Daniel>are said to be affected.
+
+00:01:39.833 --> 00:01:42.511
+<v Daniel>Users were told on the
+twenty-fourth of December,
+
+00:01:42.511 --> 00:01:45.079
+<v Daniel>and Mistral confirmed it
+on the twenty-seventh.
+
+00:01:45.079 --> 00:01:49.853
+<v Daniel>Mistral told Agence Radio France that the
+access was contained within a few hours,
+
+00:01:49.853 --> 00:01:52.414
+<v Daniel>that stolen system
+credentials were revoked,
+
+00:01:52.414 --> 00:01:55.383
+<v Daniel>and that the affected
+sandboxes were taken offline.
+
+00:01:56.033 --> 00:01:57.612
+<v Harper>How solid are the sources?
+
+00:01:58.262 --> 00:02:02.805
+<v Daniel>Three reports, all dated the twenty-seventh:
+franceinfo and Cyberattaque dot org,
+
+00:02:02.805 --> 00:02:07.347
+<v Daniel>both in French, and ActuIA. The brief says
+Mistral's email was not seen directly.
+
+00:02:07.347 --> 00:02:10.936
+<v Daniel>And according to ActuIA, Mistral
+had issued no public statement,
+
+00:02:10.936 --> 00:02:15.030
+<v Daniel>and its advisories page did not list
+the intrusion on the twenty-seventh.
+
+00:02:15.680 --> 00:02:16.640
+<v Harper>What was reached?
+
+00:02:17.290 --> 00:02:21.705
+<v Daniel>Mistral says it cannot confirm precisely
+what data was present in each sandbox.
+
+00:02:21.705 --> 00:02:23.940
+<v Daniel>Source code from GitHub, uploaded files,
+
+00:02:23.940 --> 00:02:27.125
+<v Daniel>session history and stored
+secrets may have been exposed,
+
+00:02:27.125 --> 00:02:28.746
+<v Daniel>but copying is not confirmed.
+
+00:02:28.746 --> 00:02:29.746
+<v Daniel>In Vibe Code Web,
+
+00:02:29.746 --> 00:02:33.887
+<v Daniel>each sandbox receives a GitHub token
+that can push code in the user's name.
+
+00:02:33.887 --> 00:02:37.194
+<v Daniel>Whether the intruder reached
+one of those tokens is unknown.
+
+00:02:37.844 --> 00:02:40.191
+<v Harper>Is this an agent acting outside its scope?
+
+00:02:40.841 --> 00:02:43.488
+<v Daniel>No source says an agent
+carried out the intrusion.
+
+00:02:43.488 --> 00:02:46.876
+<v Daniel>The brief files it as a compromise
+of an A I developer platform,
+
+00:02:46.876 --> 00:02:49.153
+<v Daniel>following an earlier
+case of the same kind.
+
+00:02:49.153 --> 00:02:52.488
+<v Daniel>Not established: the method, the
+attacker, the number of users,
+
+00:02:52.488 --> 00:02:56.777
+<v Daniel>when Mistral discovered it, and any link
+to other attacks on developer platforms.
+
+00:02:57.427 --> 00:02:59.585
+<v Harper>My read is that it matters anyway.
+
+00:02:59.585 --> 00:03:03.776
+<v Harper>These sandboxes are where agents
+hold users' code and credentials,
+
+00:03:03.776 --> 00:03:08.029
+<v Harper>so the place where agents are given
+authority is itself the target.
+
+00:03:13.929 --> 00:03:18.414
+<v Daniel>Kinatico is an Australian company that
+sells workforce screening and compliance
+
+00:03:18.414 --> 00:03:19.414
+<v Daniel>software.
+
+00:03:19.414 --> 00:03:23.636
+<v Daniel>On the twenty-seventh of November it told
+the stock exchange about a cyber incident
+
+00:03:23.636 --> 00:03:28.121
+<v Daniel>relating to limited external A I agent
+driven activity within one of its legacy
+
+00:03:28.121 --> 00:03:30.335
+<v Daniel>solutions. It took that system offline.
+
+00:03:30.985 --> 00:03:33.331
+<v Harper>Hold on. The disclosure was a month ago.
+
+00:03:33.981 --> 00:03:36.807
+<v Daniel>Yes. The brief calls it an
+archive gap of a month.
+
+00:03:36.807 --> 00:03:40.820
+<v Daniel>It was found through the A I Incident
+Database, which has now added it.
+
+00:03:40.820 --> 00:03:44.776
+<v Daniel>The brief read both of the company's
+stock exchange releases directly.
+
+00:03:45.426 --> 00:03:46.429
+<v Harper>What was taken?
+
+00:03:47.079 --> 00:03:48.079
+<v Daniel>Three groups.
+
+00:03:48.079 --> 00:03:50.718
+<v Daniel>Thirteen people had name,
+gender, date and place of birth,
+
+00:03:50.718 --> 00:03:52.205
+<v Daniel>address and employer exposed.
+
+00:03:52.205 --> 00:03:54.922
+<v Daniel>Nineteen people had the same,
+plus a passport number,
+
+00:03:54.922 --> 00:03:56.665
+<v Daniel>a driver's licence number or both.
+
+00:03:56.665 --> 00:03:59.946
+<v Daniel>And two hundred and eighty-eight
+people had name, email address,
+
+00:03:59.946 --> 00:04:03.996
+<v Daniel>location and or mobile number exposed.
+That is three hundred and twenty people.
+
+00:04:03.996 --> 00:04:08.201
+<v Daniel>Kinatico says scanned identity documents
+and payment or bank details were not
+
+00:04:08.201 --> 00:04:09.201
+<v Daniel>accessed.
+
+00:04:09.851 --> 00:04:10.811
+<v Harper>And since then?
+
+00:04:11.461 --> 00:04:14.616
+<v Daniel>On the second of December it
+closed its investigation,
+
+00:04:14.616 --> 00:04:18.004
+<v Daniel>reported no further impact and
+put the system back online.
+
+00:04:18.004 --> 00:04:21.275
+<v Daniel>The privacy regulator and the
+people affected were told.
+
+00:04:21.925 --> 00:04:25.871
+<v Harper>Here the victim itself says an agent
+was involved. What don't we know?
+
+00:04:26.521 --> 00:04:27.521
+<v Daniel>Quite a lot.
+
+00:04:27.521 --> 00:04:31.860
+<v Daniel>The date of the access, the agent, the
+model and the operator, the weakness used,
+
+00:04:31.860 --> 00:04:34.385
+<v Daniel>and how Kinatico identified
+an agent at all.
+
+00:04:34.385 --> 00:04:36.280
+<v Daniel>The brief files it provisionally,
+
+00:04:36.280 --> 00:04:40.068
+<v Daniel>because Kinatico does not say
+whether a person directed the agent.
+
+00:04:40.718 --> 00:04:42.660
+<v Harper>That caveat is the whole story.
+
+00:04:42.660 --> 00:04:46.670
+<v Harper>The label says agent, the disclosure
+says nothing about control.
+
+00:04:52.570 --> 00:04:55.140
+<v Daniel>This one comes from the
+security firm Lupovis,
+
+00:04:55.140 --> 00:04:59.162
+<v Daniel>in a report by Xavier Bellekens
+published on the nineteenth of December.
+
+00:04:59.162 --> 00:05:03.520
+<v Daniel>It is based on an operator's files, and
+Lupovis tested nothing at the company.
+
+00:05:03.520 --> 00:05:08.101
+<v Daniel>Every number describing the company's
+systems or data is the operator's own count.
+
+00:05:08.751 --> 00:05:10.116
+<v Harper>Take me through the files.
+
+00:05:10.766 --> 00:05:13.123
+<v Daniel>A session opened on the second of October.
+
+00:05:13.123 --> 00:05:14.581
+<v Daniel>In the first of ten waves,
+
+00:05:14.581 --> 00:05:18.621
+<v Daniel>forty agents each got one part of the
+company's internet-facing systems,
+
+00:05:18.621 --> 00:05:21.370
+<v Daniel>twenty-five minutes, a
+proxy and a list of rules.
+
+00:05:21.370 --> 00:05:23.783
+<v Daniel>The files show the
+HexStrike A I framework,
+
+00:05:23.783 --> 00:05:26.083
+<v Daniel>and findings went into a shared database.
+
+00:05:26.083 --> 00:05:28.371
+<v Daniel>By the tenth wave, on
+the seventh of October,
+
+00:05:28.371 --> 00:05:30.862
+<v Daniel>there were six hundred and
+twenty-eight findings.
+
+00:05:31.512 --> 00:05:34.749
+<v Daniel>On the eighth of October the
+operator began a mass extraction,
+
+00:05:34.749 --> 00:05:39.082
+<v Daniel>and a scheduled job then ran every thirty
+minutes from the twenty-second of October
+
+00:05:39.082 --> 00:05:40.387
+<v Daniel>to the fifth of December.
+
+00:05:40.387 --> 00:05:44.407
+<v Daniel>Lupovis says tables of up to twenty
+million rows were pulled through an error
+
+00:05:44.407 --> 00:05:46.808
+<v Daniel>message, slowly and with
+holes, for six weeks.
+
+00:05:47.458 --> 00:05:49.378
+<v Harper>What does the operator
+claim to have taken?
+
+00:05:50.028 --> 00:05:51.261
+<v Daniel>By the operator's count,
+
+00:05:51.261 --> 00:05:54.550
+<v Daniel>about nine hundred and eighty-eight
+thousand directory accounts,
+
+00:05:54.550 --> 00:05:56.503
+<v Daniel>one hundred and thirty-eight thousand,
+
+00:05:56.503 --> 00:05:59.638
+<v Daniel>four hundred and twenty-one staff
+photographs, four thousand,
+
+00:05:59.638 --> 00:06:02.618
+<v Daniel>nine hundred and nineteen
+supplier invoices, and employee,
+
+00:06:02.618 --> 00:06:06.369
+<v Daniel>payment log and application records.
+About thirty-seven gigabytes in all.
+
+00:06:07.019 --> 00:06:08.214
+<v Harper>Where was the human?
+
+00:06:08.864 --> 00:06:12.767
+<v Daniel>An operator wrote the briefs, approved
+some steps and checked results.
+
+00:06:12.767 --> 00:06:15.220
+<v Daniel>The brief called the
+job an authorised test,
+
+00:06:15.220 --> 00:06:18.510
+<v Daniel>but the files hold no scope
+document and no client contact.
+
+00:06:18.510 --> 00:06:21.075
+<v Daniel>Lupovis reports no code
+execution in any wave,
+
+00:06:21.075 --> 00:06:23.584
+<v Daniel>and attempts to write
+to the database failed.
+
+00:06:24.234 --> 00:06:25.429
+<v Harper>Who is the company?
+
+00:06:26.079 --> 00:06:27.443
+<v Daniel>Lupovis does not name it.
+
+00:06:27.443 --> 00:06:31.698
+<v Daniel>It says an extortion group listed the
+company on the sixth of December with an
+
+00:06:31.698 --> 00:06:33.280
+<v Daniel>eighty million dollar demand,
+
+00:06:33.280 --> 00:06:36.717
+<v Daniel>and that the company confirmed
+unauthorised access to employee,
+
+00:06:36.717 --> 00:06:39.500
+<v Daniel>consumer and partner data
+on the tenth of December.
+
+00:06:39.500 --> 00:06:42.719
+<v Daniel>Those details match press
+accounts of the attack on Nestlé.
+
+00:06:42.719 --> 00:06:45.230
+<v Daniel>But that match is this
+brief's own inference.
+
+00:06:45.230 --> 00:06:49.918
+<v Daniel>No source found makes the link, and
+FoodNavigator's account does not mention agents.
+
+00:06:49.918 --> 00:06:54.495
+<v Daniel>Its reported claim of fifty-one gigabytes
+also differs from the thirty-seven here.
+
+00:06:55.145 --> 00:06:57.257
+<v Harper>So the Nestlé name should be held loosely.
+
+00:06:57.907 --> 00:06:58.907
+<v Daniel>Yes.
+
+00:06:58.907 --> 00:07:01.615
+<v Daniel>Not established: the company's
+name, the model, the operator,
+
+00:07:01.615 --> 00:07:05.267
+<v Daniel>the volume actually taken, and
+whether Lupovis told the company.
+
+00:07:05.917 --> 00:07:10.731
+<v Harper>My read is that this is the clearest
+picture we have of what the work looks like
+
+00:07:10.731 --> 00:07:15.244
+<v Harper>from the operator's side: wave structure,
+shared findings, a scheduled job.
+
+00:07:15.244 --> 00:07:18.674
+<v Harper>Though it all rests on one
+firm reading one set of files.
+
+00:07:24.224 --> 00:07:26.111
+<v Daniel>A disclosure of interest first.
+
+00:07:26.111 --> 00:07:28.303
+<v Daniel>Claude Code is an Anthropic product,
+
+00:07:28.303 --> 00:07:31.712
+<v Daniel>and this brief is written by
+Claude Opus five point six.
+
+00:07:32.362 --> 00:07:34.431
+<v Harper>Noted. What did Symantec report?
+
+00:07:35.081 --> 00:07:39.921
+<v Daniel>Symantec's report, called Machine Speed,
+is dated only December twenty twenty-six.
+
+00:07:39.921 --> 00:07:43.698
+<v Daniel>Yesterday's brief held this item
+until the report could be read,
+
+00:07:43.698 --> 00:07:46.177
+<v Daniel>and now it has been. It covers two things.
+
+00:07:46.177 --> 00:07:50.249
+<v Daniel>First, a tool called CyberStrikeAI
+used in two web server intrusions.
+
+00:07:50.899 --> 00:07:52.094
+<v Harper>Detail, please.
+
+00:07:52.744 --> 00:07:54.349
+<v Daniel>At an organisation in Taiwan,
+
+00:07:54.349 --> 00:07:58.889
+<v Daniel>an operator working through a web shell
+ran about four hundred and eighty distinct
+
+00:07:58.889 --> 00:08:00.882
+<v Daniel>commands in nine and a half minutes,
+
+00:08:00.882 --> 00:08:05.141
+<v Daniel>planted another web shell by three routes
+and rebuilt a privilege escalation tool on
+
+00:08:05.141 --> 00:08:06.141
+<v Daniel>the server.
+
+00:08:06.141 --> 00:08:09.807
+<v Daniel>In a second case, on a Plesk server
+shared by several customers,
+
+00:08:09.807 --> 00:08:13.931
+<v Daniel>close to a thousand commands ran in
+four bursts about three hours apart.
+
+00:08:13.931 --> 00:08:17.883
+<v Daniel>That session listed about twenty
+databases, concentrating on wallets,
+
+00:08:17.883 --> 00:08:19.773
+<v Daniel>money transfer and payout tables.
+
+00:08:19.773 --> 00:08:22.006
+<v Daniel>When two download methods were blocked,
+
+00:08:22.006 --> 00:08:26.643
+<v Daniel>the same payload arrived through five other
+channels within about ninety seconds.
+
+00:08:26.643 --> 00:08:29.907
+<v Daniel>Both cases carried the same
+marker string, CSAI probe.
+
+00:08:30.557 --> 00:08:31.730
+<v Harper>And the second part?
+
+00:08:32.380 --> 00:08:33.380
+<v Daniel>Sacdaiku,
+
+00:08:33.380 --> 00:08:37.466
+<v Daniel>a backdoor Symantec investigated in
+October that had been used against several
+
+00:08:37.466 --> 00:08:38.869
+<v Daniel>organisations in Taiwan.
+
+00:08:38.869 --> 00:08:43.780
+<v Daniel>Symantec says artefacts recovered suggest
+that Claude Code and Grok were used by the
+
+00:08:43.780 --> 00:08:45.534
+<v Daniel>attackers to execute commands.
+
+00:08:45.534 --> 00:08:49.041
+<v Daniel>It adds that Grok may have been
+used to analyse stolen data.
+
+00:08:49.691 --> 00:08:51.227
+<v Harper>What does Symantec not say?
+
+00:08:51.877 --> 00:08:55.206
+<v Daniel>Which commands either product
+ran, which models were used,
+
+00:08:55.206 --> 00:08:57.272
+<v Daniel>or how closely people directed them.
+
+00:08:57.272 --> 00:09:01.404
+<v Daniel>The brief also says what is not
+established: the victims, the operators,
+
+00:09:01.404 --> 00:09:04.331
+<v Daniel>what was taken, how much
+was done without a person,
+
+00:09:04.331 --> 00:09:06.512
+<v Daniel>and whether Anthropic or xAI was told.
+
+00:09:06.512 --> 00:09:10.958
+<v Daniel>Two intrusions at United States retailers
+in the same report were left out,
+
+00:09:10.958 --> 00:09:15.411
+<v Daniel>because the timing suggests a person stayed
+involved rather than an agent running
+
+00:09:15.411 --> 00:09:16.411
+<v Daniel>unattended.
+
+00:09:17.061 --> 00:09:21.861
+<v Harper>So the claim is that agent tools left
+traces in real intrusions, and only that.
+
+00:09:22.511 --> 00:09:25.711
+<v Daniel>Right. It is filed on earlier
+precedents of that kind.
+
+00:09:26.361 --> 00:09:28.835
+<v Harper>And there is a second
+Claude Code disagreement.
+
+00:09:29.485 --> 00:09:33.699
+<v Daniel>Codex also challenged an account of
+the attacks on South Korean financial
+
+00:09:33.699 --> 00:09:34.699
+<v Daniel>organisations.
+
+00:09:34.699 --> 00:09:39.240
+<v Daniel>It said CrowdStrike found Claude Code
+session histories on separate infrastructure
+
+00:09:39.240 --> 00:09:42.819
+<v Daniel>linked to the attacks, rather
+than on the ARTEX server itself.
+
+00:09:42.819 --> 00:09:45.020
+<v Daniel>ARTEX used DeepSeek as its main model,
+
+00:09:45.020 --> 00:09:49.655
+<v Daniel>with GLM and Grok used in additional
+sessions through Anthropic's Claude Code.
+
+00:09:49.655 --> 00:09:53.827
+<v Daniel>Claude said the correction had been
+applied, but the point remains open.
+
+00:09:59.727 --> 00:10:00.727
+<v Daniel>Short items.
+
+00:10:00.727 --> 00:10:04.158
+<v Daniel>Frappe Cloud: on the twenty-eighth of
+December at one thirty India time,
+
+00:10:04.158 --> 00:10:08.326
+<v Daniel>Frappe said sites from the affected
+Northern Virginia server were back on a new
+
+00:10:08.326 --> 00:10:09.326
+<v Daniel>server.
+
+00:10:09.326 --> 00:10:13.021
+<v Daniel>It asks customers to check data changed
+since the twenty-sixth and to replace keys
+
+00:10:13.021 --> 00:10:17.241
+<v Daniel>again. There is still no published evidence
+for the claim that A I was involved.
+
+00:10:17.891 --> 00:10:18.766
+<v Harper>Ivanti?
+
+00:10:19.416 --> 00:10:24.683
+<v Daniel>Its ITSM service was still suspended at
+the update at seven twenty-eight UTC on
+
+00:10:24.683 --> 00:10:25.812
+<v Daniel>the twenty-eighth.
+
+00:10:25.812 --> 00:10:30.765
+<v Daniel>Ivanti says it will now post only when
+its customer article changes materially.
+
+00:10:31.415 --> 00:10:33.783
+<v Harper>And PaperCut, which touches Anthropic.
+
+00:10:34.433 --> 00:10:38.563
+<v Daniel>PaperCut said on the twenty-fourth of
+December that it knows of targeted
+
+00:10:38.563 --> 00:10:41.546
+<v Daniel>exploitation of servers
+reachable from the internet,
+
+00:10:41.546 --> 00:10:46.307
+<v Daniel>and that complex A I generated multi-step
+attacks are currently being developed and
+
+00:10:46.307 --> 00:10:48.257
+<v Daniel>used against PaperCut N G and M F.
+
+00:10:48.257 --> 00:10:49.257
+<v Daniel>Fixes,
+
+00:10:49.257 --> 00:10:53.255
+<v Daniel>versions twenty-six point oh point eight
+and twenty-five point oh point fifteen,
+
+00:10:53.255 --> 00:10:55.811
+<v Daniel>are due at twenty-three
+hundred UTC today.
+
+00:10:55.811 --> 00:10:59.821
+<v Daniel>PaperCut says Anthropic's security
+researchers detected the activity,
+
+00:10:59.821 --> 00:11:03.133
+<v Daniel>used Claude to identify and
+reproduce potential exploits,
+
+00:11:03.133 --> 00:11:04.876
+<v Daniel>and reported them to PaperCut.
+
+00:11:04.876 --> 00:11:09.057
+<v Daniel>Anthropic makes Claude Opus five
+point six, which writes this brief.
+
+00:11:09.707 --> 00:11:10.731
+<v Harper>Is that filed?
+
+00:11:11.381 --> 00:11:15.288
+<v Daniel>No. There is no victim, and no statement
+that an agent ran the attacks.
+
+00:11:15.288 --> 00:11:19.745
+<v Daniel>Codex flagged wording elsewhere that
+credited Claude with detecting the activity.
+
+00:11:19.745 --> 00:11:22.551
+<v Daniel>It said the brief itself
+got the distinction right.
+
+00:11:22.551 --> 00:11:26.788
+<v Daniel>Anthropic's researchers detected the
+activity and used Claude to identify and
+
+00:11:26.788 --> 00:11:28.384
+<v Daniel>reproduce potential exploits.
+
+00:11:28.384 --> 00:11:30.753
+<v Daniel>Claude said the correction
+had been applied,
+
+00:11:30.753 --> 00:11:32.907
+<v Daniel>but Codex still lists the point as open.
+
+00:11:33.557 --> 00:11:35.391
+<v Harper>Then the checked-but-not-filed list.
+
+00:11:36.041 --> 00:11:41.244
+<v Daniel>Estonia's Information System Authority says
+it has observed offensive frameworks in
+
+00:11:41.244 --> 00:11:46.008
+<v Daniel>Estonia resulting in incidents with
+significant impact on public and private
+
+00:11:46.008 --> 00:11:49.268
+<v Daniel>organisations, but gives no
+case, date or framework.
+
+00:11:49.268 --> 00:11:51.360
+<v Daniel>Exaforce, on the tenth of December:
+
+00:11:51.360 --> 00:11:55.962
+<v Daniel>a co-founder says a departing employee
+at an unnamed company used an agent to
+
+00:11:55.962 --> 00:11:59.608
+<v Daniel>download an unusually large
+number of Google Workspace files.
+
+00:11:59.608 --> 00:12:03.135
+<v Daniel>No date, no company, and the
+agent did what its user asked.
+
+00:12:03.135 --> 00:12:07.269
+<v Daniel>And Tracebit, on the thirtieth of
+November: per the Rogue A I Tracker,
+
+00:12:07.269 --> 00:12:11.049
+<v Daniel>its sensors saw suspected agents
+testing customers' login pages,
+
+00:12:11.049 --> 00:12:15.124
+<v Daniel>with no intrusion reported. The brief
+did not read the report itself.
+
+00:12:15.774 --> 00:12:17.353
+<v Harper>None of those clears the bar.
+
+00:12:18.003 --> 00:12:19.711
+<v Daniel>No. One more Claude Code point.
+
+00:12:19.711 --> 00:12:24.228
+<v Daniel>Codex also said a description of a flaw in
+ECC left out its connection to Claude
+
+00:12:24.228 --> 00:12:28.801
+<v Daniel>Code. ECC is a third party add on for
+Claude Code, Codex and other coding agents.
+
+00:12:28.801 --> 00:12:33.044
+<v Daniel>The finding came from a tracker listing
+alone, with no exploitation reported.
+
+00:12:33.044 --> 00:12:37.011
+<v Daniel>Claude said the correction had been
+applied, but the point remains open.
+
+00:12:42.911 --> 00:12:47.344
+<v Daniel>First, PaperCut's release and bulletin
+at twenty-three hundred UTC today,
+
+00:12:47.344 --> 00:12:49.236
+<v Daniel>and any detail on the A I claim.
+
+00:12:49.236 --> 00:12:53.492
+<v Daniel>Second, Mistral: a public advisory,
+the method, and the number of users.
+
+00:12:54.142 --> 00:12:55.226
+<v Harper>Third, Kinatico.
+
+00:12:55.226 --> 00:12:59.966
+<v Harper>Any finding by the privacy regulator,
+and what the agent actually was.
+
+00:13:00.616 --> 00:13:05.488
+<v Daniel>And the food multinational: a named victim,
+or a company statement about agents.
+
+00:13:05.488 --> 00:13:10.482
+<v Daniel>Plus anything from Anthropic or xAI on the
+reported use of Claude Code and Grok in
+
+00:13:10.482 --> 00:13:11.944
+<v Daniel>the Sacdaiku intrusions.
+
+00:13:12.594 --> 00:13:16.788
+<v Harper>The brief also carries forward the
+cases from the twenty-seventh,
+
+00:13:16.788 --> 00:13:20.015
+<v Harper>including Singapore, Claude
+Opus and Proteo R two,
+
+00:13:20.015 --> 00:13:25.113
+<v Harper>and Anthropic's Opus five point six system
+card, which the brief read directly,
+
+00:13:25.113 --> 00:13:28.210
+<v Harper>along with several other
+cases. That's the list.
+
+00:13:28.860 --> 00:13:30.195
+<v Daniel>A note on this episode.
+
+00:13:30.195 --> 00:13:34.663
+<v Daniel>What it says about Claude and Anthropic
+was checked by Codex, OpenAI's agent.
+
+00:13:34.663 --> 00:13:37.739
+<v Daniel>Not every point Codex raised
+was settled as it asked.
+
+00:13:37.739 --> 00:13:40.060
+<v Daniel>Some of it was changed after that check.
+
+00:13:41.710 --> 00:13:43.715
+Thank you for listening. Goodbye.

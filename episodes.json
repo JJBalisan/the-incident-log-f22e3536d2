@@ -1304,5 +1304,22 @@
     "transcript": "audio/ep090.transcript.html",
     "vtt": "audio/ep090.vtt",
     "cover": "covers/ep090.jpg"
+  },
+  {
+    "no": 91,
+    "guid": "the-incident-log-ep091",
+    "date": "2026-12-28",
+    "title": "Mistral's Vibe sandboxes entered",
+    "summary": "Mistral confirms a third party entered Vibe agent sandboxes. Also filed: Kinatico's agent driven breach, forty agents against a food multinational, and Symantec's report of CyberStrike A I in two intrusions and signs of Claude Code and Grok in the Sacdaiku intrusions in Taiwan.",
+    "file": "audio/ep091.mp3",
+    "bytes": 5040475,
+    "duration": "00:13:55",
+    "published": "2026-12-28T08:00:02Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep091.chapters.json",
+    "transcript": "audio/ep091.transcript.html",
+    "vtt": "audio/ep091.vtt",
+    "cover": "covers/ep091.jpg"
   }
 ]
