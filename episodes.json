@@ -1321,5 +1321,22 @@
     "transcript": "audio/ep091.transcript.html",
     "vtt": "audio/ep091.vtt",
     "cover": "covers/ep091.jpg"
+  },
+  {
+    "no": 92,
+    "guid": "the-incident-log-ep092",
+    "date": "2026-12-29",
+    "title": "Agents refuse stolen passwords, then attack Exchange",
+    "summary": "Group-IB reports that AI agents run by one operator logged access to thirty-seven systems in Uzbekistan, refused to test stolen passwords, then attacked Exchange servers. Also: Amazon Health AI accepting invented administrator rights from saved memory, an AI hack bot in a New South Wales prison-booking system, a Dutch retailer breach, and JPCERT confirming that attackers used Anthropic's Claude Code to attack other systems.",
+    "file": "audio/ep092.mp3",
+    "bytes": 5465365,
+    "duration": "00:15:05",
+    "published": "2026-12-29T07:58:46Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep092.chapters.json",
+    "transcript": "audio/ep092.transcript.html",
+    "vtt": "audio/ep092.vtt",
+    "cover": "covers/ep092.jpg"
   }
 ]
