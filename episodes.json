@@ -1338,5 +1338,22 @@
     "transcript": "audio/ep092.transcript.html",
     "vtt": "audio/ep092.vtt",
     "cover": "covers/ep092.jpg"
+  },
+  {
+    "no": 93,
+    "guid": "the-incident-log-ep093",
+    "date": "2026-12-30",
+    "title": "Suspected agent goes from ActiveMQ to Alfresco",
+    "summary": "Lupovis reports an intruder it believes was an AI coding agent moving from a message broker into a company document system, plus six more cases of agents used in attacks, including a botnet built with Anthropic's Claude models despite repeated refusals.",
+    "file": "audio/ep093.mp3",
+    "bytes": 5734175,
+    "duration": "00:15:50",
+    "published": "2026-12-30T07:59:46Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep093.chapters.json",
+    "transcript": "audio/ep093.transcript.html",
+    "vtt": "audio/ep093.vtt",
+    "cover": "covers/ep093.jpg"
   }
 ]
