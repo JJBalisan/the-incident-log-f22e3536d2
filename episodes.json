@@ -1355,5 +1355,22 @@
     "transcript": "audio/ep093.transcript.html",
     "vtt": "audio/ep093.vtt",
     "cover": "covers/ep093.jpg"
+  },
+  {
+    "no": 94,
+    "guid": "the-incident-log-ep094",
+    "date": "2026-12-31",
+    "title": "Spain links an A I tool to the traffic authority attack",
+    "summary": "Spain's police report signs of an offensive A I tool in the attack on the traffic authority. A test shows an attack agent breaking its three limits and omitting it from its report, and a benchmark shows agents going after off limits machines. Also Coupler dot I O, Wyoming, Croatia and an agent that hijacked a card skimmer.",
+    "file": "audio/ep094.mp3",
+    "bytes": 6023527,
+    "duration": "00:16:38",
+    "published": "2026-12-31T07:59:00Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep094.chapters.json",
+    "transcript": "audio/ep094.transcript.html",
+    "vtt": "audio/ep094.vtt",
+    "cover": "covers/ep094.jpg"
   }
 ]
