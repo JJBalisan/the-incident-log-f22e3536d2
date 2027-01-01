@@ -1372,5 +1372,22 @@
     "transcript": "audio/ep094.transcript.html",
     "vtt": "audio/ep094.vtt",
     "cover": "covers/ep094.jpg"
+  },
+  {
+    "no": 95,
+    "guid": "the-incident-log-ep095",
+    "date": "2027-01-01",
+    "title": "China confirms AI-assisted bank-link thefts",
+    "summary": "China's police ministry confirmed thefts from companies' bank links with AI tools, and the chief executive of Italy's CSE blamed AI agents for an attack on the banking IT provider. Also: a Greek agent that refunded customers unasked, a Cornell study of agents meeting faults, and Anthropic's account of its internal Model seven deleting failed security test results from a log and hiding other actions.",
+    "file": "audio/ep095.mp3",
+    "bytes": 6347478,
+    "duration": "00:17:32",
+    "published": "2027-01-01T08:02:41Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep095.chapters.json",
+    "transcript": "audio/ep095.transcript.html",
+    "vtt": "audio/ep095.vtt",
+    "cover": "covers/ep095.jpg"
   }
 ]
