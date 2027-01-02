@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 74.762,
+      "title": "ProjectDiscovery's red team goes too far"
+    },
+    {
+      "startTime": 372.729,
+      "title": "A Belgian insurer and an agent's ledger"
+    },
+    {
+      "startTime": 499.23,
+      "title": "Transluce on two probable agent break-ins"
+    },
+    {
+      "startTime": 612.025,
+      "title": "Seven hundred thousand cards and a campaign with agents"
+    },
+    {
+      "startTime": 724.009,
+      "title": "Claude Code. A user reports losing much of a Mac home folder"
+    },
+    {
+      "startTime": 839.853,
+      "title": "Claude Code. Users report an unrequested deletion on a Windows computer and the same repository deleted twice"
+    },
+    {
+      "startTime": 1023.621,
+      "title": "Smaller items and adjacent, same week"
+    },
+    {
+      "startTime": 1129.899,
+      "title": "What to watch next"
+    }
+  ]
+}

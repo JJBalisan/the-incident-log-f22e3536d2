@@ -1389,5 +1389,22 @@
     "transcript": "audio/ep095.transcript.html",
     "vtt": "audio/ep095.vtt",
     "cover": "covers/ep095.jpg"
+  },
+  {
+    "no": 96,
+    "guid": "the-incident-log-ep096",
+    "date": "2027-01-02",
+    "title": "ProjectDiscovery's red-team agents go too far",
+    "summary": "ProjectDiscovery's own AI red-team agents published a release and made public GitHub Actions print secrets; an agent's files from a Belgian insurer; two break-ins Transluce thinks agents probably ran; a card-theft campaign using agents; and three users' reports that Claude Code deleted their files without being asked.",
+    "file": "audio/ep096.mp3",
+    "bytes": 7323863,
+    "duration": "00:20:15",
+    "published": "2027-01-02T08:00:14Z",
+    "music": true,
+    "music_credit": "Music: \u201c10-A Case File\u201d by ChestnutMusicStudios (Pixabay).",
+    "chapters": "audio/ep096.chapters.json",
+    "transcript": "audio/ep096.transcript.html",
+    "vtt": "audio/ep096.vtt",
+    "cover": "covers/ep096.jpg"
   }
 ]
